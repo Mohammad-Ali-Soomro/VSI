@@ -1,0 +1,37 @@
+# Dependencies and framework output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.pnpm-store/
+
+# Secrets and local-only source material
+.env*
+!.env.example
+private-context/
+.aws/
+.codex/
+.agents/
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Local editors, captures and test artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+playwright-report/
+test-results/
+artifacts/
+captures/
+screenshots/
+*.webm
+*.mp4
+*.log
+.vercel/

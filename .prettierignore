@@ -1,0 +1,9 @@
+node_modules
+.next
+pnpm-lock.yaml
+private-context
+AGENTS.md
+next-env.d.ts
+playwright-report
+test-results
+artifacts
