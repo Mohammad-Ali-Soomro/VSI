@@ -2,7 +2,7 @@
 
 VSI is a planned, governed business operating kernel: understand a business, propose an operating blueprint, and eventually coordinate bounded workflows with evidence and human control.
 
-**P01 is a local visual foundation.** It includes a responsive editorial homepage and an interactive concept explorer. The explorer contains static illustrative content; it does not interview users, generate blueprints or execute actions. All external actions remain disabled. No vendor credentials are required.
+**P02 adds the authentication, tenancy and audit foundation.** Supabase-backed email/password auth, protected routes, create/select businesses, role-constrained rename/archive and redacted audit history are implemented. Supabase configuration is required for those operations. The marketing site and illustrative concept explorer still run without credentials. No AI agents, connectors, blueprints or external business actions execute.
 
 ## Start a fresh clone
 
@@ -15,7 +15,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open <http://localhost:3000>. Repository access requires GitHub authorization because the repository is private. `.env.example` documents the optional `APP_ORIGIN` setting; copying it is not necessary. Blank uses localhost. Invalid configuration fails validation at startup/build. Never put server secrets in `NEXT_PUBLIC_*` variables.
+Open <http://localhost:3000>. Repository access requires GitHub authorization because the repository is private. For authentication, copy `.env.example` to `.env.local` and follow [Supabase setup](docs/SUPABASE.md). Set `APP_ORIGIN`, `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, apply migrations, configure email confirmation and restart. Never use a service-role key in this application. Missing or invalid Supabase settings show an honest setup state and deny protected access. Public pages query no tenant data.
 
 ## Verify
 
@@ -27,17 +27,26 @@ pnpm test
 pnpm build
 pnpm exec playwright install chromium
 pnpm test:e2e
+# Real integration checks, requiring the disposable environments described below:
+pnpm test:db
+pnpm test:integration
 ```
 
-Playwright starts the production server after `pnpm build`. Stop unrelated servers on port 3000 first. CI always starts a fresh server. Tests cover navigation, keyboard operation, 404 recovery, automated WCAG AA checks, reduced motion, and no horizontal overflow. Projects render at 1440×1000, 768×1024 and 390×844. Screenshots are written inside `test-results/`; inspect them or run `pnpm exec playwright show-report`. Screenshots and reports are intentionally ignored. `pnpm start` serves the production build. `pnpm format` formats owned source files.
+Playwright starts the production server after `pnpm build`. Stop unrelated servers on port 3000 first. CI always starts a fresh server. Tests cover navigation, keyboard operation, 404 recovery, automated WCAG AA checks, reduced motion, auth setup, signed-out access and no horizontal overflow. Projects render at 1440×1000, 768×1024 and 390×844. Screenshots are written inside `test-results/`; inspect them or run `pnpm exec playwright show-report`. Screenshots and reports are intentionally ignored. `pnpm start` serves the production build. `pnpm format` formats owned source files.
+
+Unit tests use pure rules and explicitly mocked adapters; they do **not** prove RLS. `test:db` applies the migration and fake fixtures to a **clean disposable Supabase database inside one rollback transaction**, checking real PostgreSQL role/RLS/grant behavior. `test:integration` checks real Supabase Auth, direct PostgREST and app API access using two fake accounts against an already migrated disposable project. Both exit nonzero with `BLOCKED` when unconfigured. See [setup and verification](docs/SUPABASE.md) and [schema/trust boundaries](docs/DATA_MODEL.md).
 
 ## Structure
 
 - `src/app/(marketing)`: homepage, concept preview, shared header/footer and loading boundary.
-- `src/app/(auth)` and `src/app/(app)`: reserved route groups, with no fake authentication or product screens.
+- `src/app/(auth)`: sign-in/sign-up and server auth actions; `src/app/auth/callback`: PKCE code exchange.
+- `src/app/(app)/businesses`: protected initial business operations, without the P03 workbench shell.
+- `src/app/api/businesses`: cookie-authenticated GET/POST/PATCH and soft-archive routes with consistent errors and same-origin write checks.
+- `src/proxy.ts`: Supabase cookie refresh and no-store headers; authorization remains in each server entry point and PostgreSQL.
 - `src/components/marketing`: original operating map, navigation and concept explorer.
 - `src/components/ui`: native semantic button and reusable variant styling, using shadcn conventions without unnecessary dialog dependencies.
-- `src/lib`: Zod environment validation, typed preview content and class utilities. `domain/` is reserved for later domain rules.
+- `src/lib/auth`, `data`, `domain`, `supabase`: verified identities, fresh membership proof, query helpers, Zod validators, role rules and server-only client configuration.
+- `supabase/migrations`: checked-in schema, grants, policies, secure onboarding RPC and audit triggers. `supabase/tests`: fake transactional fixtures. Future entity tables are explicitly deferred in `docs/DATA_MODEL.md`.
 - `src/app/globals.css`: semantic tokens, responsive layouts and reduced-motion styles.
 - `docs/`: decisions, open questions, build history and design provenance.
 
@@ -45,8 +54,8 @@ Dependencies and `pnpm-lock.yaml` are pinned. Fonts are locally bundled under th
 
 ## Scope and next milestone
 
-There is no database, authentication, tenant membership, AI provider, upload, workflow engine, approval service, integration or analytics. No business information is collected. Production hosting is not configured. Robots are instructed not to index this prototype; this is not access control.
+No AI provider, discovery interview, blueprint generation, upload, workflow engine, operational approval service, live business integration or analytics is present. Configured auth stores identities in Supabase Auth; business operations persist names, membership and redacted audit events. Use only fake test information until retention and privacy decisions are approved. Production hosting is not configured. Robots are instructed not to index this prototype; this is not access control.
 
-**Next: P02 — tenant auth and data**, using Supabase Auth/PostgreSQL, server-verified membership, tenant isolation through RLS, migrations and append-only audit foundations. Do not introduce discovery agents until their assigned milestone.
+**Next: P03 — authenticated app shell and workspaces**, after real Supabase integration checks pass. Do not introduce discovery agents until their assigned milestone. Auth email confirmations are infrastructure for the explicitly requested login flow; business external sends, purchases, contracts, payouts, publishing and deletion remain disabled.
 
 Read `AGENTS.md` before work. Preserve `private-context/` as local-only even in a private repository. Never commit client source documents, transcripts, secrets, real customer data or media captures.

@@ -1,5 +1,42 @@
 # Build log
 
+## P02 — 2026-10-10
+
+Implemented Supabase SSR email/password sign-up/sign-in, PKCE confirmation callback, local logout, cookie refresh proxy, per-entry-point server identity guards and fresh membership authorization. Added protected create/select/rename/archive business operations and redacted audit display, with standardized JSON errors, safe redirect allowlist, same-origin mutation checks and bounded input. Auth is disabled with an honest setup message when configuration is missing. Public pages do not query tenant data. No P03 workbench shell, discovery agent, blueprint generator or live business connector was added.
+
+Migration `supabase/migrations/202610100001_core.sql` defines profiles, tenants, memberships, RLS/grants, the transactional owner-onboarding RPC and trigger-based audit append/protection. All five roles are represented; admin is not an approver and no role can execute external work. Remaining canonical entities are explicitly deferred in `docs/DATA_MODEL.md`, with milestone and ownership/validation requirements. Fake SQL-only fixtures and separate real SQL/RLS and Auth/HTTP test runners are included. No actual Supabase project was changed.
+
+### Actual checks and environment
+
+- Initial repository status was clean on `main` tracking `origin/main`; P01 files and project policy inspected. No Supabase environment variables, local env file, CLI or `psql` were available. Docker executable exists, but `docker info` reports its local engine pipe is absent. No engine was started or database silently provisioned.
+- Checked official Supabase SSR/password/RLS and Next.js Proxy documentation and installed package declarations. Installed pinned `@supabase/ssr` 0.12.7, `@supabase/supabase-js` 2.117.3, `server-only` 0.0.1 and PostgreSQL test driver `pg` 8.23.1.
+- `pnpm install --frozen-lockfile`: passed. Existing optional `unrs-resolver` install-script warning remains; lint functions correctly.
+- `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`: passed. **35 unit tests in 4 files**. Build emits dynamic auth, business and API routes plus proxy; marketing remains static. Initial unused logout argument warnings were fixed. Initial sandbox Vitest `spawn EPERM` was rerun with authorized process access and passed. No rules or failing assertions were disabled.
+- `node --check scripts/test-database.mjs` and `node --check scripts/test-auth-http.mjs`: passed syntax checks only, not integration verification.
+- `pnpm test:e2e`: **18 passed**, covering the P01 regression suite plus auth/setup routes, signed-out protected-route redirects, safe API denials, origin rejection and untrusted return paths. Automated accessibility checks and overflow checks passed at desktop 1440, tablet 768 and mobile 390 pixels. Signed-out API returns 503 while configuration is absent, not a pretend authenticated response.
+- Visually inspected sign-in screenshots at all three required widths. Authenticated business screens cannot be rendered/tested against real data without configuration; no fake session bypass was added for screenshots. Screenshots are in `test-results/auth-auth-pages-honest-set-b3bb5--and-responsive-screenshots-{desktop,tablet,mobile}/sign-in.png` and `sign-up.png`; report is `playwright-report/index.html`.
+- `pnpm test:db`: **BLOCKED, runner exit 2**. Missing `TEST_DATABASE_URL` and disposable-target opt-in. No SQL migration, RLS policy, trigger or real permission assertion ran.
+- `pnpm test:integration`: **BLOCKED, runner exit 2**. Missing configured Supabase project, running configured app and confirmed fake test-account credentials. No real email, Auth login, PostgREST or authenticated app mutation was verified.
+- `git check-ignore`: confirms local env, private references, Supabase link metadata and screenshot artifacts stay ignored. `.env.example` contains names only. `git diff --check`: passed. Delivery review excludes confidential files and scans for secret patterns.
+
+### Acceptance evidence boundaries
+
+| Acceptance                                   | Evidence here                                                         | Still required                                        |
+| -------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------- |
+| Signed-out cannot view protected pages/data  | Real browser redirects and safe API denial; unit identity guard tests | Configured anonymous database/HTTP checks             |
+| User creates own business + owner membership | Transactional RPC and real test cases implemented                     | Execute real DB/Auth/UI creation tests                |
+| Owner/operator CRUD and viewer restrictions  | Unit role matrix and server guard tests passed                        | Execute SQL role-permission suite                     |
+| Cross-tenant reads/writes/search/counts      | Membership-derived query implementation and test cases                | Execute real two-tenant SQL/PostgREST/API suite       |
+| Audit cannot be edited/deleted by app        | Grants + trigger implementation and real test cases                   | Execute database checks                               |
+| Forged tenant/role fields denied             | Strict Zod and server boundary unit tests passed                      | Execute real authenticated spoof tests                |
+| Clean database migration                     | Migration runner implemented and syntax-checked as JavaScript         | Apply SQL inside a clean disposable Supabase database |
+
+Audit is append-only against application identities, not immutable against database administrators. It covers committed record changes with redacted summaries; failed attempts use bounded server logs and Auth logs, with deployment retention still undecided. Hand-maintained schema types are clearly labeled; generate/reconcile them when the chosen schema is available. No real personal/customer data was seeded, no live integration ran and all external **business** actions remain disabled. Auth confirmation emails are the explicitly requested login infrastructure when configured.
+
+Manual setup and exact commands: `docs/SUPABASE.md`. Select the test project/region, configure URL/publishable key and origin, apply migrations, enable email confirmations and exact callback URLs, then run the real integration suites. Commit: the P02 commit containing this entry, resolvable with `git log -1 --format=%H -- docs/BUILD_LOG.md`; the final handoff reports its literal SHA and push result.
+
+Next checkpoint: configure and verify P02 against Supabase, then **P03 — authenticated app shell/workspaces**. Stop before discovery or agent work.
+
 ## P01 — 2026-10-10
 
 Implemented the root Next.js foundation, editorial homepage, original operating-map illustration, four-step concept explorer, responsive navigation, 404, loading and retry boundaries. Added semantic CSS/button primitives, local fonts, Zod environment validation, Vitest smoke coverage and a three-viewport Playwright suite. Root `.gitignore` protects private references, environment files, credentials and test/media output.

@@ -1,0 +1,68 @@
+import { z } from "zod";
+
+export const roleSchema = z.enum([
+  "owner",
+  "admin",
+  "operator",
+  "approver",
+  "viewer",
+]);
+export type Role = z.infer<typeof roleSchema>;
+export type Permission =
+  | "business:read"
+  | "business:rename"
+  | "business:archive"
+  | "action:approve"
+  | "action:execute";
+
+export function can(role: Role, permission: Permission): boolean {
+  switch (permission) {
+    case "business:read":
+      return true;
+    case "business:rename":
+      return role === "owner" || role === "admin";
+    case "business:archive":
+      return role === "owner";
+    // No operational approval/execute subsystem exists in P02, for any role.
+    case "action:approve":
+    case "action:execute":
+      return false;
+    default:
+      return false;
+  }
+}
+
+export const tenantIdSchema = z.uuid();
+export const businessNameSchema = z
+  .string()
+  .trim()
+  .min(2)
+  .max(120)
+  .refine(
+    (value) => !/[\u0000-\u001f\u007f]/.test(value),
+    "Use a name without control characters",
+  );
+export const createBusinessSchema = z
+  .object({ name: businessNameSchema })
+  .strict();
+export const updateBusinessSchema = z
+  .object({
+    name: businessNameSchema,
+    version: z.number().int().positive(),
+  })
+  .strict();
+export const credentialsSchema = z.object({
+  email: z.email().trim().max(254),
+  password: z.string().min(12).max(128),
+});
+
+// An allowlist also excludes protocol-relative URLs, encoded slashes, fragments,
+// backslashes, redirect chains and arbitrary same-origin routes.
+export function safeReturnPath(input: unknown): string {
+  if (typeof input !== "string") return "/businesses";
+  if (input === "/businesses") return input;
+  const match = /^\/businesses\/([0-9a-f-]+)$/i.exec(input);
+  return match && tenantIdSchema.safeParse(match[1]).success
+    ? input
+    : "/businesses";
+}

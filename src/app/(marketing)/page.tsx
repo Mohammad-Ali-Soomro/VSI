@@ -165,7 +165,7 @@ export default function Home() {
         <p>
           Explore the concept, from business context to human review.
           <br />
-          The foundation comes first. Tenant auth and data come next.
+          The identity foundation comes first. The workbench comes next.
         </p>
         <Link href="/preview" className={buttonVariants()}>
           Step inside the preview <ArrowRight size={18} aria-hidden="true" />

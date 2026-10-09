@@ -1,0 +1,50 @@
+# Supabase setup and verification
+
+P02 uses `@supabase/ssr` 0.12.7 and `@supabase/supabase-js` 2.117.3. The installed package declarations were checked for `createServerClient`, the `getAll`/`setAll` cookie adapter (including cache headers), PKCE exchange and Auth methods. Next.js 16 uses `proxy.ts` and async `cookies()`.
+
+References checked: [Supabase SSR](https://supabase.com/docs/guides/auth/server-side/creating-a-client?framework=nextjs), [email/password auth](https://supabase.com/docs/guides/auth/passwords), [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), and [Next.js Proxy](https://nextjs.org/docs/app/api-reference/file-conventions/proxy). No deprecated Auth Helpers are used.
+
+## Configure an internal test project
+
+1. Select a Supabase **development/test** project and region. No project is created or modified by this milestone automatically. Keep production/customer information out of initial testing.
+2. In project settings, obtain the project URL and **publishable** key (legacy **anon** key is also supported). Never put a service-role/secret key into this app. Copy `.env.example` to ignored `.env.local` and set:
+   - `APP_ORIGIN`: `http://localhost:3000` locally, or the exact HTTPS origin for a future approved deployment. No path/query/credentials. Use this same origin in the browser.
+   - `SUPABASE_URL`: project HTTPS URL, or the local CLI API URL.
+   - `SUPABASE_PUBLISHABLE_KEY`: publishable/anon key. These settings are server-only because P02 has no browser Supabase client.
+3. Use the official [Supabase CLI installation guide](https://supabase.com/docs/guides/local-development/cli/getting-started). From this repo, run `supabase login`, then `supabase link --project-ref YOUR_TEST_PROJECT_REF`. Confirm the selected project before `supabase db push`. That applies checked-in migration files; do not hand-edit remote schema. Do not pass passwords in shell command arguments or commit linked metadata.
+4. Alternative with a secured `psql` connection to the selected test database: execute `supabase/migrations/202610100001_core.sql` with `ON_ERROR_STOP=1` and a single transaction. Prefer CLI migrations for tracked remote history. Use your password manager/environment for connection details, not checked-in URLs.
+5. Enable email/password authentication, require email confirmation, set minimum password length to 12 and keep anonymous sign-ins disabled. Set Auth Site URL to the exact `APP_ORIGIN`. Allow the exact redirect URL `http://localhost:3000/auth/callback` locally; add only the exact approved HTTPS callback for hosted use. Avoid wildcard production redirects.
+6. Keep Supabase's standard confirmation template that follows `{{ .ConfirmationURL }}`. The SSR signup sets `emailRedirectTo` to `/auth/callback`; Supabase verifies email and redirects with a PKCE code. Open the link in the browser that initiated sign-up, which holds the verifier cookie. An expired or cross-browser link gives a generic recovery message. Do not switch to an implicit access-token URL template.
+7. Configure internal email delivery in Supabase if needed (hosted defaults have delivery/rate restrictions). Local CLI captures mail in Mailpit. Auth confirmation emails are explicitly requested authentication infrastructure; **no business messaging connector is enabled**. Configure provider rate limits; do not disable them to make tests pass.
+8. Restart `pnpm dev`, open `/sign-up`, create a fake internal account, confirm the email, sign in, then create a test business. `/businesses` lists only server-verified memberships. Local-scope logout clears this browser's session; access JWTs already copied elsewhere remain subject to Supabase token expiry, not instant universal revocation.
+
+## Local database option
+
+The app remains one Next.js service. The optional official Supabase CLI development stack needs an already approved/running Docker engine; no custom Dockerfile, compose application or queue service is added. `supabase/config.toml` records local ports, email confirmation and exact redirects. Run `supabase start` and read URLs/keys with `supabase status` locally without pasting secret output into logs or chat. Apply to a **disposable local project** with `supabase db reset`; that command destroys its existing local data, so do not use it on a workspace with valuable records. `db.seed.enabled=false`: fake test identities are never automatically seeded into application databases.
+
+If no local runtime exists, use a dedicated remote development project. There is no need to install Docker just to run the Next.js site. This delivery environment has no configured Supabase keys/connection and its Docker engine is stopped; integration checks have not run here.
+
+## Real SQL/RLS integration tests
+
+Use a **separate clean Supabase test database before applying the VSI migration**. It must already contain Supabase's standard `auth` schema, roles and `auth.uid()`/`auth.jwt()` functions. The migration test will refuse an existing `public.tenants` table. Configure ignored `.env.local` or process environment:
+
+- `TEST_DATABASE_URL`: privileged migration/test connection to the disposable database (SSL according to the provider; never disable certificate verification).
+- `TEST_DATABASE_DISPOSABLE`: `true` to explicitly identify the target as disposable.
+
+Run `pnpm test:db`. The runner takes a transaction-scoped advisory lock, applies the migration, loads fake SQL-only identities and switches to real `anon`/`authenticated` database roles with JWT claim context. It asserts tenant onboarding, two-tenant read/search/count/write isolation, all five role permissions, spoof rejection, membership revocation, optimistic record stamping and audit protection. A final rollback removes all migration/fixture changes, whether checks pass or fail. It never deletes existing tables to obtain a clean state. This tests actual PostgreSQL grants/RLS/triggers, not mocked responses; it does not verify Supabase's HTTP JWT validation, which has a separate suite.
+
+Fixture source: `supabase/tests/fixtures.sql`. Domains are `example.test`; no usable passwords, personal names or real customer records. These fixtures must not be installed into a live project.
+
+## Real Auth and app HTTP integration
+
+After the SQL suite passes, migrate a disposable app test project. Create two distinct, confirmed fake accounts using the implemented sign-up flow. Configure `TEST_USER_A_EMAIL`, `TEST_USER_A_PASSWORD`, `TEST_USER_B_EMAIL`, `TEST_USER_B_PASSWORD` in ignored `.env.local`. Both users must be allowed to create new tenants. Set `TEST_APP_ORIGIN` equal to the running app's `APP_ORIGIN`; the app must use the same Supabase project as the runner. Retain `TEST_DATABASE_DISPOSABLE=true`.
+
+Run `pnpm build`, start `pnpm start` in another terminal, then run `pnpm test:integration`. It verifies real Auth login, transactional onboarding, direct PostgREST isolation/counts, signed-out protection, cookie-based app login, cross-tenant API reads/writes, injected tenant/role rejection, CSRF-origin checks and logout. It creates only uniquely named fake test businesses. Successful tests archive them and retain audit history; failed runs leave fixtures for diagnosis. No deletion endpoint or service key is used. Do not point this runner at production. The SQL suite supplies the additional operator/viewer/admin/approver checks without introducing a membership-management endpoint.
+
+Missing test configuration exits **2 with BLOCKED**, not success or a silently skipped test. Test failures exit 1. Errors never print connection strings, passwords, raw response payloads or database record values. Assertions are labeled for diagnosis without exposing data.
+
+## Schema types and verification limits
+
+`src/lib/supabase/database.types.ts` is a manually maintained P02 contract, explicitly labeled as such. Once the selected schema is applied, use `supabase gen types typescript --linked --schema public` (or `--local`) and review the result before replacing the file. Preserve the narrowed application mutation types if generation exposes broader insert types; actual grants/RLS remain authoritative. No generated-type claim is made without a configured database.
+
+Local unit/browser results, real SQL/RLS results, real Auth/API results and manual email delivery are recorded separately in `docs/BUILD_LOG.md`. Until configured verification succeeds, onboarding, deployed RLS and actual email delivery are unverified—not mocked successes.

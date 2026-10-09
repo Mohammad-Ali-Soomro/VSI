@@ -48,6 +48,9 @@ export function Header() {
           <Link href="/#human-control" onClick={() => setOpen(false)}>
             Human control
           </Link>
+          <Link href="/sign-in" onClick={() => setOpen(false)}>
+            Sign in
+          </Link>
           <Link
             href="/preview"
             className={buttonVariants({ size: "small" })}

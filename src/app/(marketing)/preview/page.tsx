@@ -31,16 +31,17 @@ export default function PreviewPage() {
           <p className="eyebrow">THE BOUNDARY IS PART OF THE PRODUCT</p>
           <h2>A preview, with clear limits.</h2>
           <p>
-            Available today: this website and the concept explorer. Discovery,
-            saved interviews, generated blueprints, approvals and workflow
-            execution are planned capabilities. All external sends, purchases,
-            contracts, payouts, publishing, deletions and sensitive-data
-            disclosure remain disabled.
+            Available today: this website, the concept explorer, and business
+            account access when Supabase is configured. Discovery, saved
+            interviews, generated blueprints, approvals and workflow execution
+            are planned capabilities. All external sends, purchases, contracts,
+            payouts, publishing, deletions and sensitive-data disclosure remain
+            disabled.
           </p>
           <p>
-            <strong>Next milestone: tenant auth and data.</strong> Secure
-            business membership, row-level isolation and audit foundations come
-            before collecting business information.
+            <strong>Next milestone: the authenticated workbench.</strong> The
+            identity and tenancy foundation comes before discovery interviews,
+            operating blueprints or agents.
           </p>
         </div>
       </section>

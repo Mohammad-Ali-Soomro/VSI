@@ -1,5 +1,27 @@
 # Decisions
 
+## 2026-10-10 — P02
+
+### Approved scope
+
+- Supabase Auth/PostgreSQL, migrations, server authorization, tenant RLS, audit append and basic business create/select operations. No AI, connectors, blueprints or full workbench shell.
+- Email/password sign-up/sign-in for internal testing, logout and confirmed-email PKCE callback. Authentication emails are infrastructure for the requested login flow; business external effects remain disabled.
+- Single milestone commit on `main`; real database verification must be reported blocked when configuration is unavailable.
+
+### Engineering choices (not additional founder business approvals)
+
+- Tenant means one isolated business workspace. P02 implements profiles, tenants, memberships and audit events. The remaining canonical entities are explicitly deferred with required contracts in `DATA_MODEL.md`.
+- Any confirmed non-anonymous identity may create a new isolated test business as its owner. Existing memberships confer no cross-business authority. Owner/admin rename, owner archives, other roles read. No role authorizes operational approval or external execution.
+- Membership invitation/editing/ownership transfer and archived-business restoration have no app endpoint yet. Test fixtures use privileged database setup inside a rollback transaction; normal onboarding creates its owner transactionally through a narrow secured RPC.
+- Server-only publishable/anon client and HttpOnly SSR cookies; no browser client or service-role credentials. Current Supabase SSR cookie APIs and Next.js 16 proxy/cookies APIs checked before implementation. Proxy refreshes only; individual entry points verify identity and membership, with PostgreSQL as the final boundary.
+- Audit triggers append redacted committed-change events. Table grants and mutation guards protect against application identities; database administrators remain trusted. Failed attempts use redacted server logs/Auth logs, not misleading success audit rows. Retention and tamper-evident archival remain open.
+- Exact `APP_ORIGIN`, narrowly allowlisted callback destinations, no-store protected responses, bounded JSON requests and generic error contracts. UI mutations carry optimistic versions.
+- Missing Supabase configuration fails closed with a setup message. No credentials, test database or running local database engine were available at implementation time. Types remain explicitly hand-maintained until generation against the chosen project is possible.
+
+### Still unapproved
+
+- Actual Supabase project/region, production authentication/admission policy, invitation policy, retention/deletion/export and log retention. No live deployment or live business integration is authorized by P02.
+
 ## 2026-10-10 — P01
 
 ### Approved by the current task

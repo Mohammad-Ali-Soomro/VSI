@@ -35,3 +35,5 @@ screenshots/
 *.mp4
 *.log
 .vercel/
+supabase/.temp/
+supabase/.branches/
