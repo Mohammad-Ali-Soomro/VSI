@@ -32,3 +32,11 @@ Run `pnpm build` and `pnpm test:e2e`. Each viewport project writes homepage, pre
 ## P03 operator workbench
 
 The existing reference tokens now support a 240px collapsible navigation rail, compact topbar, URL breadcrumbs, editorial page headers, inline metadata and audit rows. Tablet uses a narrower rail; mobile uses a native modal drawer. A small original SVG topology illustrates empty states. Native dialogs provide keyboard containment and focus restoration; reduced motion disables modal entry animation. Onboarding deliberately separates the available create operation from the planned discovery, blueprint and simulation steps. Reproduce signed-in screenshots with pnpm test:workspace.
+
+## Founder palette and readability refinement (2026-10-11)
+
+The developer-supplied blue editorial reference informs bold color, scale and contrast only. The VSI route illustration is original SVG, with no third-party assets or added dependencies. Public styles live in src/app/(marketing)/marketing.css, scoped under .marketing-site.
+
+Palette additions: cobalt #183dcc, ice #edf2ff, peach #f7d2b7 and off-white #fffef6. Existing forest and lavender provide distinct governance and invitation sections. Marketing body copy is 18–22px, navigation/buttons 16px, supporting labels 12–15px; the SVG illustration uses HTML text that reflows into a vertical path on mobile. There are no perpetual animations. Existing reduced-motion behavior disables the one-time path reveal.
+
+Homepage positioning now explains business understanding and an editable blueprint. Available and planned capabilities are labeled separately. The primary CTA opens the authenticated workspace; public concept navigation remains available without sign-in.

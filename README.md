@@ -4,6 +4,8 @@ VSI is a planned, governed business operating kernel: understand a business, pro
 
 **P06 adds versioned Operating Blueprints for the first founder review.** A reviewed discovery snapshot becomes an evidence-linked proposal with explicit unknowns, category decisions, owner edits, comparison, approval for design, a local text export and audit history. Approved versions are preserved; changed discovery makes their source stale. No agent, connector, workflow or external business action is activated. Start with the [founder demo](docs/DEMO_SCRIPT.md), [blueprint setup and boundaries](docs/BLUEPRINTS.md), and [conversation setup](docs/CONVERSATIONS.md).
 
+The 2026-10-11 founder design follow-up refreshes the public landing page with a cobalt, peach, ice, forest and lavender palette, larger typography and clearer discovery-to-blueprint positioning. See [recorded feedback](docs/FOUNDER_FEEDBACK.md) and [design notes](docs/DESIGN.md). Workflow Studio is still planned.
+
 ## Start a fresh clone
 
 Use Node.js 24 LTS (22.12+ is also supported) and pnpm 10.14.0. If pnpm is missing, install it with `npm install --global pnpm@10.14.0`.

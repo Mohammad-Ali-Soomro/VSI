@@ -1,0 +1,657 @@
+/* Public brand surfaces are scoped so the operator workbench keeps its density. */
+.marketing-site {
+  --brand-blue: #183dcc;
+  --brand-blue-hover: #102eaa;
+  --brand-ice: #edf2ff;
+  --brand-peach: #f7d2b7;
+  --brand-white: #fffef6;
+  font-size: 18px;
+}
+.marketing-site .eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+.marketing-site .button,
+.marketing-site .text-link,
+.marketing-site .navigation {
+  font-size: 16px;
+}
+.marketing-site .button {
+  min-height: 52px;
+}
+.marketing-site .site-header {
+  background: var(--brand-blue);
+  color: var(--brand-white);
+  border-color: #ffffff35;
+}
+.marketing-site .header-inner {
+  min-height: 92px;
+}
+.marketing-site .brand-period {
+  color: var(--brand-peach);
+}
+.marketing-site .site-header .button {
+  background: var(--brand-white);
+  color: var(--brand-blue-hover);
+}
+.marketing-site .site-header .button:hover {
+  background: var(--brand-peach);
+}
+.marketing-site .navigation > a:not(.button):hover {
+  color: var(--brand-peach);
+}
+.marketing-site .menu-toggle {
+  color: inherit;
+  border-color: #ffffff75;
+}
+.marketing-site .site-header :focus-visible,
+.intelligence-hero :focus-visible,
+.landing-control :focus-visible {
+  outline-color: var(--brand-peach);
+}
+.intelligence-hero {
+  background: var(--brand-blue);
+  color: var(--brand-white);
+  overflow: clip;
+}
+.intelligence-intro {
+  text-align: center;
+  padding-top: 68px;
+  position: relative;
+  z-index: 1;
+}
+.intelligence-intro > .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.hero-spark {
+  width: 12px;
+  height: 12px;
+  background: var(--brand-peach);
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+}
+.intelligence-intro h1 {
+  font-size: clamp(64px, 7.65vw, 112px);
+  margin: 28px -10px 24px;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.intelligence-intro h1 em {
+  color: var(--brand-peach);
+}
+.intelligence-description {
+  max-width: 690px;
+  margin-inline: auto;
+  font-size: 22px;
+  line-height: 1.55;
+  color: #edf2ff;
+  text-wrap: pretty;
+}
+.intelligence-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.intelligence-actions .button {
+  background: var(--brand-white);
+  color: var(--brand-blue-hover);
+}
+.intelligence-actions .button:hover {
+  background: var(--brand-peach);
+}
+.intelligence-actions .text-link {
+  color: var(--brand-white);
+}
+.intelligence-note {
+  font-size: 14px;
+  margin-top: 20px;
+  color: #e2eaff;
+}
+.intelligence-map {
+  position: relative;
+  isolation: isolate;
+  margin-top: 42px;
+  padding: 24px 0 42px;
+}
+.intelligence-orbits {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 340px;
+  color: #b4c9ff;
+  z-index: -1;
+  pointer-events: none;
+}
+.intelligence-map figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  padding-bottom: 24px;
+  color: #edf2ff;
+}
+.intelligence-map figcaption span:last-child {
+  letter-spacing: 0;
+}
+.intelligence-path {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #ffffff65;
+}
+.intelligence-path li {
+  padding: 30px 26px 4px;
+  display: flex;
+  gap: 18px;
+  position: relative;
+}
+.intelligence-path li:first-child {
+  padding-left: 0;
+}
+.intelligence-path li + li::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: solid #fffef6;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+  top: -5px;
+  left: 0;
+}
+.path-symbol {
+  flex-shrink: 0;
+  padding-top: 7px;
+  color: var(--brand-peach);
+}
+.path-label {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+.intelligence-path h3 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 10px 0;
+}
+.intelligence-path p {
+  font-size: 16px;
+  color: #edf2ff;
+  line-height: 1.5;
+  max-width: 260px;
+}
+.landing-manifesto {
+  background: var(--brand-peach);
+  padding-block: 36px;
+}
+.landing-manifesto > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.landing-manifesto p {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.landing-manifesto p br {
+  display: none;
+}
+.landing-manifesto .text-link {
+  flex-shrink: 0;
+}
+.landing-approach {
+  background: var(--brand-ice);
+  padding-block: 100px;
+}
+.approach-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+}
+.landing-page h2 {
+  font-size: clamp(50px, 4.7vw, 70px);
+  line-height: 1.04;
+}
+.approach-intro h2 {
+  margin-block: 26px;
+}
+.approach-intro h2 em {
+  color: var(--brand-blue-hover);
+}
+.approach-intro > p:not(.eyebrow) {
+  max-width: 470px;
+  font-size: 20px;
+  color: #3c4a61;
+}
+.discovery-excerpt {
+  margin-top: 42px;
+  padding: 28px 30px;
+  background: #dde6ff;
+  border-left: 2px solid var(--brand-blue);
+}
+.discovery-excerpt blockquote {
+  margin: 18px 0;
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.discovery-excerpt p {
+  font-size: 14px;
+  color: #3c4a61;
+}
+.landing-stories article {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 20px;
+  padding: 26px 0 32px;
+  border-top: 1px solid #1a1a1a38;
+}
+.landing-story-number {
+  font-size: 15px;
+  color: var(--brand-blue-hover);
+  padding-top: 4px;
+}
+.landing-stories h3 {
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.landing-stories p {
+  font-size: 18px;
+  line-height: 1.65;
+  color: #3c4a61;
+  margin-block: 14px 18px;
+}
+.landing-story-tag {
+  font-size: 14px;
+  color: var(--brand-blue-hover);
+}
+.landing-control {
+  background: var(--forest);
+  color: var(--brand-white);
+  padding-block: 96px 28px;
+}
+.control-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 110px;
+}
+.control-layout h2 {
+  margin-block: 28px;
+}
+.control-layout h2 em {
+  color: var(--brand-peach);
+}
+.control-layout > div > p:not(.eyebrow) {
+  max-width: 500px;
+  color: #e0ebe7;
+  font-size: 20px;
+}
+.control-layout .button {
+  margin-top: 30px;
+  background: var(--brand-peach);
+}
+.control-layout .button:hover {
+  background: var(--brand-white);
+}
+.landing-principles article {
+  padding: 24px 0;
+  border-top: 1px solid #ffffff45;
+}
+.landing-principles article > span {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: #e0ebe7;
+}
+.landing-principles h3 {
+  margin-block: 12px 10px;
+  font-size: 25px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.landing-principles p {
+  font-size: 18px;
+  color: #e0ebe7;
+}
+.control-seal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid #ffffff45;
+  padding-top: 25px;
+  margin-top: 50px;
+  font-size: 15px;
+}
+.control-seal > span:last-child {
+  margin-left: auto;
+  color: #e0ebe7;
+}
+.landing-closing {
+  background: var(--accent);
+  padding-block: 90px;
+}
+.closing-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+.closing-layout h2 {
+  margin-block: 24px;
+}
+.closing-layout h2 em {
+  color: var(--brand-blue-hover);
+}
+.closing-layout > div > p:not(.eyebrow) {
+  font-size: 20px;
+}
+.closing-invitation {
+  border-left: 1px solid #1a1a1a38;
+  padding-left: 64px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 20px;
+}
+.invitation-mark {
+  font-size: 90px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.09em;
+  color: var(--brand-blue-hover);
+}
+.closing-invitation p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.closing-invitation p svg {
+  flex-shrink: 0;
+}
+.closing-invitation > span:last-child {
+  font-size: 14px;
+  color: #4a3e52;
+}
+.marketing-site .site-footer {
+  font-size: 14px;
+  padding-block: 36px;
+  border: 0;
+}
+.marketing-site .site-footer .brand-period {
+  color: var(--forest);
+}
+/* The public concept explorer shares the more readable type scale. */
+.marketing-site .preview-story > p:not(.eyebrow),
+.marketing-site .preview-boundaries p:not(.eyebrow) {
+  font-size: 18px;
+}
+.marketing-site .preview-story li {
+  font-size: 16px;
+}
+.marketing-site .example-label,
+.marketing-site .example-boundary {
+  font-size: 14px;
+}
+.marketing-site .preview-tabs button span {
+  font-size: 13px;
+}
+@media (max-width: 1100px) {
+  .marketing-site .navigation {
+    gap: 22px;
+  }
+  .approach-layout,
+  .control-layout {
+    gap: 48px;
+  }
+  .intelligence-path li {
+    padding-inline: 16px;
+    gap: 12px;
+  }
+  .intelligence-path h3 {
+    font-size: 31px;
+  }
+  .landing-manifesto p br {
+    display: block;
+  }
+  .closing-invitation {
+    padding-left: 36px;
+  }
+}
+@media (max-width: 800px) {
+  .marketing-site .navigation {
+    gap: 15px;
+  }
+  .marketing-site .navigation .button {
+    gap: 10px;
+    padding-inline: 14px;
+  }
+  .intelligence-intro {
+    padding-top: 48px;
+  }
+  .intelligence-intro h1 {
+    font-size: 72px;
+  }
+  .intelligence-description {
+    font-size: 20px;
+    max-width: 580px;
+  }
+  .intelligence-path li {
+    display: block;
+  }
+  .path-symbol {
+    display: block;
+    margin-bottom: 12px;
+  }
+  .intelligence-path h3 {
+    font-size: 30px;
+  }
+  .intelligence-path p {
+    font-size: 16px;
+  }
+  .approach-layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .approach-intro > p:not(.eyebrow) {
+    max-width: 600px;
+  }
+  .discovery-excerpt {
+    max-width: 600px;
+  }
+  .landing-control {
+    padding-top: 72px;
+  }
+  .control-layout,
+  .closing-layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+  .closing-invitation {
+    border-left: 0;
+    border-top: 1px solid #1a1a1a38;
+    padding: 32px 0 0;
+  }
+  .invitation-mark {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .marketing-site .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.09em;
+  }
+  .marketing-site .header-inner {
+    min-height: 78px;
+  }
+  .intelligence-intro {
+    text-align: left;
+    padding-top: 42px;
+  }
+  .intelligence-intro > .eyebrow {
+    justify-content: flex-start;
+    gap: 9px;
+  }
+  .intelligence-intro h1 {
+    font-size: clamp(48px, 13.85vw, 72px);
+    margin: 24px 0;
+    line-height: 1.02;
+    text-wrap: initial;
+  }
+  .intelligence-description {
+    font-size: 19px;
+  }
+  .intelligence-actions {
+    justify-content: flex-start;
+    gap: 12px 24px;
+    margin-top: 26px;
+  }
+  .intelligence-actions .button {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .intelligence-note {
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 310px;
+    margin-top: 16px;
+  }
+  .intelligence-map {
+    margin-top: 28px;
+    padding-bottom: 30px;
+  }
+  .intelligence-map figcaption {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    padding-bottom: 18px;
+  }
+  .intelligence-map figcaption span:last-child {
+    font-size: 14px;
+  }
+  .intelligence-orbits {
+    height: 100%;
+    opacity: 0.6;
+  }
+  .intelligence-path {
+    grid-template-columns: 1fr;
+  }
+  .intelligence-path li,
+  .intelligence-path li:first-child {
+    display: flex;
+    padding: 22px 0;
+    gap: 20px;
+  }
+  .intelligence-path li + li {
+    border-top: 1px solid #ffffff35;
+  }
+  .intelligence-path li + li::before {
+    display: none;
+  }
+  .path-symbol {
+    margin: 0;
+  }
+  .intelligence-path h3 {
+    font-size: 32px;
+    margin-block: 6px;
+  }
+  .intelligence-path p {
+    max-width: none;
+  }
+  .landing-manifesto {
+    padding-block: 30px;
+  }
+  .landing-manifesto > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .landing-manifesto p {
+    font-size: 32px;
+  }
+  .landing-approach,
+  .landing-closing {
+    padding-block: 64px;
+  }
+  .landing-page h2 {
+    font-size: 50px;
+  }
+  .approach-intro > p:not(.eyebrow),
+  .control-layout > div > p:not(.eyebrow) {
+    font-size: 19px;
+  }
+  .discovery-excerpt {
+    padding: 24px;
+    margin-top: 30px;
+  }
+  .discovery-excerpt blockquote {
+    font-size: 32px;
+  }
+  .landing-stories article {
+    grid-template-columns: 25px 1fr;
+    gap: 14px;
+  }
+  .landing-stories h3 {
+    font-size: 25px;
+  }
+  .landing-stories p,
+  .landing-principles p {
+    font-size: 18px;
+  }
+  .control-seal {
+    gap: 8px;
+  }
+  .control-seal > span:last-child {
+    margin-left: 28px;
+    width: 100%;
+  }
+  .closing-invitation p {
+    align-items: flex-start;
+  }
+  .closing-invitation p svg {
+    margin-top: 6px;
+  }
+  .marketing-site .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .marketing-site .preview-tabs button {
+    flex-direction: column;
+    gap: 0;
+    font-size: 16px;
+    padding-inline: 6px;
+  }
+  .marketing-site .preview-pagination {
+    padding: 16px;
+    gap: 8px;
+  }
+  .marketing-site .preview-pagination .button {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+}

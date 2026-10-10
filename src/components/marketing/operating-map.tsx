@@ -1,115 +1,77 @@
-import {
-  ArrowUpRight,
-  Check,
-  FileText,
-  Fingerprint,
-  GitBranch,
-  LockKeyhole,
-} from "lucide-react";
+import { Fingerprint, GitBranch, ScanEye } from "lucide-react";
 
 export function OperatingMap() {
   return (
     <figure
-      className="operating-map"
-      aria-label="Concept illustration: business context informs a blueprint, which passes through human review before any future execution."
+      className="intelligence-map"
+      aria-label="Concept illustration: your business context becomes a proposed blueprint, then passes through human review. Nothing executes."
     >
-      <div className="map-topline">
-        <span>
-          <span className="status-dot" /> THE OPERATING MAP
-        </span>
-        <span>CONCEPT / 01</span>
-      </div>
-      <div className="map-canvas">
-        <svg
-          className="map-lines"
-          viewBox="0 0 560 510"
-          fill="none"
-          aria-hidden="true"
-        >
+      <svg
+        className="intelligence-orbits"
+        viewBox="0 0 1240 360"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <ellipse cx="620" cy="400" rx="610" ry="340" fill="#244bd4" />
+        {[0, 1, 2, 3, 4].map((ring) => (
           <ellipse
-            cx="290"
-            cy="250"
-            rx="229"
-            ry="204"
+            key={ring}
+            cx="620"
+            cy="400"
+            rx={610 - ring * 72}
+            ry={340 - ring * 32}
             stroke="currentColor"
-            strokeDasharray="2 7"
+            opacity={0.4 - ring * 0.05}
           />
-          <ellipse
-            cx="290"
-            cy="250"
-            rx="166"
-            ry="153"
-            stroke="currentColor"
-            opacity=".5"
-          />
-          <path
-            className="route-line"
-            d="M120 94H260Q288 94 288 126V183M288 294V350Q288 377 323 377H420M288 245H124V375"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <circle cx="288" cy="150" r="4" fill="currentColor" />
-          <circle cx="288" cy="333" r="4" fill="currentColor" />
-          <path
-            d="M48 249h12m-6-6v12m432-88h12m-6-6v12M196 449h12m-6-6v12"
-            stroke="currentColor"
-          />
-        </svg>
-        <div className="map-input">
-          <Fingerprint size={22} strokeWidth={1.4} />
-          <div>
-            <small>01 / UNDERSTAND</small>
-            <strong>Your business, in context.</strong>
-          </div>
-        </div>
-        <div className="map-core">
-          <div className="map-core-label">
-            <GitBranch size={18} />
-            <span>OPERATING BLUEPRINT</span>
-            <ArrowUpRight size={16} />
-          </div>
-          <h3>
-            From knowledge
-            <br />
-            to a way of working.
-          </h3>
-          <div className="blueprint-tags">
-            <span>People</span>
-            <span>Process</span>
-            <span>Permissions</span>
-          </div>
-          <div className="map-core-footer">
-            <span className="status-dot" /> Proposed, never self-authorized
-          </div>
-        </div>
-        <div className="map-evidence">
-          <FileText size={17} />
-          <span>
-            Evidence
-            <br />
-            <small>Attached along the way</small>
-          </span>
-        </div>
-        <div className="map-gate">
-          <span className="gate-icon">
-            <Check size={20} />
-          </span>
-          <div>
-            <small>02 / HUMAN REVIEW</small>
-            <strong>You hold the permission.</strong>
-          </div>
-          <LockKeyhole size={16} />
-        </div>
-        <span className="map-margin-label">CONTEXT → CLARITY → CONTROL</span>
-      </div>
+        ))}
+        <path
+          className="route-line"
+          d="M40 310Q300 30 620 170T1200 110M130 360Q620 -40 1110 360M350 360Q620 20 890 360"
+          stroke="currentColor"
+          opacity=".5"
+        />
+        <path d="M0 270H1240M0 320H1240" stroke="currentColor" opacity=".2" />
+        <circle cx="620" cy="170" r="7" fill="#f7d2b7" />
+        <circle cx="205" cy="194" r="4" fill="currentColor" />
+        <circle cx="1034" cy="163" r="4" fill="currentColor" />
+      </svg>
       <figcaption>
-        <span>
-          Designed for a business.
-          <br />
-          <strong>Accountable to its people.</strong>
-        </span>
-        <span className="concept-badge">Illustrative preview</span>
+        <span>THE PATH FROM CONTEXT TO CLARITY</span>
+        <span>Illustrative preview</span>
       </figcaption>
+      <ol className="intelligence-path">
+        <li>
+          <span className="path-symbol">
+            <Fingerprint size={28} strokeWidth={1.4} aria-hidden="true" />
+          </span>
+          <div>
+            <span className="path-label">01 / DISCOVER</span>
+            <h3>Your business.</h3>
+            <p>The people, processes and exceptions.</p>
+          </div>
+        </li>
+        <li>
+          <span className="path-symbol">
+            <GitBranch size={28} strokeWidth={1.4} aria-hidden="true" />
+          </span>
+          <div>
+            <span className="path-label">02 / SHAPE</span>
+            <h3>A clearer blueprint.</h3>
+            <p>Proposed, never self-authorized.</p>
+          </div>
+        </li>
+        <li>
+          <span className="path-symbol">
+            <ScanEye size={28} strokeWidth={1.4} aria-hidden="true" />
+          </span>
+          <div>
+            <span className="path-label">03 / REVIEW</span>
+            <h3>Your judgment.</h3>
+            <p>Inspect. Revise. Approve for design.</p>
+          </div>
+        </li>
+      </ol>
     </figure>
   );
 }

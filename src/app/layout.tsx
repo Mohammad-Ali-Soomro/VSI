@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | VSI",
   },
   description:
-    "An early look at Ventured Super Intelligence: a planned business operating kernel connecting discovery, operating blueprints and human control.",
+    "Ventured Super Intelligence: a governed AI operating foundation. Explore your business through deep discovery and review an editable operating blueprint.",
   robots: { index: false, follow: false },
 };
 

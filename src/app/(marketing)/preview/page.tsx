@@ -12,7 +12,7 @@ export default function PreviewPage() {
         <ArrowLeft size={16} aria-hidden="true" /> Back to the overview
       </Link>
       <div className="preview-heading">
-        <p className="eyebrow">AN INTERACTIVE CONCEPT / P01</p>
+        <p className="eyebrow">AN INTERACTIVE CONCEPT</p>
         <h1>
           How it’s intended
           <br />
@@ -31,17 +31,19 @@ export default function PreviewPage() {
           <p className="eyebrow">THE BOUNDARY IS PART OF THE PRODUCT</p>
           <h2>A preview, with clear limits.</h2>
           <p>
-            Available today: this website, the concept explorer, and business
-            account access when Supabase is configured. Discovery, saved
-            interviews, generated blueprints, approvals and workflow execution
-            are planned capabilities. All external sends, purchases, contracts,
+            Available in the signed-in prototype: business workspaces, saved
+            discovery interviews, versioned blueprints and human review for
+            design. This public explorer uses illustrative examples; it does not
+            save an interview or generate a blueprint. Workflow editing and
+            execution are planned. All external sends, purchases, contracts,
             payouts, publishing, deletions and sensitive-data disclosure remain
             disabled.
           </p>
           <p>
-            <strong>Next milestone: the authenticated workbench.</strong> The
-            identity and tenancy foundation comes before discovery interviews,
-            operating blueprints or agents.
+            <strong>Try the founder prototype.</strong> Sign in with your test
+            account to explore discovery and blueprint review. AI can run in
+            explicitly labeled scripted mock mode; live generation requires
+            server-side provider configuration. Approval is for design only.
           </p>
         </div>
       </section>

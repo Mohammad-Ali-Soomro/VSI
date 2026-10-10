@@ -1,11 +1,13 @@
 # Founder release feedback
 
-No founder feedback has been recorded for this release yet. This file is a sanitized decision log template, not a transcript or approval record.
+The developer relayed founder design feedback on 2026-10-11 after the first demo. This records the requested visual changes, not blanket acceptance of every functional journey or approval of a business blueprint.
 
-During the walkthrough, record proposed changes locally under ignored private-context first. Remove personal names, client details, credentials and confidential commercial terms before adding an entry here. Business-specific category decisions belong in the application's auditable review flow. A note here cannot approve a blueprint or authorize execution.
+| Date / release             | Screen / category   | Observed problem                                         | Sanitized requested change                                                                                                | Decision owner                 | State / next action                                                                  |
+| -------------------------- | ------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------ |
+| 2026-10-11 / P06 follow-up | Landing palette     | Cream dominates; the page needs more color and contrast. | Introduce a cohesive richer palette, inspired by the supplied blue editorial reference, with an original VSI composition. | Founder feedback via developer | Implemented; three-viewport visual/accessibility QA passed. Founder recheck pending. |
+| 2026-10-11 / P06 follow-up | Landing positioning | The opening does not explain the product clearly enough. | Add a direct hook explaining VSI and the available discovery-to-blueprint experience.                                     | Founder feedback via developer | Implemented; founder recheck pending.                                                |
+| 2026-10-11 / P06 follow-up | Public typography   | Small text is hard to notice and read.                   | Increase navigation, body, illustration and supporting label sizes; check contrast and all three viewport sizes.          | Founder feedback via developer | Implemented; three-viewport visual/accessibility QA passed. Founder recheck pending. |
 
-| Date / release       | Screen / category | Observed problem | Sanitized requested change | Decision owner             | State / next action |
-| -------------------- | ----------------- | ---------------- | -------------------------- | -------------------------- | ------------------- |
-| Pending founder test | —                 | —                | —                          | Developer / founder review | Awaiting review     |
+This increment addresses public landing and concept-preview readability before Workflow Studio. Workbench-wide design acceptance has not been reported. External execution remains disabled.
 
-For each accepted change, distinguish product feedback from a business assumption. Record the affected blueprint version and category without copying sensitive source answers. Link approved engineering decisions from DECISIONS.md; leave unresolved choices in OPEN_QUESTIONS.md. Re-run the applicable security/UI checks before delivery.
+Record future observations with screen, expected behavior, observed behavior, requested change and decision status. Keep confidential source notes under ignored private-context; only sanitized product feedback belongs here. Business-specific decisions belong in the application's auditable review flow. This log cannot approve a blueprint or authorize execution.

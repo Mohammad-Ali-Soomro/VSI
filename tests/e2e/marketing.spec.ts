@@ -8,7 +8,7 @@ test("homepage, real destinations and responsive visual report", async ({
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Intelligence,with intention.",
+    "AI that understandshow your business works.",
   );
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({
@@ -20,6 +20,11 @@ test("homepage, real destinations and responsive visual report", async ({
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+  await page
+    .getByRole("link", { name: "Open your workspace", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fapp$/);
+  await page.goto("/");
   const menu = page.getByRole("button", { name: "Open navigation" });
   if (await menu.isVisible()) {
     await menu.click();

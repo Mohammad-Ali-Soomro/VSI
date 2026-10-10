@@ -84,3 +84,10 @@
 - Reuse the pinned Agents SDK for a server-only structured proposal with no tools, one run turn, bounded token/input/output/time and persistent reservation ceilings. Mock fixtures are explicitly scripted. Live blueprint model selection and provider spend/data policies remain operator decisions.
 - Export is a local plain-text summary, not a public share URL or guaranteed anonymization. The human reviews business details before sharing. Founder feedback starts empty and must be sanitized; private transcripts remain ignored.
 - Founder hands-on testing is the next checkpoint before P07. See BLUEPRINTS.md and DEMO_SCRIPT.md.
+
+## Founder visual feedback follow-up (2026-10-11)
+
+- Founder feedback relayed by the developer requests a richer palette, a clearer product hook and larger public typography. This supersedes the cream-dominant landing treatment; it is not a request to copy the supplied reference brand or use its imagery.
+- Use an original cobalt hero with peach display accents, ice-blue discovery section, forest governance section and lavender invitation. Retain EB Garamond and Figtree. Scope public styles to the marketing layout so operator workbench density is unchanged.
+- Public copy now distinguishes available discovery/blueprint review from planned workflows and execution. Workspace CTAs use the existing protected route; the no-login explorer remains an explicitly illustrative preview.
+- This feedback refinement precedes P07 implementation. The recorded design review is not blanket functional sign-off. No workflow editor, SOP ingestion, database change or live operation is introduced here.

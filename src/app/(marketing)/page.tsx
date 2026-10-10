@@ -1,178 +1,211 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  LockKeyhole,
+} from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { OperatingMap } from "@/components/marketing/operating-map";
 
 const stories = [
   {
     number: "01",
-    title: "Understand before acting.",
-    text: "Every business has its own logic. Planned discovery interviews will explore your customers, work, tools and decisions—before proposing how anything should run.",
-    tag: "Deep business discovery",
+    title: "Go deeper than a business description.",
+    text: "Explore how customers find you, what you deliver, where work gets stuck, and who makes the decisions. Save your interview, correct an answer, and pick up where you left off.",
+    tag: "Discovery · Available in the prototype",
   },
   {
     number: "02",
-    title: "Give the work a blueprint.",
-    text: "Turn that context into a proposed operating model. Roles, workflows, unknowns and approval boundaries, made visible for you to review and revise.",
-    tag: "A reviewable operating blueprint",
+    title: "See the operating plan. Question every part.",
+    text: "Review a proposed blueprint of roles, workflows, evidence and human handoffs. Trace ideas to your answers, edit the details, and keep a history of each version.",
+    tag: "Blueprint review · Available in the prototype",
   },
   {
     number: "03",
-    title: "Keep the reasoning in reach.",
-    text: "The intended next layer connects bounded workflows with their sources, outcomes and human owners. So a useful output can also be an accountable one.",
-    tag: "Workflows with evidence",
+    title: "Define the boundaries before the work.",
+    text: "The next step is to turn reviewed plans into bounded workflows, then test them in simulation. Every consequential action will need explicit authority and evidence.",
+    tag: "Workflow studio & simulation · Planned",
   },
 ];
 
 export default function Home() {
   return (
-    <main id="main">
-      <section className="hero container" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="status-dot" /> VENTURED SUPER INTELLIGENCE
-          </p>
-          <h1 id="hero-title">
-            Intelligence,
-            <br />
-            with <em>intention.</em>
-          </h1>
-          <p className="hero-description">
-            Your business is more than a collection of tasks.
-            <br className="desktop-break" /> Its intelligence should be, too.
-          </p>
-          <p className="hero-support">
-            A new foundation for understanding your business, shaping how work
-            happens, and keeping people in control.
-          </p>
-          <div className="hero-actions">
-            <Link href="/preview" className={buttonVariants()}>
-              Explore the preview <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-            <a href="#approach" className="text-link">
-              See the approach <ArrowDown size={16} aria-hidden="true" />
-            </a>
+    <main id="main" className="landing-page">
+      <section className="intelligence-hero" aria-labelledby="hero-title">
+        <div className="container">
+          <div className="intelligence-intro">
+            <p className="eyebrow">
+              <span className="hero-spark" aria-hidden="true" /> VENTURED SUPER
+              INTELLIGENCE
+            </p>
+            <h1 id="hero-title">
+              AI that understands
+              <br />
+              <em>how your business works.</em>
+            </h1>
+            <p className="intelligence-description">
+              A governed AI operating foundation. Turn the way your business
+              works into a clear, editable blueprint—with you in control.
+            </p>
+            <div className="intelligence-actions">
+              <Link
+                href="/app"
+                className={buttonVariants({ variant: "light" })}
+              >
+                Open your workspace{" "}
+                <ArrowUpRight size={20} aria-hidden="true" />
+              </Link>
+              <Link href="/preview" className="text-link">
+                Explore the preview <ArrowRight size={20} aria-hidden="true" />
+              </Link>
+            </div>
+            <p className="intelligence-note">
+              Founder prototype · Discovery & blueprints · No external execution
+            </p>
           </div>
-          <p className="prototype-note">
-            <span className="tiny-line" /> Early prototype. A vision you can
-            explore.
-          </p>
+          <OperatingMap />
         </div>
-        <OperatingMap />
       </section>
-      <div className="container thesis-strip">
-        <span>BUILT AROUND YOUR BUSINESS</span>
-        <p>
-          Context first.<span>Clear boundaries.</span>Human judgment.
-        </p>
-        <span className="strip-mark" aria-hidden="true">
-          ↗
-        </span>
+      <div className="landing-manifesto">
+        <div className="container">
+          <p>
+            Built around <em>your business.</em>
+            <br /> Accountable to <em>your judgment.</em>
+          </p>
+          <a href="#approach" className="text-link">
+            Discover the approach <ArrowDown size={20} aria-hidden="true" />
+          </a>
+        </div>
       </div>
       <section
         id="approach"
-        className="container approach section-space"
+        className="landing-approach"
         aria-labelledby="approach-title"
       >
-        <div className="section-intro">
-          <p className="eyebrow">THE APPROACH / PLANNED CAPABILITIES</p>
-          <h2 id="approach-title">
-            Before a business runs,
-            <br />
-            it needs to be <em>understood.</em>
-          </h2>
-          <p>
-            We’re building toward a connected way of working.
-            <br />
-            One considered step at a time.
-          </p>
-        </div>
-        <div className="stories">
-          {stories.map((story) => (
-            <article className="story" key={story.number}>
-              <span className="story-number">{story.number}</span>
-              <div>
-                <h3>{story.title}</h3>
-                <p>{story.text}</p>
-                <span className="story-tag">
-                  {story.tag} <MoveUpRight size={14} aria-hidden="true" />
-                </span>
-              </div>
-            </article>
-          ))}
+        <div className="container approach-layout">
+          <div className="approach-intro">
+            <p className="eyebrow">FROM BUSINESS CONTEXT TO A WORKING PLAN</p>
+            <h2 id="approach-title">
+              First, understand.
+              <br />
+              Then, <em>orchestrate.</em>
+            </h2>
+            <p>
+              Your customers. Your exceptions. Your way of delivering. Useful
+              business AI starts with understanding all of it.
+            </p>
+            <div className="discovery-excerpt">
+              <span className="eyebrow">THE QUESTIONS THAT MATTER</span>
+              <blockquote>
+                “What proves the work is done—and who decides it’s good enough?”
+              </blockquote>
+              <p>An example discovery question, not a customer quote.</p>
+            </div>
+          </div>
+          <div className="landing-stories">
+            {stories.map((story) => (
+              <article key={story.number}>
+                <span className="landing-story-number">{story.number}</span>
+                <div>
+                  <h3>{story.title}</h3>
+                  <p>{story.text}</p>
+                  <span className="landing-story-tag">{story.tag}</span>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
       <section
         id="human-control"
-        className="control-section"
+        className="landing-control"
         aria-labelledby="control-title"
       >
-        <div className="container control-inner">
+        <div className="container control-layout">
           <div>
-            <p className="eyebrow">HUMAN CONTROL, BY DESIGN</p>
+            <p className="eyebrow">HUMAN CONTROL IS THE FOUNDATION</p>
             <h2 id="control-title">
-              More possibility.
+              Ambitious AI.
               <br />
-              <em>Never a blank check.</em>
+              <em>Explicit boundaries.</em>
             </h2>
             <p>
-              The goal is useful autonomy within explicit boundaries. People
-              define the authority. The system works within it.
+              Seeing a plan is different from authorizing an action. VSI keeps
+              that distinction visible, from the first answer to the final
+              review.
             </p>
             <Link
               href="/preview#boundaries"
               className={buttonVariants({ variant: "light" })}
             >
               Explore the boundaries{" "}
-              <ArrowUpRight size={18} aria-hidden="true" />
+              <ArrowUpRight size={20} aria-hidden="true" />
             </Link>
           </div>
-          <div className="control-principles">
-            <div>
-              <span>01 / AUTHORITY</span>
-              <h3>Permission is specific.</h3>
+          <div className="landing-principles">
+            <article>
+              <span>01 / KNOW WHAT IS KNOWN</span>
+              <h3>Evidence, alongside the idea.</h3>
               <p>
-                Planned approvals bind to an exact action. Change the action,
-                and it needs a new decision.
+                Inspect source answers, proposed assumptions and missing
+                information before accepting a blueprint.
               </p>
-            </div>
-            <div>
-              <span>02 / ACCOUNTABILITY</span>
-              <h3>Evidence stays with the work.</h3>
+            </article>
+            <article>
+              <span>02 / KEEP THE DECISION</span>
+              <h3>Your review has a record.</h3>
               <p>
-                Sources, limits and human ownership belong alongside meaningful
-                outputs.
+                Edit categories, explain changes and approve a version for
+                design. Approval never turns on live operations.
               </p>
-            </div>
-            <div>
+            </article>
+            <article>
               <span>03 / TODAY’S BOUNDARY</span>
-              <h3>Explore freely. Nothing executes.</h3>
+              <h3>Nothing acts outside the workspace.</h3>
               <p>
-                This prototype has no live agents, connected tools or external
-                actions.
+                No external sends, purchases or connected business operations.
+                Workflow execution remains a future milestone.
               </p>
-            </div>
+            </article>
           </div>
         </div>
+        <div className="container control-seal">
+          <LockKeyhole size={20} aria-hidden="true" />
+          <span>External execution disabled.</span>
+          <span>By design, at this stage.</span>
+        </div>
       </section>
-      <section className="container closing section-space">
-        <p className="eyebrow">AN EARLY LOOK AT WHAT’S NEXT</p>
-        <h2>
-          A thoughtful beginning.
-          <br />
-          <em>A clearer way forward.</em>
-        </h2>
-        <p>
-          Explore the concept, from business context to human review.
-          <br />
-          The identity foundation comes first. The workbench comes next.
-        </p>
-        <Link href="/preview" className={buttonVariants()}>
-          Step inside the preview <ArrowRight size={18} aria-hidden="true" />
-        </Link>
-        <span className="closing-watermark" aria-hidden="true">
-          vsi.
-        </span>
+      <section className="landing-closing" aria-labelledby="closing-title">
+        <div className="container closing-layout">
+          <div>
+            <p className="eyebrow">START WITH THE BUSINESS YOU KNOW</p>
+            <h2 id="closing-title">
+              Make the way you work
+              <br />
+              <em>visible.</em>
+            </h2>
+            <p>
+              Bring a test business. Explore its operations.
+              <br />
+              Review what VSI understands.
+            </p>
+          </div>
+          <div className="closing-invitation">
+            <span className="invitation-mark" aria-hidden="true">
+              vsi.
+            </span>
+            <p>
+              <Check size={19} aria-hidden="true" /> Saved interviews & editable
+              blueprints
+            </p>
+            <Link href="/app" className={buttonVariants()}>
+              Enter the prototype <ArrowUpRight size={20} aria-hidden="true" />
+            </Link>
+            <span>Sign in with your test account to begin.</span>
+          </div>
+        </div>
       </section>
     </main>
   );

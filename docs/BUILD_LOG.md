@@ -1,5 +1,24 @@
 # Build log
 
+## Founder visual feedback follow-up - 2026-10-11
+
+Implemented the reported first-demo design feedback before P07: original cobalt editorial hero and orbital discovery-to-blueprint illustration, peach transition, ice-blue discovery section, forest governance section and lavender invitation. Larger public typography (18-22px body, 16px navigation/actions, 12-15px supporting labels) replaces the tiny marketing labels. Headline explains VSI; copy distinguishes available interviews/blueprint review from planned workflows. Primary CTA opens the existing protected workspace, while the public explorer remains illustrative. Its stale P01/P02 capability statements were corrected.
+
+Public styles are scoped in src/app/(marketing)/marketing.css. No authenticated UI, domain logic, database, AI provider configuration or external execution changed. No dependencies or external imagery were added. Sanitized requested changes are recorded in FOUNDER_FEEDBACK.md; further founder acceptance is not implied.
+
+Verification:
+
+- pnpm lint, pnpm typecheck and pnpm build passed. pnpm test: 74 tests in 10 files passed. Windows sandbox subprocess restrictions initially blocked Vitest and the Next TypeScript worker; reruns with process permission passed without changing checks.
+- pnpm test:e2e: 18/18 passed at 1440/768/390 CSS px, including public navigation, primary workspace auth redirect, signed-out API denial, concept keyboard controls, mobile menu Escape/focus, no overflow, reduced motion, branded 404 and axe WCAG A/AA with zero reported violations.
+- The first browser attempt reused the old demo server and encountered stale markup/missing assets after rebuilding. Identified the VSI port owner, restarted with the current production build, and reran the full browser suite successfully.
+- Visually inspected full-page homepage screenshots at all three widths. QA paths: test-results/marketing-homepage-real-de-ae90d-nd-responsive-visual-report-{desktop,tablet,mobile}/homepage.png. First-screen captures: artifacts/landing-review/{desktop,tablet,mobile}.png. HTML report: playwright-report/index.html. Reports/captures remain gitignored.
+- pnpm format:check and git diff --check passed. Repository metadata confirms private visibility, main default and push permission; origin fetch showed 0/0 divergence. Environment/private-context/capture files remain ignored. Delivery source and built browser assets passed the secret-value scan.
+- No database integration rerun was needed for this public-only change; no model calls were made. Existing real Auth/database test evidence belongs to the P06 entry below.
+
+No manual configuration is needed. External actions remain disabled. The refreshed page is ready for developer/founder visual review. Next milestone: P07 Workflow Studio/SOP intake; this follow-up implements the requested public design corrections only.
+
+Commit: the commit containing this log entry; resolve with git log -1 --format=%H -- docs/BUILD_LOG.md. Final delivery reports the exact SHA and push outcome.
+
 ## P06 - 2026-10-10
 
 Implemented the first founder-review release: a typed, versioned Operating Blueprint generated from a reviewed tenant discovery snapshot. Twelve categories cover business boundaries, commercial model, canonical entities, lifecycle/triggers, people, proposed agent jobs, connectors/tools, evidence, approvals/handoffs, failure recovery, KPIs and risks/priorities. Every workflow/agent cites known, current question IDs. All generated items remain proposed/assumption; deterministic critical gaps cannot disappear. No business execution is enabled.
