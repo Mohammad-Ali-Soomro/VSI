@@ -218,6 +218,11 @@ export function Conversation({
           )}
           <button onClick={() => setReview(true)}>Review gaps</button>
           <Link href={"?view=debug"}>Structured editor</Link>
+          {["review", "completed"].includes(data.session.status) && (
+            <Link href={`/app/businesses/${data.session.tenant_id}/blueprint`}>
+              Review operating blueprint
+            </Link>
+          )}
         </div>
       </div>
       <div className="conversation-layout">

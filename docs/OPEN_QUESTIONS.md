@@ -18,3 +18,10 @@ Next phase: **P06 - versioned blueprint generation and human review**. Execution
 
 - Which explicit OpenAI model, spending ceiling, price inputs and provider data-retention settings are approved for founder testing? No live model was available for P05 verification.
 - Define signing-key rotation and recovery, transcript retention/export, broader vertical evaluation cases and trusted production operations before rollout.
+
+## P06 founder checkpoint
+
+- Moses must test the interview-to-blueprint review release before P07. Capture sanitized requested changes in FOUNDER_FEEDBACK.md; no founder acceptance is assumed.
+- Confirm named responsibilities, jurisdiction, authority thresholds, actual connector choices and KPI baselines per business. Gaps are not resolved by design approval.
+- Live blueprint model quality, prices/spend limits and provider data handling remain unverified without explicit live configuration.
+- Delegated design review, large-history pagination, advanced structured editing, automated merge assistance and production export/retention policy remain future decisions.

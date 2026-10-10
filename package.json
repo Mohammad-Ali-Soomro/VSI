@@ -25,7 +25,10 @@
     "discovery:fixture": "node --env-file-if-exists=.env.local scripts/discovery-fixture.mjs",
     "test:discovery": "playwright test --config playwright.discovery.config.ts",
     "test:conversation:db": "node --env-file-if-exists=.env.local scripts/test-conversation-db.mjs",
-    "test:conversation": "playwright test --config playwright.conversation.config.ts"
+    "test:conversation": "playwright test --config playwright.conversation.config.ts",
+    "test:blueprint:db": "node --env-file-if-exists=.env.local scripts/test-blueprint-db.mjs",
+    "test:blueprint": "playwright test --config playwright.blueprint.config.ts",
+    "demo:seed": "node --env-file-if-exists=.env.local scripts/demo-seed.mjs"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "5.3.0",

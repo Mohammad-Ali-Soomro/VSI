@@ -15,14 +15,14 @@ All tenant children have indexed tenant FKs. `tenants.id` is the root identifier
 
 ### Explicitly deferred canonical entities
 
-The task permits explicit deferral instead of speculative tables. The discovery entities below are now implemented in P04; later entities remain deferred:
+The task permits explicit deferral instead of speculative tables. Discovery and blueprint entities below are implemented; later execution entities remain deferred:
 
 | Entity                 | Milestone       | Required contract when added                                                                             |
 | ---------------------- | --------------- | -------------------------------------------------------------------------------------------------------- |
 | `discovery_sessions`   | P04 implemented | Tenant, actor, state, version, timestamps, audited transitions                                           |
 | `discovery_messages`   | P04 implemented | Tenant/session composite FK, provenance, ordered content, timestamps                                     |
 | `discovery_answers`    | P04 implemented | Tenant/session composite FK, revisable answer provenance, version and timestamps                         |
-| `business_blueprints`  | P06             | Tenant/session link, immutable versions, validated schema-versioned configuration, review state          |
+| `business_blueprints`  | P06 implemented | Tenant/session link, preserved approved versions, versioned proposal contract, explicit category review  |
 | `workflow_definitions` | P07             | Tenant, typed versioned graph, ownership and validation state                                            |
 | `work_items`           | P08             | Tenant/workflow link, assignee, explicit state, attempts, deadlines and evidence                         |
 | `action_requests`      | P09             | Tenant, exact action/hash, policy version, initiator and expiration                                      |
@@ -77,3 +77,7 @@ See [DISCOVERY.md](DISCOVERY.md) for full schema, trust boundaries and state rul
 ## P05 conversation artifacts
 
 Migrations 004 and 005 add discovery_turns with tenant/session foreign keys, actor and timestamps, unique per-session request IDs, lease-fenced attempts, bounded versioned proposal JSON, usage and server HMAC signature. Membership-filtered reads and secured claim/finish RPCs replace direct table writes. Daily reservation limits use recent updates so retries of old turns cannot bypass the ceiling. The application verifies signatures before trusting any assistant output or usage; database artifacts alone are not attested. Canonical facts still require explicit human confirmation through P04. See docs/CONVERSATIONS.md.
+
+## P06 proposal data
+
+Migrations 006/007 add business_blueprints, blueprint_reviews and blueprint_runs. Every row is tenant-owned with timestamps and composite source ownership checks. Runs reserve bounded generation attempts and database-hashed snapshots. Drafts carry monotonically increasing business versions and optimistic edit revisions. Approved content and review history are protected from application updates/deletes; source staleness is derived without rewriting history. Review/approval and redacted audit append in one transaction. No operational workflow or agent tables are populated. See BLUEPRINTS.md for authority, direct-RPC trust boundaries and history limits.

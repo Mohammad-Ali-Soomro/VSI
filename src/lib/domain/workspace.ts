@@ -21,12 +21,6 @@ export const workspaceSchema = z
   })
   .strict();
 export const plannedSections = {
-  blueprint: {
-    label: "Blueprint",
-    title: "A plan you can inspect.",
-    description:
-      "A versioned operating blueprint will turn discovery into a proposal for human review. Nothing will become executable simply because it was generated.",
-  },
   workflows: {
     label: "Workflows",
     title: "Make the process explicit.",

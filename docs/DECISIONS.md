@@ -74,3 +74,13 @@
 - Persistent reservations, idempotency keys, lease fencing, database rate ceilings and bounded manual retries protect turns across server instances. HMAC signatures prevent direct database callers from fabricating application-accepted assistant output or usage. Raw database artifacts remain untrusted; no new service-role key is needed.
 - Server-only signing secret generated in ignored local configuration. Provider usage is stored only when available; costs are estimates only when explicit prices are configured. Missing usage/prices are never reported as zero. Live smoke is blocked until a key and model are configured.
 - No P06 blueprint generation or configuration activation was added. See docs/CONVERSATIONS.md for limits, provenance, setup and recovery.
+
+## P06 - founder design release (2026-10-10)
+
+- A reviewed discovery snapshot is the only generation source. Database-computed SHA-256 and session revision checks prevent stale approval. Normalized answers, provenance and required gaps are retained; raw transcript is excluded from model input.
+- Twelve explicit category decisions and gap acknowledgment gate approval for design. Only active owners can review/approve in this milestone; admin/operator can generate, approver/viewer read only. This is an engineering restriction, not delegated operational authority. External execution remains disabled.
+- Generation assigns a new per-business version; draft review uses optimistic revisions. Approved rows and review events are protected from application mutation. Database administrators remain a trust boundary. Earlier approved versions are never rewritten to superseded; supersession is historical context, not an active execution configuration.
+- Regeneration surfaces conflicts with earlier owner edits through comparison and requires all categories to be reviewed again. Automatic semantic merging is deferred. Model-supplied content is always proposed/assumption and cannot create connectors, credentials, tables or permissions.
+- Reuse the pinned Agents SDK for a server-only structured proposal with no tools, one run turn, bounded token/input/output/time and persistent reservation ceilings. Mock fixtures are explicitly scripted. Live blueprint model selection and provider spend/data policies remain operator decisions.
+- Export is a local plain-text summary, not a public share URL or guaranteed anonymization. The human reviews business details before sharing. Founder feedback starts empty and must be sanitized; private transcripts remain ignored.
+- Founder hands-on testing is the next checkpoint before P07. See BLUEPRINTS.md and DEMO_SCRIPT.md.

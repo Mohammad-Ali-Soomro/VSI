@@ -1,6 +1,7 @@
 import type { Answer, Session, Message, Revision } from "@/lib/discovery/model";
 import type { Turn } from "@/lib/discovery/conversation";
-// Hand-maintained P02-P05 schema contract. Regenerate against the configured database
+import type { BlueprintRow, Review, Run } from "@/lib/blueprint/model";
+// Hand-maintained P02-P06 schema contract. Regenerate against the configured database
 // using the command in docs/SUPABASE.md; do not describe this as generated output.
 export type Role = "owner" | "admin" | "operator" | "approver" | "viewer";
 type Stamp = { created_at: string; updated_at: string; version: number };
@@ -32,7 +33,8 @@ export type AuditEvent = {
     | "tenants"
     | "memberships"
     | "discovery_sessions"
-    | "discovery_answers";
+    | "discovery_answers"
+    | "business_blueprints";
   entity_id: string;
   action: "insert" | "update" | "delete";
   request_id: string;
@@ -61,9 +63,48 @@ export type Database = {
       discovery_messages: Table<Message>;
       discovery_answer_revisions: Table<Revision>;
       discovery_turns: Table<Turn & { signature: string | null }>;
+      business_blueprints: Table<BlueprintRow>;
+      blueprint_reviews: Table<Review>;
+      blueprint_runs: Table<Run>;
     };
     Views: { [_ in never]: never };
     Functions: {
+      begin_blueprint: {
+        Args: { p_tenant: string; p_session: string; p_request: string };
+        Returns: { claimed: boolean; run: Run };
+      };
+      finish_blueprint: {
+        Args: {
+          p_tenant: string;
+          p_run: string;
+          p_content: unknown;
+          p_model: string;
+          p_notes: string;
+          p_error: string | null;
+        };
+        Returns: string | null;
+      };
+      review_blueprint: {
+        Args: {
+          p_tenant: string;
+          p_blueprint: string;
+          p_revision: number;
+          p_category: string;
+          p_decision: string;
+          p_note: string;
+          p_category_content: unknown;
+        };
+        Returns: undefined;
+      };
+      approve_blueprint: {
+        Args: {
+          p_tenant: string;
+          p_blueprint: string;
+          p_revision: number;
+          p_acknowledge: boolean;
+        };
+        Returns: undefined;
+      };
       claim_discovery_turn: {
         Args: {
           p_tenant: string;

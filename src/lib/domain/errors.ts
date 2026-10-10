@@ -1,4 +1,7 @@
 export type ErrorCode =
+  | "BLUEPRINT_SETUP"
+  | "BLUEPRINT_BUDGET"
+  | "BLUEPRINT_RETRY"
   | "SENSITIVE_INPUT"
   | "AI_SETUP"
   | "RATE_LIMIT"
@@ -10,6 +13,21 @@ export type ErrorCode =
   | "UNAVAILABLE"
   | "INTERNAL";
 const definitions: Record<ErrorCode, { status: number; message: string }> = {
+  BLUEPRINT_SETUP: {
+    status: 503,
+    message:
+      "Enable MOCK_AI for the scripted demo, or configure OPENAI_BLUEPRINT_MODEL and the server API key.",
+  },
+  BLUEPRINT_BUDGET: {
+    status: 429,
+    message:
+      "Blueprint budget reached. At most three generations per user/business per hour and ten per business per day are allowed. Large inputs also require an operator to review the token budget.",
+  },
+  BLUEPRINT_RETRY: {
+    status: 503,
+    message:
+      "The proposal could not be completed or is still processing. Existing versions are safe. Reload to check; if no new version appears, generate again within the request budget.",
+  },
   SENSITIVE_INPUT: {
     status: 400,
     message:
