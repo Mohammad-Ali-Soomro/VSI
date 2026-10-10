@@ -1,4 +1,7 @@
 export type ErrorCode =
+  | "SENSITIVE_INPUT"
+  | "AI_SETUP"
+  | "RATE_LIMIT"
   | "UNAUTHENTICATED"
   | "NOT_FOUND"
   | "FORBIDDEN"
@@ -7,6 +10,21 @@ export type ErrorCode =
   | "UNAVAILABLE"
   | "INTERNAL";
 const definitions: Record<ErrorCode, { status: number; message: string }> = {
+  SENSITIVE_INPUT: {
+    status: 400,
+    message:
+      "Remove credentials or secret values. Describe the system and access process instead.",
+  },
+  AI_SETUP: {
+    status: 503,
+    message:
+      "Discovery AI is not configured. Enable MOCK_AI for a scripted preview, or configure the server model and key.",
+  },
+  RATE_LIMIT: {
+    status: 429,
+    message:
+      "The turn, retry or rate budget was reached. Wait a minute for rate limits, or ask the operator to review session limits.",
+  },
   UNAUTHENTICATED: { status: 401, message: "Sign in to continue." },
   NOT_FOUND: {
     status: 404,

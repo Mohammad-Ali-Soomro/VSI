@@ -1,3 +1,6 @@
+import { Conversation } from "@/components/workspace/conversation";
+import { conversationState } from "@/lib/data/conversation";
+import "../../../../conversation.css";
 import { notFound } from "next/navigation";
 import { workspaceContext } from "@/lib/data/workspace";
 import { readSession, sessionHistory } from "@/lib/data/discovery";
@@ -6,8 +9,10 @@ import { PageHeader } from "@/components/workspace/primitives";
 import { InterviewDebug } from "@/components/workspace/discovery-debug";
 export default async function Page({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string; sessionId: string }>;
+  searchParams: Promise<{ view?: string }>;
 }) {
   const { id, sessionId } = await params;
   const { identity, tenant, role } = await workspaceContext(
@@ -23,6 +28,17 @@ export default async function Page({
     if (e instanceof AppError && e.code === "NOT_FOUND") notFound();
     throw e;
   }
+  if ((await searchParams).view !== "debug")
+    return (
+      <Conversation
+        initial={await conversationState(identity, tenant.id, sessionId)}
+        business={tenant.name}
+        editable={
+          tenant.status === "active" &&
+          ["owner", "admin", "operator"].includes(role)
+        }
+      />
+    );
   return (
     <div className="ws-content">
       <PageHeader

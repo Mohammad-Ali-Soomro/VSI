@@ -65,3 +65,12 @@
 - Owner/admin/operator may interview; approver/viewer are read only. This is an engineering permission boundary for discovery, not approval authority. Database RLS, composite FKs and restricted RPCs apply to direct PostgREST callers as well as the app. Hard deletion remains disabled; pause/review are lifecycle controls.
 - Per-action Observe/Assist/Governed Execution preferences preserve natural-language intent. Percentages are not permissions. External execution remains disabled for every preference and role. Only two explicit contradiction rules are currently automated; free-text truth and all jurisdictional suitability require human review.
 - Supabase test connection and confirmed users from P03 were reused. The additive migration was rehearsed with rollback, then applied through the tracked test migration runner. An empty-only rollback is provided; after discovery use, fix forward and preserve audit/history.
+
+## P05 - bounded conversation decisions (2026-10-10)
+
+- Implemented one server-only Agents SDK specialist with no tools, handoffs, tracing or external operations. Explicit model selection and live credentials are required; current local setup is labeled scripted mock mode. SDK/package interfaces were checked against official documentation and installed types.
+- Every extracted fact remains a proposal until a user confirms it. This is an engineering safety choice, not founder approval of business facts. Inferences, assumptions, contradictions and missing information cannot silently change canonical answers, coverage or permissions.
+- Reused P04 mutations and URL structure; premium conversation is default and ?view=debug preserves the structured editor. Custom probes clarify the deterministic scheduled question.
+- Persistent reservations, idempotency keys, lease fencing, database rate ceilings and bounded manual retries protect turns across server instances. HMAC signatures prevent direct database callers from fabricating application-accepted assistant output or usage. Raw database artifacts remain untrusted; no new service-role key is needed.
+- Server-only signing secret generated in ignored local configuration. Provider usage is stored only when available; costs are estimates only when explicit prices are configured. Missing usage/prices are never reported as zero. Live smoke is blocked until a key and model are configured.
+- No P06 blueprint generation or configuration activation was added. See docs/CONVERSATIONS.md for limits, provenance, setup and recovery.

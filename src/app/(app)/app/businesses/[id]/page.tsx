@@ -56,7 +56,7 @@ export default async function Page({
               ? "Continue business discovery."
               : "No discovery sessions yet."
           }
-          description="Record structured answers, examine coverage and review unresolved questions. Discovery is deterministic; no AI or blueprint generation runs here."
+          description="Explore how this business works, confirm what is learned and review unresolved questions. Blueprint generation and external operations remain unavailable."
         >
           <Link className="button button-secondary" href={base + "/discover"}>
             Open discovery &#8599;

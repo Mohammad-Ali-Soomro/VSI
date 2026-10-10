@@ -41,6 +41,7 @@ test("persist, branch, correct, review and deny foreign discovery access", async
       timeout: 30000,
     });
     const sessionId = page.url().split("/").at(-1)!;
+    await page.goto(page.url() + "?view=debug");
     await page.getByRole("button", { name: "Resume interview" }).click();
     await expect(
       page.getByRole("button", { name: "Pause interview" }),

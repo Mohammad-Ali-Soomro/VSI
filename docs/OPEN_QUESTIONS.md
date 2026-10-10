@@ -11,7 +11,10 @@ The internal development project and two confirmed test accounts are now configu
 - Is the proposed P01 brand direction accepted, or should typography, spacing or copy change after founder review?
 - Tooling follow-up: upgrade ESLint when Next.js's React/import/accessibility plugin peer ranges support the current major.
 
-Next phase: **P05 - bounded discovery agent and premium conversation UI**. Discovery AI, execution, approvals, integrations and reporting remain deferred.
+Next phase: **P06 - versioned blueprint generation and human review**. Execution, approvals, integrations and reporting remain deferred.
 
-- Before P05: review the depth and ordering of the v1 taxonomy with the founder; decide which additional structured contradiction rules and evidence requirements belong in v2. P04 structural completeness is not semantic verification.
+- Before live founder trials: review the depth and ordering of the v1 taxonomy with the founder; decide which additional structured contradiction rules and evidence requirements belong in v2. P04 structural completeness is not semantic verification.
 - Before evidence uploads: define tenant-owned file authorization, data retention and document-sensitivity controls. P04 references are unverified and never fetched.
+
+- Which explicit OpenAI model, spending ceiling, price inputs and provider data-retention settings are approved for founder testing? No live model was available for P05 verification.
+- Define signing-key rotation and recovery, transcript retention/export, broader vertical evaluation cases and trusted production operations before rollout.

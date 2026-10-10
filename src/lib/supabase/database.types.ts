@@ -1,5 +1,6 @@
 import type { Answer, Session, Message, Revision } from "@/lib/discovery/model";
-// Hand-maintained P02 schema contract. Regenerate against the configured database
+import type { Turn } from "@/lib/discovery/conversation";
+// Hand-maintained P02-P05 schema contract. Regenerate against the configured database
 // using the command in docs/SUPABASE.md; do not describe this as generated output.
 export type Role = "owner" | "admin" | "operator" | "approver" | "viewer";
 type Stamp = { created_at: string; updated_at: string; version: number };
@@ -59,9 +60,36 @@ export type Database = {
       discovery_answers: Table<Answer>;
       discovery_messages: Table<Message>;
       discovery_answer_revisions: Table<Revision>;
+      discovery_turns: Table<Turn & { signature: string | null }>;
     };
     Views: { [_ in never]: never };
     Functions: {
+      claim_discovery_turn: {
+        Args: {
+          p_tenant: string;
+          p_session: string;
+          p_request: string;
+          p_message: string;
+          p_model: string;
+          p_instructions: string;
+          p_max_turns: number;
+        };
+        Returns: { id: string; claimed: boolean; lease?: string };
+      };
+      finish_discovery_turn: {
+        Args: {
+          p_tenant: string;
+          p_id: string;
+          p_lease: string;
+          p_output: unknown;
+          p_error: string | null;
+          p_input: number | null;
+          p_output_tokens: number | null;
+          p_cost: number | null;
+          p_signature: string;
+        };
+        Returns: undefined;
+      };
       create_discovery_session: {
         Args: { p_tenant_id: string };
         Returns: string;

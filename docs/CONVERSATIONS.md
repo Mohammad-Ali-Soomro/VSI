@@ -1,0 +1,49 @@
+# Discovery conversations (P05)
+
+The existing `/app/businesses/{tenant}/discover/{session}` URL now opens a conversation. `?view=debug` preserves the deterministic structured editor. No blueprint generator, execution gateway or live business connector is implemented.
+
+## Local preview and live setup
+
+1. Apply all checked-in Supabase migrations, including `202610100004_conversations.sql` and `202610100005_conversation_retry_budget.sql`. For the explicitly disposable test project use `pnpm db:migrate:test`; other environments follow `docs/SUPABASE.md`.
+2. Set a random server-only `DISCOVERY_SIGNING_SECRET` of at least 32 characters in ignored `.env.local`. Generate it locally with Node `crypto.randomBytes(32).toString('hex')`; never commit or send it to a browser. Retain the same secret across instances and restarts. Rotation invalidates historical response attestations; export/re-sign through an explicitly reviewed migration if rotation is required. The current developer machine has a generated local secret; its value was never printed.
+3. For deterministic preview set `MOCK_AI=true`. It takes precedence over all provider settings and makes zero provider calls. It is now enabled in the current local environment. Sign in, create/open a business interview, resume it and answer. The screen explicitly says Scripted preview.
+4. To enable live discovery set `MOCK_AI=false`, `OPENAI_API_KEY` and an explicit `OPENAI_DISCOVERY_MODEL` available to your project. There is no implicit model default. Never use a `NEXT_PUBLIC_` prefix. Restart the server after changing environment. No OpenAI key or model was available during P05 verification, so no live smoke test or provider charge is claimed.
+5. Optional `DISCOVERY_INPUT_USD_PER_MILLION` and `DISCOVERY_OUTPUT_USD_PER_MILLION` supply current model prices for usage estimates. Blank is unknown, not zero. Estimates exclude discounts, cached-token pricing and provider-specific adjustments; use the provider invoice as authority. Set provider-side project spend limits as an additional ceiling.
+
+## Runtime controls
+
+| Control              | Default                                 | Hard/configured boundary                                                                                            |
+| -------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| User message         | 2,000 characters                        | Strict Zod; 16 KiB streamed HTTP limit                                                                              |
+| Request token budget | 20,000                                  | Configurable 4,000–40,000; conservative UTF-8 byte estimate plus schema overhead and output allowance before a call |
+| Output tokens        | 1,800                                   | Configurable 500–4,000                                                                                              |
+| Interview turns      | 40                                      | Configurable 1–100; database serializes reservation                                                                 |
+| Timeout              | 30 seconds                              | Configurable 1–60 seconds, abort signal and client timeout                                                          |
+| Automatic retries    | 0                                       | SDK client `maxRetries: 0`; one model turn and no tools                                                             |
+| User-requested retry | 1                                       | Two total attempts per idempotency key; fresh lease each attempt                                                    |
+| Rate limits          | 10 user / 30 tenant attempts per minute | Database advisory locks across app instances                                                                        |
+| Daily tenant limit   | 200 attempts                            | Includes failed reservations, cannot be refunded by claimed usage                                                   |
+
+The session and daily limits bound calls, not a dollar-denominated account balance. A timeout can still incur provider usage; unavailable usage is recorded as null. Reservations are conservative and remain consumed after failures. The request-byte calculation is an estimate, not provider token accounting. Explicit output-token and attempt caps remain in force independently.
+
+Context is bounded to selected confirmed answer excerpts (up to 24, 220 characters each), four recent conversation excerpts, deterministic coverage and 12 eligible questions prioritized around the scheduled question. Omitted information is explicitly labeled, never treated as absent. This bounds context growth but can omit distant nuances; the complete record is retained in PostgreSQL and accessible in the structured editor.
+
+## Trust, persistence and recovery
+
+- Fresh Auth and membership checks precede provider invocation. Owner/admin/operator can contribute; viewers and approvers read only. PostgreSQL rechecks membership and active tenancy, and RLS isolates rows.
+- Claiming a turn atomically stores its original text and reserves an attempt. `(session_id, request_id)` is unique. The same key and same text return the existing turn; different text or actor is rejected. A pending lease is not retried for 90 seconds. A late response cannot finish a newer lease. Refresh/retry never duplicates the raw user message.
+- Successful/failed results and their redacted audit event commit together. A provider failure leaves confirmed answers unchanged. Failures retain the raw message and show an explicit retry path. There is no automatic background worker; interrupted pending runs need a user retry after lease expiry.
+- `discovery_turns.output` is a versioned proposal document, never executable configuration. The database RPC permits authorized writers to submit bounded artifacts, but the application accepts output and usage only with a valid server HMAC over turn ID, message, model, instruction version, output, error and usage. Unsigned/altered artifacts are hidden as invalid output and never enter model context. The signing key is not in PostgreSQL or browser code. A writer can disrupt their own pending turn through direct RPC calls; they cannot forge a trusted server response or grant authority. Database/application administrators remain trusted.
+- Model facts must refer to eligible taxonomy questions, satisfy deterministic answer validation and have an exact source quote in the current message. Quotations prove textual support, not truth or semantic entailment. Inference and assumption remain labeled proposals. **Every proposal requires user confirmation** through the P04 validated answer RPC. Conflicts cannot silently overwrite prior answers. Corrections retain history and invalidate dependents.
+- Model coverage deltas are discarded. Only P04 computes coverage and completion. Custom follow-ups may clarify the current deterministic question; model text cannot select unauthorized branches, complete a session, activate a configuration or write arbitrary tables.
+- Skip/uncertainty records the user's explanation as raw provenance and saves an unknown answer, keeping the gap open. Review requires an explicit note and preserves critical gaps. High-regulation language flags manual assessment; no activation exists in this milestone.
+- Obvious credential patterns are rejected before a turn is stored or sent; credential-like context excerpts are omitted before provider invocation. This is a heuristic, not a complete sensitive-data detector. Never submit credentials or actual customer/patient records. All user text, SOP snippets and references are untrusted data. No tool, file fetch, upload or external action is available to the agent. Rendering uses escaped React text.
+- Agents SDK tracing is disabled, Responses storage is disabled, and provider errors/bodies are never logged. These settings do not override the provider's account-level data retention policies. Audit logs store correlation IDs and bounded state summaries, not transcripts.
+
+## SDK evidence and testing
+
+Pinned `@openai/agents` 0.20.0 and `openai` 7.32.0, compatible with existing Zod 4. Inspected installed declarations for `Agent.outputType`, `Runner`, `OpenAIProvider`, `maxTurns`, abort signals, usage and model settings. Official references: [agent definitions](https://developers.openai.com/api/docs/guides/agents/define-agents), [models and providers](https://developers.openai.com/api/docs/guides/agents/models), [running agents](https://developers.openai.com/api/docs/guides/agents/running-agents).
+
+Run `pnpm test` for deterministic output, conflict, unknown, injection, secret-pattern, signature, configuration, timeout and budget tests. Provider interfaces are mocked there; these are not live model verification. `pnpm test:conversation:db` uses a real migrated disposable database and rolls back fictional fixtures. `pnpm build` then `pnpm test:conversation` launches an explicitly mock-mode production server and exercises real Supabase Auth/persistence at three viewport sizes. No server may already occupy the configured port; the runner deliberately refuses to reuse an unknown-mode server. `[mock:timeout]` fails its first attempt in mock mode and succeeds on the single explicit retry. The token is ordinary text in live mode.
+
+The migration is additive and retains all P04 history. After conversations exist, use forward corrections rather than destructive rollback. Conversation rows have no application delete/update grant; bounded claim/finish RPCs control lifecycle. Response provenance, retention/export policies and a broader vertical-specific evaluation set need further review before production. Next milestone: P06 blueprint generation and human review; no automatic activation.

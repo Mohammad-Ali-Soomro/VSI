@@ -14,9 +14,9 @@ export default async function Page({
   return (
     <div className="ws-content">
       <PageHeader
-        eyebrow="Discovery / Developer view"
+        eyebrow="Discovery / Business understanding"
         title="Understand the work."
-        description="Versioned interviews, deterministic questions and explicit gaps. No AI conversation or blueprint generation yet."
+        description="A considered conversation about how your business works. Confirm facts, explore exceptions and keep unknowns visible."
       />
       <NewInterview
         tenantId={tenant.id}

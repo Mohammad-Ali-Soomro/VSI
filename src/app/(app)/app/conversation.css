@@ -1,0 +1,428 @@
+.conversation-page {
+  max-width: 1420px;
+  margin: auto;
+  padding: 40px 48px 0;
+  overflow-wrap: anywhere;
+}
+.conversation-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+  padding-bottom: 30px;
+}
+.conversation-heading h1 {
+  font-size: clamp(40px, 4.5vw, 66px);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  margin: 20px 0;
+}
+.conversation-heading h1 em {
+  font-weight: 400;
+  color: var(--forest);
+}
+.conversation-subtitle {
+  max-width: 600px;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+.conversation-subtitle span {
+  margin: 0 12px;
+}
+.conversation-stamp {
+  display: flex;
+  gap: 10px;
+  color: var(--forest);
+  font-size: 12px;
+  padding-top: 10px;
+  flex-shrink: 0;
+}
+.conversation-stamp small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+.conversation-toolbar {
+  border-block: 1px solid var(--line);
+  padding: 13px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+.conversation-toolbar > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.conversation-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.conversation-status {
+  text-transform: capitalize;
+}
+.conversation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 42px;
+}
+.conversation-canvas {
+  min-width: 0;
+}
+.conversation-intro {
+  padding: 44px 0 26px;
+  max-width: 640px;
+}
+.conversation-intro h2,
+.conversation-current h2 {
+  font-size: 32px;
+  line-height: 1.15;
+  margin: 14px 0;
+}
+.conversation-intro p,
+.conversation-current p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.conversation-transcript {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.conversation-transcript > li {
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+.conversation-person {
+  padding-left: 18px;
+  border-left: 2px solid #b9c0b7;
+}
+.conversation-person > span {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.conversation-person time {
+  font-weight: 400;
+  margin-left: 12px;
+  color: var(--muted);
+}
+.conversation-person p,
+.conversation-response > p {
+  font-size: 16px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  margin: 10px 0 0;
+  max-width: 670px;
+}
+.conversation-response {
+  padding-top: 28px;
+}
+.conversation-response > small {
+  display: block;
+  color: var(--muted);
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.conversation-warning {
+  color: #7d3b1b !important;
+  padding: 12px;
+  border-left: 2px solid #9d6b30;
+  background: #f7e9d8;
+  font-size: 13px !important;
+}
+.conversation-proposals {
+  margin-top: 22px;
+  border-block: 1px solid var(--line);
+  padding-top: 14px;
+}
+.conversation-fact {
+  padding: 14px 0;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.conversation-fact small {
+  font-size: 10px;
+  color: var(--muted);
+}
+.conversation-fact p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+.conversation-fact details {
+  font-size: 12px;
+}
+.conversation-fact button,
+.conversation-suggestions button,
+.conversation-response > button {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+  flex-shrink: 0;
+  background: #f0e2f4;
+}
+.conversation-confirmed {
+  display: flex;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--forest);
+  align-items: center;
+}
+.conversation-current {
+  margin-top: 18px;
+  padding: 24px 0;
+}
+.conversation-suggestions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.conversation-suggestions button {
+  background: transparent;
+}
+.conversation-composer {
+  position: sticky;
+  bottom: 0;
+  background: #f9f9ef;
+  padding: 14px 0 20px;
+  border-top: 1px solid var(--line);
+  z-index: 3;
+}
+.conversation-composer > p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.conversation-composer form {
+  display: flex;
+  gap: 10px;
+  background: var(--canvas);
+  border: 1px solid #959b90;
+  border-radius: 12px;
+  padding: 12px;
+}
+.conversation-composer textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 76px;
+  max-height: 220px;
+  resize: vertical;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  line-height: 1.6;
+  outline-offset: 4px;
+}
+.conversation-composer form button {
+  align-self: flex-end;
+  background: var(--forest);
+  color: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.conversation-composer > div {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.conversation-composer small {
+  font-size: 10px;
+  color: var(--muted);
+}
+.conversation-inspector {
+  border-left: 1px solid var(--line);
+  padding: 30px 0 0 24px;
+  min-width: 0;
+}
+.conversation-inspector summary {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.conversation-inspector summary span {
+  float: right;
+  font-weight: 400;
+}
+.conversation-inspector > details > p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 14px 0;
+  color: var(--muted);
+}
+.conversation-learned {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.conversation-learned small {
+  font-size: 10px;
+  color: var(--muted);
+  display: block;
+}
+.conversation-learned p {
+  font-size: 13px;
+  margin: 6px 0;
+}
+.conversation-learned button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+  margin-top: 10px;
+  color: var(--forest);
+}
+.conversation-domains {
+  margin-top: 28px;
+}
+.conversation-domains > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: 11px;
+}
+.conversation-boundary {
+  margin-top: 32px;
+  background: #e9eee5;
+  padding: 20px;
+  color: var(--forest);
+}
+.conversation-boundary p {
+  font-family: var(--font-display);
+  font-size: 23px;
+  line-height: 1.1;
+  margin: 12px 0;
+}
+.conversation-boundary small {
+  font-size: 11px;
+  line-height: 1.6;
+  display: block;
+}
+.conversation-edit textarea,
+.conversation-review textarea,
+.conversation-edit select {
+  display: block;
+  width: 100%;
+  min-height: 80px;
+  border: 1px solid #959b90;
+  border-radius: 6px;
+  padding: 10px;
+  background: var(--canvas);
+  font-size: 16px;
+}
+.conversation-edit select {
+  min-height: 44px;
+}
+.conversation-edit input[type="checkbox"] {
+  width: 18px;
+  min-height: 18px;
+  display: inline-block;
+}
+.conversation-review {
+  padding: 22px;
+}
+.conversation-review h2 {
+  font-size: 32px;
+}
+.conversation-review p,
+.conversation-review li {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.conversation-review label {
+  display: block;
+  margin: 18px 0;
+}
+.conversation-page button {
+  cursor: pointer;
+  transition: background-color 180ms;
+}
+.conversation-page button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.conversation-edit {
+  padding: 20px;
+}
+@media (max-width: 1100px) {
+  .conversation-page {
+    padding: 32px 24px 0;
+  }
+  .conversation-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .conversation-inspector {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 24px 0;
+  }
+  .conversation-stamp {
+    max-width: 150px;
+  }
+  .conversation-heading h1 {
+    font-size: 44px;
+  }
+  .conversation-composer {
+    bottom: 0;
+  }
+  .conversation-fact {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  .conversation-page {
+    padding: 28px 18px 0;
+  }
+  .conversation-heading {
+    display: block;
+  }
+  .conversation-heading h1 {
+    font-size: 42px;
+  }
+  .conversation-stamp {
+    max-width: none;
+    margin-top: 20px;
+  }
+  .conversation-toolbar {
+    gap: 12px;
+  }
+  .conversation-toolbar > div {
+    gap: 16px;
+  }
+  .conversation-intro {
+    padding-top: 28px;
+  }
+  .conversation-intro h2,
+  .conversation-current h2 {
+    font-size: 29px;
+  }
+  .conversation-composer > div {
+    flex-wrap: wrap;
+  }
+  .conversation-inspector {
+    padding-bottom: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conversation-page * {
+    scroll-behavior: auto;
+    transition: none !important;
+  }
+}

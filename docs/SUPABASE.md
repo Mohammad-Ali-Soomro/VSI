@@ -68,3 +68,7 @@ Apply 202610100003_discovery.sql after the first two migrations (CLI db push, or
 pnpm test:discovery:db checks the new migration before installation, or the already installed schema, inside a rollback transaction with fake identities/businesses. It supports the configured P03 database without dropping prior tables or history. When the migration is absent it also rehearses the guarded empty rollback. pnpm test:discovery uses the two confirmed test users and real browser/API access at three widths. Reports: playwright-report/discovery/index.html and test-results/discovery/. No auth traces or password screenshots are captured. Read docs/DISCOVERY.md for API contracts and the limits of coverage/contradiction checks.
 
 MOCK_AI=true enables only fabricated fixture output (pnpm discovery:fixture agency or real_estate). There is no live provider implementation even when the flag is false.
+
+## P05 conversations
+
+Apply 202610100004_conversations.sql after the discovery migration. It adds RLS-protected turn reservations and bounded claim/finish RPCs without changing existing answers. Run pnpm test:conversation:db against the migrated disposable test project. Set the server-only signing secret and mock/live options in docs/CONVERSATIONS.md; never add a service-role key to the browser.

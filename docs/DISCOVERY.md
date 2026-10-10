@@ -70,7 +70,7 @@ References are up to three http(s) URLs without embedded credentials or file:UUI
 - GET /api/businesses/{tenant}/discovery/{session}: session, current answers, coverage and next question.
 - PATCH same URL: strict {operation:'answer', answer:{questionId,raw,value,unknown,sourceType,references,correction,expectedVersion}} or {operation:'transition',transition:{status,reviewNote,expectedVersion}}. Same-origin JSON with a 16 KiB streamed body limit required; no actor, tenant, role or arbitrary status injection.
 
-The debug view provides real saving/loading/error/permission states, unknown marking, explicit correction, pause/resume, review with gaps, completion gating, per-domain missing areas and separate raw/normalized history (latest 100 entries displayed, all stored). It is intentionally text-first; P05 owns the premium conversational UI.
+The debug view provides real saving/loading/error/permission states, unknown marking, explicit correction, pause/resume, review with gaps, completion gating, per-domain missing areas and separate raw/normalized history (latest 100 entries displayed, all stored). It remains available at ?view=debug; P05 adds the default conversation experience.
 
 ## Verification and fixtures
 
@@ -78,4 +78,4 @@ Run pnpm test for pure scheduling/schema/correction/coverage/autonomy tests, pnp
 
 With MOCK_AI=true in the local environment, pnpm discovery:fixture agency and pnpm discovery:fixture real_estate output labeled, fabricated, partial interviews with explicit gaps. They do not write a database or call a provider. The equivalent typed fixture generator is unit-tested. With the flag absent the fixture command exits BLOCKED. The normal discovery service is always deterministic regardless of that flag; setting MOCK_AI=false cannot enable a live model.
 
-P05 may add a bounded conversational adapter only after preserving these domain and authorization contracts. Blueprint generation, live execution, evidence uploads and any provider billing remain out of this milestone.
+P05 now adds a bounded conversational adapter while preserving these domain and authorization contracts; see docs/CONVERSATIONS.md for mock/live configuration and budget controls. Blueprint generation, live execution and evidence uploads remain deferred.
