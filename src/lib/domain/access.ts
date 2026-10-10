@@ -66,6 +66,14 @@ export function safeReturnPath(input: unknown): string {
     input === "/app/businesses/new"
   )
     return input;
+  const interview =
+    /^\/app\/businesses\/([0-9a-f-]+)\/discover\/([0-9a-f-]+)$/i.exec(input);
+  if (
+    interview &&
+    tenantIdSchema.safeParse(interview[1]).success &&
+    tenantIdSchema.safeParse(interview[2]).success
+  )
+    return input;
   const workspace =
     /^\/app\/businesses\/([0-9a-f-]+)(?:\/(discover|blueprint|workflows|operations|approvals|activity|settings))?$/i.exec(
       input,

@@ -84,11 +84,15 @@ export function ActivityRow({ event }: { event: AuditEvent }) {
       <span className="ws-event-dot" />
       <div>
         <strong>
-          {event.entity_type === "tenants"
-            ? "Business"
-            : event.entity_type === "memberships"
-              ? "Membership"
-              : "Profile"}{" "}
+          {event.entity_type === "discovery_sessions"
+            ? "Discovery session"
+            : event.entity_type === "discovery_answers"
+              ? "Discovery answer"
+              : event.entity_type === "tenants"
+                ? "Business"
+                : event.entity_type === "memberships"
+                  ? "Membership"
+                  : "Profile"}{" "}
           {event.action === "insert" ? "created" : "updated"}
         </strong>
         <p>

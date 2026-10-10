@@ -150,7 +150,7 @@ test("real owner workbench, commands, persistence, failure feedback and isolatio
     ).toBeFocused();
     await page.goto("/app/businesses/" + created[0] + "/discover");
     await expect(
-      page.getByRole("heading", { name: "Discover is not available yet." }),
+      page.getByRole("heading", { name: "Understand the work." }),
     ).toBeVisible();
     await noOverflow(page);
     await page.goto("/app/businesses/" + created[0] + "/settings");

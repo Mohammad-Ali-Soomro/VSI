@@ -1,0 +1,1125 @@
+{
+  "version": "discovery.v1",
+  "domains": [
+    {
+      "id": "identity",
+      "label": "Business identity and entity type",
+      "phase": 0,
+      "sensitivity": "internal",
+      "evidence": ["Business registration summary"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "identity.business_type",
+          "prompt": "Which operating model best describes this business?",
+          "kind": "choice",
+          "choices": [
+            "agency",
+            "real_estate",
+            "professional_services",
+            "local_services",
+            "other"
+          ],
+          "branch": null,
+          "required": true,
+          "dependencies": [],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        {
+          "id": "identity.entity",
+          "prompt": "What is the legal entity type, trading structure and accountable operating owner?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": [],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "identity.purpose",
+          "prompt": "Which problem does the business solve and where does its responsibility end?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": [],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "identity.agency_scope",
+          "prompt": "Which agency deliverables, channels, client approvals and revision limits define a typical engagement?",
+          "kind": "text",
+          "choices": [],
+          "branch": "agency",
+          "required": true,
+          "dependencies": [],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "identity.wholesale_model",
+          "prompt": "Describe sourcing, seller representation, assignment or closing model and who verifies licensing boundaries.",
+          "kind": "text",
+          "choices": [],
+          "branch": "real_estate",
+          "required": true,
+          "dependencies": [],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "markets",
+      "label": "Markets and geography",
+      "phase": 0,
+      "sensitivity": "internal",
+      "evidence": ["Service territory list", "Jurisdiction review"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "markets.geography",
+          "prompt": "Which countries, states and local jurisdictions do you serve, and which are excluded?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["identity.business_type"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "markets.segments",
+          "prompt": "Which market segments are eligible, and which should be declined?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["identity.business_type"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "markets.seasonality",
+          "prompt": "When does demand vary and how does that affect delivery promises?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": false,
+          "dependencies": ["identity.business_type"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "customers",
+      "label": "Customer profiles and buyer journey",
+      "phase": 1,
+      "sensitivity": "internal",
+      "evidence": ["Anonymized journey map"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "customers.buyer",
+          "prompt": "Who buys, who uses the service, who pays and who can approve a purchase?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["markets.geography"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "customers.journey",
+          "prompt": "Describe the stages from first need to repeat purchase, with decision criteria and drop-off points.",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["markets.geography"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "customers.exclusions",
+          "prompt": "What makes a customer unsuitable, vulnerable or outside your approved scope?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["markets.geography"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "customers.research",
+          "prompt": "What evidence supports these customer assumptions?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": false,
+          "dependencies": ["markets.geography"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "offers",
+      "label": "Offers, revenue, pricing and collections",
+      "phase": 1,
+      "sensitivity": "internal",
+      "evidence": ["Redacted offer sheet", "Example invoice terms"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "offers.deliverable",
+          "prompt": "What exactly is sold, what is excluded, and what proves the promise was fulfilled?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["identity.business_type", "customers.buyer"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "offers.pricing",
+          "prompt": "How is price determined, who may discount, and what tax or currency assumptions apply?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["identity.business_type", "customers.buyer"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "offers.collections",
+          "prompt": "When is payment due, how is it reconciled, and what happens on non-payment or refund?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["identity.business_type", "customers.buyer"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "offers.retainer",
+          "prompt": "How are retainer scope, overages, ad spend and pass-through costs approved?",
+          "kind": "text",
+          "choices": [],
+          "branch": "agency",
+          "required": true,
+          "dependencies": ["identity.business_type", "customers.buyer"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "offers.assignment",
+          "prompt": "How are assignment fees, earnest money, contingencies and closing funds handled without unauthorized commitments?",
+          "kind": "text",
+          "choices": [],
+          "branch": "real_estate",
+          "required": true,
+          "dependencies": ["identity.business_type", "customers.buyer"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "acquisition",
+      "label": "Acquisition and lead intake",
+      "phase": 1,
+      "sensitivity": "internal",
+      "evidence": ["Anonymized intake form", "Channel permission record"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "acquisition.channels",
+          "prompt": "Where do leads originate and what consent or contact restrictions apply to each channel?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["customers.buyer"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "acquisition.intake",
+          "prompt": "What minimum information is captured, deduplicated and assigned at intake?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["customers.buyer"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "acquisition.owner",
+          "prompt": "Who owns an unassigned lead and when must it be acknowledged?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["customers.buyer"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "acquisition.paid",
+          "prompt": "Who approves campaign claims, spend caps and changes to targeting?",
+          "kind": "text",
+          "choices": [],
+          "branch": "agency",
+          "required": true,
+          "dependencies": ["customers.buyer"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "acquisition.seller",
+          "prompt": "How are seller consent, property provenance and contact restrictions checked?",
+          "kind": "text",
+          "choices": [],
+          "branch": "real_estate",
+          "required": true,
+          "dependencies": ["customers.buyer"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "sales",
+      "label": "Sales qualification and CRM stages",
+      "phase": 1,
+      "sensitivity": "internal",
+      "evidence": ["CRM stage definitions"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "sales.qualification",
+          "prompt": "Which criteria qualify or disqualify an opportunity, and what evidence is mandatory?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["acquisition.intake", "offers.deliverable"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "sales.stages",
+          "prompt": "List stage entry/exit criteria, owner and stale-opportunity timeout.",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["acquisition.intake", "offers.deliverable"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "sales.commitments",
+          "prompt": "Who can promise price, timeline, scope or contract terms, and what requires escalation?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["acquisition.intake", "offers.deliverable"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "sales.valuation",
+          "prompt": "Who verifies comparable evidence, valuation assumptions and offer authority before a property proposal?",
+          "kind": "text",
+          "choices": [],
+          "branch": "real_estate",
+          "required": true,
+          "dependencies": ["acquisition.intake", "offers.deliverable"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "onboarding",
+      "label": "Onboarding and handoffs",
+      "phase": 2,
+      "sensitivity": "internal",
+      "evidence": ["Redacted handoff checklist"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "onboarding.handoff",
+          "prompt": "What exact artifact, acceptance check and accountable recipient complete the sales-to-delivery handoff?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sales.stages"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "onboarding.readiness",
+          "prompt": "Which customer inputs or approvals must exist before work starts?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sales.stages"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "onboarding.blocked",
+          "prompt": "Who follows up on missing inputs, after how long, and when is work paused?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sales.stages"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "fulfillment",
+      "label": "Delivery, fulfillment and quality proof",
+      "phase": 2,
+      "sensitivity": "internal",
+      "evidence": ["Acceptance checklist", "Redacted delivery evidence"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "fulfillment.steps",
+          "prompt": "Describe the delivery sequence, dependencies, owner at each step and customer-facing outputs.",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["offers.deliverable", "onboarding.handoff"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "fulfillment.quality",
+          "prompt": "What measurable acceptance checks and evidence establish quality, and who signs off?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["offers.deliverable", "onboarding.handoff"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "fulfillment.sla_hours",
+          "prompt": "What is the shortest promised response time in hours?",
+          "kind": "number",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["offers.deliverable", "onboarding.handoff"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        {
+          "id": "fulfillment.rework",
+          "prompt": "How are failed acceptance, revision limits, rework cost and customer notice handled?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["offers.deliverable", "onboarding.handoff"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "fulfillment.creative",
+          "prompt": "How are brand, claims, creative revisions and client sign-off recorded before publication?",
+          "kind": "text",
+          "choices": [],
+          "branch": "agency",
+          "required": true,
+          "dependencies": ["offers.deliverable", "onboarding.handoff"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "fulfillment.closing",
+          "prompt": "Who verifies title, inspection, disclosures and closing readiness with qualified professionals?",
+          "kind": "text",
+          "choices": [],
+          "branch": "real_estate",
+          "required": true,
+          "dependencies": ["offers.deliverable", "onboarding.handoff"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "label": "Procurement, vendors and human resources",
+      "phase": 2,
+      "sensitivity": "restricted",
+      "evidence": ["Vendor criteria", "Role descriptions"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "resources.vendors",
+          "prompt": "Which vendors or contractors are essential, and how are selection and quality reviewed?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["fulfillment.steps"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "resources.procurement",
+          "prompt": "Who can request a purchase, approve it, receive it and reconcile payment?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["fulfillment.steps"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "resources.people",
+          "prompt": "How are hiring, access provisioning, training and offboarding authorized?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["fulfillment.steps"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "resources.substitute",
+          "prompt": "What substitute exists if a critical person or supplier becomes unavailable?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": false,
+          "dependencies": ["fulfillment.steps"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "retention",
+      "label": "Follow-up, retention and disputes",
+      "phase": 2,
+      "sensitivity": "internal",
+      "evidence": ["Redacted dispute procedure"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "retention.follow_up",
+          "prompt": "What follow-up is appropriate after delivery, with timing, owner and consent checks?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["fulfillment.quality"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "retention.disputes",
+          "prompt": "How are complaints, cancellations and disputes recorded, acknowledged and escalated?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["fulfillment.quality"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "retention.remedies",
+          "prompt": "Who may approve refunds, credits or corrections, with what limits and evidence?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["fulfillment.quality"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "sops",
+      "label": "Operational SOPs, frequency and exceptions",
+      "phase": 2,
+      "sensitivity": "internal",
+      "evidence": ["SOP reference", "Anonymized process example"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "sops.routine",
+          "prompt": "Choose the most repeated process: specify trigger, inputs, sequence, output and accountable owner.",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["fulfillment.steps"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "sops.frequency",
+          "prompt": "How frequently does it run, with typical and peak volumes and known bottlenecks?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["fulfillment.steps"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "sops.exceptions",
+          "prompt": "List common exceptions, detection signals, fallback steps and who decides when to stop.",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["fulfillment.steps"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "sops.example",
+          "prompt": "Walk through a recent anonymized exceptional case and how the SOP differed from reality.",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": false,
+          "dependencies": ["fulfillment.steps"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "label": "Systems, credentials and integrations",
+      "phase": 2,
+      "sensitivity": "restricted",
+      "evidence": ["System inventory without credentials"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "systems.inventory",
+          "prompt": "Which systems are sources of truth, what data moves between them, and who owns each?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sops.routine"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "systems.access",
+          "prompt": "How is least-privilege access approved, rotated and revoked? Never provide passwords, tokens or secrets.",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sops.routine"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "systems.reconciliation",
+          "prompt": "How are duplicate records, sync failures and conflicting sources reconciled?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sops.routine"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "systems.manual",
+          "prompt": "What manual fallback exists when a core system is unavailable?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": false,
+          "dependencies": ["sops.routine"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "compliance",
+      "label": "Data sensitivity and compliance",
+      "phase": 3,
+      "sensitivity": "restricted",
+      "evidence": ["Data classification", "Qualified policy review"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "compliance.data",
+          "prompt": "Which personal, financial or regulated data categories occur, and what must never be collected here?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["markets.geography", "systems.inventory"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "compliance.rules",
+          "prompt": "Which jurisdictions, contractual restrictions and qualified compliance reviews apply? State unresolved issues explicitly.",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["markets.geography", "systems.inventory"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "compliance.retention",
+          "prompt": "What access, retention, deletion/export and incident-reporting rules apply, and who owns them?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["markets.geography", "systems.inventory"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "compliance.property",
+          "prompt": "What unresolved licensing, advertising, disclosure and consumer-protection checks prevent live wholesaling use?",
+          "kind": "text",
+          "choices": [],
+          "branch": "real_estate",
+          "required": true,
+          "dependencies": ["markets.geography", "systems.inventory"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "capacity",
+      "label": "Roles, capacity and service levels",
+      "phase": 2,
+      "sensitivity": "internal",
+      "evidence": ["Capacity baseline", "Duty rota"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "capacity.roles",
+          "prompt": "Which roles perform, review and own each critical task? Identify coverage gaps without personal contact details.",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["fulfillment.steps"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "capacity.response_hours",
+          "prompt": "What response time in hours can the current team reliably meet at peak load?",
+          "kind": "number",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["fulfillment.steps"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        {
+          "id": "capacity.limits",
+          "prompt": "What weekly capacity, backlog limit and admission rule prevents overcommitment?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["fulfillment.steps"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "capacity.coverage",
+          "prompt": "Who covers absences and how is the handoff verified?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": false,
+          "dependencies": ["fulfillment.steps"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "authority",
+      "label": "Authority and approvals",
+      "phase": 3,
+      "sensitivity": "restricted",
+      "evidence": ["Authority matrix"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "authority.owner",
+          "prompt": "Which accountable role owns operating policy and resolves conflicts of authority?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sales.commitments", "compliance.rules"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "authority.matrix",
+          "prompt": "For sends, publishing, purchases, pricing, contracts, deletion and sensitive disclosure, list approver, threshold, expiry and required evidence.",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sales.commitments", "compliance.rules"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "authority.external_sends",
+          "prompt": "What is the intended business policy for external sends? Prototype sends remain disabled.",
+          "kind": "choice",
+          "choices": ["forbidden", "approval_required"],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sales.commitments", "compliance.rules"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        {
+          "id": "authority.separation",
+          "prompt": "Which duties require an independent reviewer, and who handles approver absence?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sales.commitments", "compliance.rules"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "involvement",
+      "label": "Human involvement per action",
+      "phase": 3,
+      "sensitivity": "internal",
+      "evidence": ["Human-reviewed intent statement"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "involvement.send",
+          "prompt": "How much human involvement do you want for external sends? Keep the original desire in the raw response. This is a preference, not permission.",
+          "kind": "choice",
+          "choices": ["Observe", "Assist", "Governed Execution"],
+          "branch": null,
+          "required": true,
+          "dependencies": ["authority.matrix", "authority.external_sends"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        {
+          "id": "involvement.publish",
+          "prompt": "What is the desired involvement for public publishing?",
+          "kind": "choice",
+          "choices": ["Observe", "Assist", "Governed Execution"],
+          "branch": null,
+          "required": true,
+          "dependencies": ["authority.matrix", "authority.external_sends"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        {
+          "id": "involvement.spend",
+          "prompt": "What is the desired involvement for purchases or pricing commitments?",
+          "kind": "choice",
+          "choices": ["Observe", "Assist", "Governed Execution"],
+          "branch": null,
+          "required": true,
+          "dependencies": ["authority.matrix", "authority.external_sends"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        {
+          "id": "involvement.delete",
+          "prompt": "What is the desired involvement for deleting or disclosing sensitive data?",
+          "kind": "choice",
+          "choices": ["Observe", "Assist", "Governed Execution"],
+          "branch": null,
+          "required": true,
+          "dependencies": ["authority.matrix", "authority.external_sends"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "label": "Failure recovery and escalation",
+      "phase": 3,
+      "sensitivity": "internal",
+      "evidence": ["Incident runbook"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "recovery.stop",
+          "prompt": "What conditions immediately stop work, and who can invoke the stop?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sops.exceptions", "authority.owner"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "recovery.escalation",
+          "prompt": "For each severity, who is notified, by when, through which approved route and with what backup?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sops.exceptions", "authority.owner"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "recovery.recovery",
+          "prompt": "How are retries bounded, duplicate effects prevented, rollback verified and normal work resumed?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sops.exceptions", "authority.owner"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "recovery.exercise",
+          "prompt": "When was the fallback last rehearsed and what remains untested?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": false,
+          "dependencies": ["sops.exceptions", "authority.owner"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "label": "Costs, baseline and measurable value",
+      "phase": 2,
+      "sensitivity": "internal",
+      "evidence": ["Dated baseline calculation"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "value.baseline",
+          "prompt": "What is the current measured volume, time, error rate and cost, with date range and source?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sops.frequency", "capacity.limits"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "value.metric",
+          "prompt": "What single primary outcome matters, with unit, denominator, owner and measurement cadence?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sops.frequency", "capacity.limits"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "value.target",
+          "prompt": "What change would be valuable, over what period, and what quality or risk guardrail must not worsen?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["sops.frequency", "capacity.limits"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "value.confidence",
+          "prompt": "Which estimates have no measured evidence and how will you validate them?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": false,
+          "dependencies": ["sops.frequency", "capacity.limits"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    },
+    {
+      "id": "unknowns",
+      "label": "Unknowns and assumptions",
+      "phase": 3,
+      "sensitivity": "internal",
+      "evidence": ["Open questions register"],
+      "readiness": "Every applicable required field must be known, validated and current; unresolved contradictions block completion.",
+      "questions": [
+        {
+          "id": "unknowns.assumptions",
+          "prompt": "Which business claims are assumptions rather than verified facts? Explicitly state none only if reviewed.",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["value.metric", "recovery.recovery"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "unknowns.gaps",
+          "prompt": "Who owns each unresolved question, what evidence is needed, and what must wait until resolved?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["value.metric", "recovery.recovery"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        },
+        {
+          "id": "unknowns.review",
+          "prompt": "Who must review this interview before any blueprint proposal is relied on?",
+          "kind": "text",
+          "choices": [],
+          "branch": null,
+          "required": true,
+          "dependencies": ["value.metric", "recovery.recovery"],
+          "followUp": "If unknown, identify evidence and accountable reviewer. If corrected, revalidate dependent facts.",
+          "minLength": 12,
+          "maxLength": 1000
+        }
+      ]
+    }
+  ]
+}

@@ -50,6 +50,17 @@ describe("HTTP boundary utilities (unit)", () => {
       ),
     ).rejects.toMatchObject({ code: "INVALID_INPUT" });
   });
+  it("allows the explicit discovery budget but still caps its streamed input", async () => {
+    const request = (size: number) =>
+      new Request("http://localhost:3000", {
+        method: "PATCH",
+        body: JSON.stringify({ raw: "a".repeat(size) }),
+      });
+    await expect(readJson(request(5000), 16384)).resolves.toHaveProperty("raw");
+    await expect(readJson(request(17000), 16384)).rejects.toMatchObject({
+      code: "INVALID_INPUT",
+    });
+  });
   it("returns a standard uncached denial with no raw data", async () => {
     const log = vi.spyOn(console, "warn").mockImplementation(() => {});
     const response = await apiResult(async () => {

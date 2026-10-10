@@ -11,7 +11,10 @@ export function requireSameOrigin(request: Request) {
     throw new AppError("INVALID_INPUT");
 }
 
-export async function readJson(request: Request): Promise<unknown> {
+export async function readJson(
+  request: Request,
+  maxBytes = 4096,
+): Promise<unknown> {
   if (!request.body) throw new AppError("INVALID_INPUT");
   const reader = request.body.getReader();
   const chunks: Uint8Array[] = [];
@@ -21,7 +24,7 @@ export async function readJson(request: Request): Promise<unknown> {
       const { done, value } = await reader.read();
       if (done) break;
       size += value.length;
-      if (size > 4096) {
+      if (size > maxBytes) {
         await reader.cancel();
         throw new AppError("INVALID_INPUT");
       }

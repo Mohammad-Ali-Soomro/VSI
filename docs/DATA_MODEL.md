@@ -15,18 +15,18 @@ All tenant children have indexed tenant FKs. `tenants.id` is the root identifier
 
 ### Explicitly deferred canonical entities
 
-The task permits explicit deferral instead of speculative tables. None of these has a public API or a pretend operational implementation in P02:
+The task permits explicit deferral instead of speculative tables. The discovery entities below are now implemented in P04; later entities remain deferred:
 
-| Entity                 | Milestone | Required contract when added                                                                             |
-| ---------------------- | --------- | -------------------------------------------------------------------------------------------------------- |
-| `discovery_sessions`   | P04       | Tenant, actor, state, version, timestamps, audited transitions                                           |
-| `discovery_messages`   | P04       | Tenant/session composite FK, provenance, ordered content, timestamps                                     |
-| `discovery_answers`    | P04       | Tenant/session composite FK, revisable answer provenance, version and timestamps                         |
-| `business_blueprints`  | P06       | Tenant/session link, immutable versions, validated schema-versioned configuration, review state          |
-| `workflow_definitions` | P07       | Tenant, typed versioned graph, ownership and validation state                                            |
-| `work_items`           | P08       | Tenant/workflow link, assignee, explicit state, attempts, deadlines and evidence                         |
-| `action_requests`      | P09       | Tenant, exact action/hash, policy version, initiator and expiration                                      |
-| `approval_decisions`   | P09       | Tenant/action composite FK, independently authorized actor, payload/policy binding, append-only decision |
+| Entity                 | Milestone       | Required contract when added                                                                             |
+| ---------------------- | --------------- | -------------------------------------------------------------------------------------------------------- |
+| `discovery_sessions`   | P04 implemented | Tenant, actor, state, version, timestamps, audited transitions                                           |
+| `discovery_messages`   | P04 implemented | Tenant/session composite FK, provenance, ordered content, timestamps                                     |
+| `discovery_answers`    | P04 implemented | Tenant/session composite FK, revisable answer provenance, version and timestamps                         |
+| `business_blueprints`  | P06             | Tenant/session link, immutable versions, validated schema-versioned configuration, review state          |
+| `workflow_definitions` | P07             | Tenant, typed versioned graph, ownership and validation state                                            |
+| `work_items`           | P08             | Tenant/workflow link, assignee, explicit state, attempts, deadlines and evidence                         |
+| `action_requests`      | P09             | Tenant, exact action/hash, policy version, initiator and expiration                                      |
+| `approval_decisions`   | P09             | Tenant/action composite FK, independently authorized actor, payload/policy binding, append-only decision |
 
 Every future tenant-owned table must enable RLS, restrict grants, index its FKs, validate data server-side and add cross-tenant tests. Child associations require composite tenant/parent foreign keys to prevent cross-tenant references. No unvalidated config blob substitutes for these contracts.
 
@@ -69,3 +69,7 @@ These are designed controls until the real database and Auth integration suites 
 ## P03 extension
 
 The tenants.business_type column is constrained to unspecified (legacy rows), agency, professional_services, real_estate, local_services or other. No JSON configuration is introduced. create_workspace(name, business_type, owner_confirmed) verifies confirmation and category, invokes the existing authenticated create_tenant function, and sets the category within the same transaction. The existing stamp and audit triggers run on this update, so a new P03 business starts at version 2. Application roles have no direct category-write grant. This broad category does not imply validated industry support or permission for live operations. All existing RLS policies continue to apply.
+
+## P04 discovery persistence
+
+See [DISCOVERY.md](DISCOVERY.md) for full schema, trust boundaries and state rules. Four tenant-owned tables add sessions, append-only raw messages, current normalized answers and append-only revisions. IDs and actors are server/database verified; composite tenant/session/schema FKs forbid cross-tenant reparenting. A private versioned question registry independently enforces choices, required coverage, branching and dependent-answer invalidation in secured RPCs. No JSON policy blob or system-role transcript is accepted. Owner/admin/operator can interview; approver/viewer read only. No discovery role grants operational approval or external execution. Audit summaries exclude answer content.

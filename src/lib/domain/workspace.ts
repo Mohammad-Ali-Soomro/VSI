@@ -21,12 +21,6 @@ export const workspaceSchema = z
   })
   .strict();
 export const plannedSections = {
-  discover: {
-    label: "Discover",
-    title: "Understand the work before changing it.",
-    description:
-      "A saved, guided business interview is planned next. It will help map your customers, operations, constraints and the decisions that should stay with you.",
-  },
   blueprint: {
     label: "Blueprint",
     title: "A plan you can inspect.",

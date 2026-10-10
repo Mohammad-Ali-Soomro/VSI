@@ -60,3 +60,11 @@ Run pnpm test:db against a CLEAN disposable project before migration. The test s
 After configuring the two confirmed test accounts, run pnpm build and pnpm test:workspace. This suite uses TEST_APP_ORIGIN (normally http://localhost:3000), real Auth and server actions. It covers two business creations, URL switching/reload, command keyboard access, rename, logout/re-login, unauthorized user access, responsive screenshots and axe checks at 1440, 768 and 390 CSS pixels. Report: playwright-report/workspace/index.html. Screenshots: test-results/workspace/. Traces and automatic failure screenshots are disabled to avoid capturing login credentials; intentional screenshots occur only after authentication. Fake business fixtures are archived and their audit trail remains.
 
 pnpm test:integration remains the separate P02 Auth/PostgREST/API regression suite. Both suites must target only the configured test project. Missing credentials are BLOCKED, never a mocked pass.
+
+## P04 discovery verification
+
+Apply 202610100003_discovery.sql after the first two migrations (CLI db push, or pnpm db:migrate:test for an explicitly disposable configured project). It adds four RLS-protected tables, a private question registry and secured mutation functions; no service key or model key is required.
+
+pnpm test:discovery:db checks the new migration before installation, or the already installed schema, inside a rollback transaction with fake identities/businesses. It supports the configured P03 database without dropping prior tables or history. When the migration is absent it also rehearses the guarded empty rollback. pnpm test:discovery uses the two confirmed test users and real browser/API access at three widths. Reports: playwright-report/discovery/index.html and test-results/discovery/. No auth traces or password screenshots are captured. Read docs/DISCOVERY.md for API contracts and the limits of coverage/contradiction checks.
+
+MOCK_AI=true enables only fabricated fixture output (pnpm discovery:fixture agency or real_estate). There is no live provider implementation even when the flag is false.

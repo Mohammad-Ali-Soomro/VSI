@@ -1,3 +1,4 @@
+import type { Answer, Session, Message, Revision } from "@/lib/discovery/model";
 // Hand-maintained P02 schema contract. Regenerate against the configured database
 // using the command in docs/SUPABASE.md; do not describe this as generated output.
 export type Role = "owner" | "admin" | "operator" | "approver" | "viewer";
@@ -25,7 +26,12 @@ export type AuditEvent = {
   tenant_id: string | null;
   actor_id: string | null;
   actor_kind: "user" | "database";
-  entity_type: "profiles" | "tenants" | "memberships";
+  entity_type:
+    | "profiles"
+    | "tenants"
+    | "memberships"
+    | "discovery_sessions"
+    | "discovery_answers";
   entity_id: string;
   action: "insert" | "update" | "delete";
   request_id: string;
@@ -49,9 +55,42 @@ export type Database = {
       tenants: Table<Tenant, { name?: string; status?: "active" | "archived" }>;
       memberships: Table<Membership>;
       audit_events: Table<AuditEvent>;
+      discovery_sessions: Table<Session>;
+      discovery_answers: Table<Answer>;
+      discovery_messages: Table<Message>;
+      discovery_answer_revisions: Table<Revision>;
     };
     Views: { [_ in never]: never };
     Functions: {
+      create_discovery_session: {
+        Args: { p_tenant_id: string };
+        Returns: string;
+      };
+      write_discovery_answer: {
+        Args: {
+          p_tenant_id: string;
+          p_session_id: string;
+          p_question_id: string;
+          p_raw: string;
+          p_value: string;
+          p_unknown: boolean;
+          p_source_type: string;
+          p_references: string[];
+          p_correction: string;
+          p_expected_version: number;
+        };
+        Returns: string;
+      };
+      transition_discovery_session: {
+        Args: {
+          p_tenant_id: string;
+          p_session_id: string;
+          p_status: string;
+          p_expected_version: number;
+          p_review_note: string;
+        };
+        Returns: undefined;
+      };
       create_tenant: { Args: { p_name: string }; Returns: string };
       create_workspace: {
         Args: {

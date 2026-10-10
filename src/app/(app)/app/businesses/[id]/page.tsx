@@ -1,3 +1,4 @@
+import { listSessions } from "@/lib/data/discovery";
 import Link from "next/link";
 import { workspaceContext } from "@/lib/data/workspace";
 import { listAudit } from "@/lib/data/businesses";
@@ -15,6 +16,7 @@ export default async function Page({
 }) {
   const { id } = await params;
   const { tenant, role, identity } = await workspaceContext(id);
+  const sessions = await listSessions(identity, tenant.id);
   const audit = await listAudit(identity, tenant.id);
   const base = "/app/businesses/" + tenant.id;
   return (
@@ -49,11 +51,15 @@ export default async function Page({
       </div>
       <div className="ws-overview-split">
         <EmptyState
-          title="No discovery sessions yet."
-          description="The next step is understanding how this business works. Guided discovery is planned; no interview or blueprint has been generated."
+          title={
+            sessions.length
+              ? "Continue business discovery."
+              : "No discovery sessions yet."
+          }
+          description="Record structured answers, examine coverage and review unresolved questions. Discovery is deterministic; no AI or blueprint generation runs here."
         >
           <Link className="button button-secondary" href={base + "/discover"}>
-            Explore what comes next &#8599;
+            Open discovery &#8599;
           </Link>
         </EmptyState>
         <aside className="ws-context-panel">

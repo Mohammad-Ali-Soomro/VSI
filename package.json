@@ -20,7 +20,10 @@
     "test:db": "node --env-file-if-exists=.env.local scripts/test-database.mjs",
     "test:integration": "node --env-file-if-exists=.env.local scripts/test-auth-http.mjs",
     "test:workspace": "playwright test --config playwright.workspace.config.ts",
-    "db:migrate:test": "node --env-file-if-exists=.env.local scripts/migrate-test.mjs"
+    "db:migrate:test": "node --env-file-if-exists=.env.local scripts/migrate-test.mjs",
+    "test:discovery:db": "node --env-file-if-exists=.env.local scripts/test-discovery-db.mjs",
+    "discovery:fixture": "node --env-file-if-exists=.env.local scripts/discovery-fixture.mjs",
+    "test:discovery": "playwright test --config playwright.discovery.config.ts"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "5.3.0",
