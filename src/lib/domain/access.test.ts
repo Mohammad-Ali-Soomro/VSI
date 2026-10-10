@@ -75,7 +75,7 @@ describe("untrusted input", () => {
     null,
   ]) {
     it(`uses a fixed destination for ${JSON.stringify(next)}`, () =>
-      expect(safeReturnPath(next)).toBe("/businesses"));
+      expect(safeReturnPath(next)).toBe("/app"));
   }
   it("permits only explicit business destinations", () => {
     const path = `/businesses/${crypto.randomUUID()}`;

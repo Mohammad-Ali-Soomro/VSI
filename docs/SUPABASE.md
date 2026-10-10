@@ -22,7 +22,7 @@ References checked: [Supabase SSR](https://supabase.com/docs/guides/auth/server-
 
 The app remains one Next.js service. The optional official Supabase CLI development stack needs an already approved/running Docker engine; no custom Dockerfile, compose application or queue service is added. `supabase/config.toml` records local ports, email confirmation and exact redirects. Run `supabase start` and read URLs/keys with `supabase status` locally without pasting secret output into logs or chat. Apply to a **disposable local project** with `supabase db reset`; that command destroys its existing local data, so do not use it on a workspace with valuable records. `db.seed.enabled=false`: fake test identities are never automatically seeded into application databases.
 
-If no local runtime exists, use a dedicated remote development project. There is no need to install Docker just to run the Next.js site. This delivery environment has no configured Supabase keys/connection and its Docker engine is stopped; integration checks have not run here.
+If no local runtime exists, use a dedicated remote development project. There is no need to install Docker just to run the Next.js site. At P02 delivery the environment was unconfigured. During P03, an explicitly disposable hosted project and two confirmed test users were configured locally and verified; Docker is not required for that path.
 
 ## Real SQL/RLS integration tests
 
@@ -48,3 +48,15 @@ Missing test configuration exits **2 with BLOCKED**, not success or a silently s
 `src/lib/supabase/database.types.ts` is a manually maintained P02 contract, explicitly labeled as such. Once the selected schema is applied, use `supabase gen types typescript --linked --schema public` (or `--local`) and review the result before replacing the file. Preserve the narrowed application mutation types if generation exposes broader insert types; actual grants/RLS remain authoritative. No generated-type claim is made without a configured database.
 
 Local unit/browser results, real SQL/RLS results, real Auth/API results and manual email delivery are recorded separately in `docs/BUILD_LOG.md`. Until configured verification succeeds, onboarding, deployed RLS and actual email delivery are unverified—not mocked successes.
+
+## P03 workbench and configured verification
+
+Sign in at /sign-in and open /app. Create a workspace at /app/businesses/new; its URL contains the active business ID. Switching and reloading preserve context through the URL. /activity reads audit history and /settings permits only role-authorized mutations. Existing P02 /businesses URLs remain usable.
+
+P03 adds migration 202610100002_workspace.sql. Apply both migration files, in order. For an explicitly disposable project only, pnpm db:migrate:test provides a pg-based alternative when the Supabase CLI is unavailable. It runs pending checked-in files inside a transaction and records versions in supabase_migrations.schema_migrations. It refuses an existing tenant schema without migration history. It does not repair divergent schema or reset data; use official CLI tools for deployment and history reconciliation.
+
+Run pnpm test:db against a CLEAN disposable project before migration. The test suite now applies both migrations and checks workspace categories and owner confirmation as well as P02 RLS. Once migrations are permanently applied, this clean-migration test deliberately refuses that database; use a separate clean test project for future full migration rehearsals. Never delete tables to satisfy it.
+
+After configuring the two confirmed test accounts, run pnpm build and pnpm test:workspace. This suite uses TEST_APP_ORIGIN (normally http://localhost:3000), real Auth and server actions. It covers two business creations, URL switching/reload, command keyboard access, rename, logout/re-login, unauthorized user access, responsive screenshots and axe checks at 1440, 768 and 390 CSS pixels. Report: playwright-report/workspace/index.html. Screenshots: test-results/workspace/. Traces and automatic failure screenshots are disabled to avoid capturing login credentials; intentional screenshots occur only after authentication. Fake business fixtures are archived and their audit trail remains.
+
+pnpm test:integration remains the separate P02 Auth/PostgREST/API regression suite. Both suites must target only the configured test project. Missing credentials are BLOCKED, never a mocked pass.

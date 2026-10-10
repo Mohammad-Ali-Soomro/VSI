@@ -6,6 +6,7 @@ import type { Database } from "@/lib/supabase/database.types";
 // Refresh is not authorization. Each protected page/action/API verifies identity
 // again and obtains fresh membership proof. Public marketing never queries tenants.
 export async function proxy(request: NextRequest) {
+  request.headers.set("x-vsi-path", request.nextUrl.pathname);
   let response = NextResponse.next({ request });
   response.headers.set("Cache-Control", "private, no-store, max-age=0");
   response.headers.set("Referrer-Policy", "no-referrer");
@@ -44,6 +45,7 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/app/:path*",
     "/businesses/:path*",
     "/sign-in",
     "/sign-up",

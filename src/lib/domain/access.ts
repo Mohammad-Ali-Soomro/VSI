@@ -59,10 +59,18 @@ export const credentialsSchema = z.object({
 // An allowlist also excludes protocol-relative URLs, encoded slashes, fragments,
 // backslashes, redirect chains and arbitrary same-origin routes.
 export function safeReturnPath(input: unknown): string {
-  if (typeof input !== "string") return "/businesses";
-  if (input === "/businesses") return input;
+  if (typeof input !== "string") return "/app";
+  if (
+    input === "/businesses" ||
+    input === "/app" ||
+    input === "/app/businesses/new"
+  )
+    return input;
+  const workspace =
+    /^\/app\/businesses\/([0-9a-f-]+)(?:\/(discover|blueprint|workflows|operations|approvals|activity|settings))?$/i.exec(
+      input,
+    );
+  if (workspace && tenantIdSchema.safeParse(workspace[1]).success) return input;
   const match = /^\/businesses\/([0-9a-f-]+)$/i.exec(input);
-  return match && tenantIdSchema.safeParse(match[1]).success
-    ? input
-    : "/businesses";
+  return match && tenantIdSchema.safeParse(match[1]).success ? input : "/app";
 }

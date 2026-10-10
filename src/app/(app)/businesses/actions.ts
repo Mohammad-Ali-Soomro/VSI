@@ -39,6 +39,7 @@ export async function renameBusinessAction(
     return { status: "error", message: publicError(error).message };
   }
   revalidatePath("/businesses", "layout");
+  revalidatePath("/app", "layout");
   return {
     status: "success",
     message: "Business name saved. An audit event was recorded.",
@@ -58,6 +59,7 @@ export async function archiveBusinessAction(
     return { status: "error", message: publicError(error).message };
   }
   revalidatePath("/businesses", "layout");
+  revalidatePath("/app", "layout");
   return {
     status: "success",
     message:

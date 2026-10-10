@@ -172,7 +172,10 @@ try {
       .eq("id", tenant);
     assert.equal(result.error, null);
   }
-  await Promise.all([a.auth.signOut(), b.auth.signOut()]);
+  await Promise.all([
+    a.auth.signOut({ scope: "local" }),
+    b.auth.signOut({ scope: "local" }),
+  ]);
   console.log(
     `AUTH/HTTP VERIFIED: ${checks} checks passed. Fake test businesses were archived, not deleted; audit history remains.`,
   );

@@ -76,5 +76,5 @@ test("signed-out routes and APIs fail closed", async ({ page, request }) => {
   });
   expect(foreign.status()).toBe(403);
   await page.goto("/sign-in?next=https://untrusted.example");
-  await expect(page.locator('input[name="next"]')).toHaveValue("/businesses");
+  await expect(page.locator('input[name="next"]')).toHaveValue("/app");
 });

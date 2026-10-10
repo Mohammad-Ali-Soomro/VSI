@@ -5,6 +5,7 @@ type Stamp = { created_at: string; updated_at: string; version: number };
 export type Tenant = Stamp & {
   id: string;
   name: string;
+  business_type: string;
   status: "active" | "archived";
   owner_user_id: string;
   created_by: string;
@@ -50,7 +51,17 @@ export type Database = {
       audit_events: Table<AuditEvent>;
     };
     Views: { [_ in never]: never };
-    Functions: { create_tenant: { Args: { p_name: string }; Returns: string } };
+    Functions: {
+      create_tenant: { Args: { p_name: string }; Returns: string };
+      create_workspace: {
+        Args: {
+          p_name: string;
+          p_business_type: string;
+          p_owner_confirmed: boolean;
+        };
+        Returns: string;
+      };
+    };
     Enums: {
       membership_role: Role;
       membership_status: "active" | "revoked";

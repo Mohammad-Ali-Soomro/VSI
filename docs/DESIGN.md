@@ -28,3 +28,7 @@ EB Garamond and Figtree are distributed under SIL Open Font License 1.1. Their l
 ## Reproducible visual review
 
 Run `pnpm build` and `pnpm test:e2e`. Each viewport project writes homepage, preview and 404 PNGs under its corresponding `test-results/` folder. Review complete pages at 1440, 768 and 390 CSS pixels. Automated axe results supplement, but do not replace, visual inspection and human accessibility review.
+
+## P03 operator workbench
+
+The existing reference tokens now support a 240px collapsible navigation rail, compact topbar, URL breadcrumbs, editorial page headers, inline metadata and audit rows. Tablet uses a narrower rail; mobile uses a native modal drawer. A small original SVG topology illustrates empty states. Native dialogs provide keyboard containment and focus restoration; reduced motion disables modal entry animation. Onboarding deliberately separates the available create operation from the planned discovery, blueprint and simulation steps. Reproduce signed-in screenshots with pnpm test:workspace.

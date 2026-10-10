@@ -47,3 +47,12 @@
 
 - Colors and typography are a P01 visual proposal, not final brand standards.
 - Workflow examples communicate intended concepts, not approved business rules.
+
+## P03 - workspace decisions (2026-10-10)
+
+- Implemented within the requested milestone: canonical new workspace URLs use /app/businesses/{id}; /app lists only verified memberships. Existing /businesses routes remain compatible. Selection is navigation, never local-storage authority. Proxy refresh covers /app, and every page/action verifies identity and membership.
+- Business creation requires name, general category and explicit owner confirmation. A versioned migration adds a constrained business_type column and secured create_workspace RPC, reusing atomic P02 onboarding. Confirmation is an attestation, not verification of legal ownership. There is no member-management or external-send authority.
+- Native HTML dialog supplies modal focus containment, Escape dismissal and inert background. Focus returns to the initiating control. No additional UI dependency was necessary. Command results use only server-supplied memberships, with unique keys even when destinations overlap.
+- Activity displays the latest 20 real committed events, with UTC dates and read-only correlation details. No metrics or operational work are fabricated. Planned navigation leads to honest informational pages.
+- The explicitly configured disposable project was migrated only after both migrations passed the real rollback SQL suite. The optional db:migrate:test runner records standard Supabase migration history transactionally; normal deployment remains Supabase CLI db push. No credentials are committed.
+- Auth test cleanup uses local-scope logout to avoid invalidating unrelated test sessions. Authentication fixture passwords remain in ignored .env.local.

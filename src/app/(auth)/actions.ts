@@ -44,7 +44,7 @@ async function authenticate(
           message:
             "Unable to create an account. Check your details or try again later.",
         };
-      if (data.session) destination = "/businesses";
+      if (data.session) destination = "/app";
       else
         return {
           status: "success",
@@ -60,6 +60,7 @@ async function authenticate(
     };
   }
   revalidatePath("/businesses", "layout");
+  revalidatePath("/app", "layout");
   redirect(destination);
 }
 
@@ -86,5 +87,6 @@ export async function signOut(): Promise<FormState> {
     };
   }
   revalidatePath("/businesses", "layout");
+  revalidatePath("/app", "layout");
   redirect("/sign-in");
 }

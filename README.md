@@ -2,7 +2,7 @@
 
 VSI is a planned, governed business operating kernel: understand a business, propose an operating blueprint, and eventually coordinate bounded workflows with evidence and human control.
 
-**P02 adds the authentication, tenancy and audit foundation.** Supabase-backed email/password auth, protected routes, create/select businesses, role-constrained rename/archive and redacted audit history are implemented. Supabase configuration is required for those operations. The marketing site and illustrative concept explorer still run without credentials. No AI agents, connectors, blueprints or external business actions execute.
+**P03 adds a tenant-aware operator workbench at `/app`.** Business switching, keyboard commands, onboarding with a persisted business type, settings and real audit activity sit on the Supabase authentication, tenancy and audit foundation. Supabase-backed email/password auth, protected routes, create/select businesses, role-constrained rename/archive and redacted audit history are implemented. Supabase configuration is required for those operations. The marketing site and illustrative concept explorer still run without credentials. No AI agents, connectors, blueprints or external business actions execute.
 
 ## Start a fresh clone
 
@@ -30,6 +30,7 @@ pnpm test:e2e
 # Real integration checks, requiring the disposable environments described below:
 pnpm test:db
 pnpm test:integration
+pnpm test:workspace
 ```
 
 Playwright starts the production server after `pnpm build`. Stop unrelated servers on port 3000 first. CI always starts a fresh server. Tests cover navigation, keyboard operation, 404 recovery, automated WCAG AA checks, reduced motion, auth setup, signed-out access and no horizontal overflow. Projects render at 1440×1000, 768×1024 and 390×844. Screenshots are written inside `test-results/`; inspect them or run `pnpm exec playwright show-report`. Screenshots and reports are intentionally ignored. `pnpm start` serves the production build. `pnpm format` formats owned source files.
@@ -40,7 +41,9 @@ Unit tests use pure rules and explicitly mocked adapters; they do **not** prove 
 
 - `src/app/(marketing)`: homepage, concept preview, shared header/footer and loading boundary.
 - `src/app/(auth)`: sign-in/sign-up and server auth actions; `src/app/auth/callback`: PKCE code exchange.
-- `src/app/(app)/businesses`: protected initial business operations, without the P03 workbench shell.
+- `src/app/(app)/app`: authenticated workbench, URL-based tenant context, onboarding, overview, activity, settings and clearly labeled roadmap pages.
+- `src/components/workspace`: sidebar, topbar, business switcher, command menu, modal and page primitives.
+- `src/app/(app)/businesses`: retained P02 routes for backward compatibility.
 - `src/app/api/businesses`: cookie-authenticated GET/POST/PATCH and soft-archive routes with consistent errors and same-origin write checks.
 - `src/proxy.ts`: Supabase cookie refresh and no-store headers; authorization remains in each server entry point and PostgreSQL.
 - `src/components/marketing`: original operating map, navigation and concept explorer.
@@ -54,8 +57,8 @@ Dependencies and `pnpm-lock.yaml` are pinned. Fonts are locally bundled under th
 
 ## Scope and next milestone
 
-No AI provider, discovery interview, blueprint generation, upload, workflow engine, operational approval service, live business integration or analytics is present. Configured auth stores identities in Supabase Auth; business operations persist names, membership and redacted audit events. Use only fake test information until retention and privacy decisions are approved. Production hosting is not configured. Robots are instructed not to index this prototype; this is not access control.
+No AI provider, discovery interview, blueprint generation, upload, workflow engine, operational approval service, live business integration or analytics is present. Configured auth stores identities in Supabase Auth; business operations persist names, general business types, membership and redacted audit events. Use only fake test information until retention and privacy decisions are approved. Production hosting is not configured. Robots are instructed not to index this prototype; this is not access control.
 
-**Next: P03 — authenticated app shell and workspaces**, after real Supabase integration checks pass. Do not introduce discovery agents until their assigned milestone. Auth email confirmations are infrastructure for the explicitly requested login flow; business external sends, purchases, contracts, payouts, publishing and deletion remain disabled.
+**Next: P04 - deterministic discovery domain and interview persistence.** Do not introduce discovery agents until P05. Auth email confirmations are infrastructure for the explicitly requested login flow; business external sends, purchases, contracts, payouts, publishing and deletion remain disabled.
 
 Read `AGENTS.md` before work. Preserve `private-context/` as local-only even in a private repository. Never commit client source documents, transcripts, secrets, real customer data or media captures.

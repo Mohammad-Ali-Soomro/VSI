@@ -1,5 +1,35 @@
 # Build log
 
+## P03 - 2026-10-10
+
+Implemented the authenticated workbench at /app, /app/businesses/new and /app/businesses/{id}. Includes collapsible desktop rail, tablet layout, mobile modal navigation, membership-filtered business switcher, breadcrumbs, quick create action, account logout and searchable Ctrl/Cmd+K commands. Overview uses actual business metadata and audit events with truthful empty states. Activity and role-constrained settings are functional; Discover, Blueprint, Workflows, Operations and Approvals are explicitly planned informational pages. No discovery AI, blueprint generation, live connector or external business action was added.
+
+New reusable workspace components include PageHeader, Sidebar, Topbar, BusinessSwitcher, CommandMenu, EmptyState, StatusLabel, ActivityRow, PageSkeleton and native dialog. Cream/ink typography, a restrained green context panel and original SVG topology extend the existing visual system. The existing design reference and local direction were inspected; the reference website could not be retrieved again during this task, so existing documented tokens were retained.
+
+Security: all protected pages verify Auth and fresh tenant membership; switcher/commands receive only membership-filtered records. Active business context is encoded in the URL. Proxy covers /app and forwards a sanitized return path; route parameters never authorize data access. Create input is Zod-validated and the secured onboarding RPC persists a constrained business category transactionally with owner membership and audit. Invalid inputs show actionable errors and preserve form values. Archived/read-only access remains enforced in the database.
+
+### Actual verification
+
+- Inspected AGENTS.md, private design direction, existing guards, components, migration and build log; initial tracked working tree was clean. Local credentials were already configured by the developer and remained ignored. No passwords or connection strings were printed. GitHub metadata confirms PRIVATE repository and default main; remote HEAD matched P02 commit e6257fbcc254af94a880b1fc95d21a036c3e0332 before delivery.
+- pnpm install --frozen-lockfile: passed. Existing optional unrs-resolver build-script warning remains; lint works. No dependency additions.
+- pnpm format, pnpm format:check, pnpm lint, pnpm typecheck, pnpm test, pnpm build: passed. Unit suite: 37 tests / 5 files.
+- pnpm test:db: 84 real PostgreSQL checks passed against the clean configured Supabase test database, including both migrations, two-tenant isolation, role constraints, audit protections, category persistence and rejected owner confirmation/category inputs. All test changes rolled back.
+- node --env-file=.env.local scripts/migrate-test.mjs: applied core and workspace migrations permanently to the explicitly configured disposable project in one transaction, recording migration history. Profiles for the developer-created confirmed test users were backfilled without copying email data.
+- pnpm test:integration: 8 real Auth/PostgREST/app HTTP checks passed, including sign-in, onboarding, cross-tenant reads/writes, forged payload rejection, CSRF and logout.
+- pnpm test:e2e: 18 baseline marketing/auth tests passed at 1440, 768 and 390px.
+- pnpm test:workspace: 3 complete authenticated journeys passed at those same widths using two real confirmed test accounts. Each covers invalid creation feedback, preserved fields, two business creations (including a long name), switching, URL reload, keyboard commands, settings persistence, logout/re-login, unauthorized business URL/API denial, mobile overflow and dialog focus restoration. Axe WCAG A/AA checks passed with no violations on loaded workbench pages.
+- Visual review: inspected loaded overview, long-name overview and validation/onboarding screenshots at desktop/tablet/mobile; no horizontal overflow. Screenshots remain ignored under test-results/workspace/workspace-real-owner-workb-f9cfc-lure-feedback-and-isolation-{desktop,tablet,mobile}/. Interactive report: playwright-report/workspace/index.html. Reproduce with pnpm build then pnpm test:workspace.
+- Fixed findings rather than suppressing checks: a duplicate React key left stale command results after filtering; native action reset cleared form fields after validation failure; screenshot capture could occur while a loading boundary was visible. Test selectors were narrowed to avoid Next's route announcer. Test cleanup now uses local-scope logout, avoiding session interference across suites. Initial sandbox process-spawn restrictions were resolved with authorized elevated verification. No rules were disabled.
+- git diff --check and configured-credential scan passed; .env.local, private-context and media/test reports remain ignored.
+
+### Delivery and limits
+
+No remaining configuration blocker for the internal workbench. Both test accounts and connection settings remain local. Auth email delivery/confirmation-link completion was not exercised by confirmed-account tests and still needs manual verification before wider admission. Activity is intentionally limited to the latest 20 events; membership administration, category editing, production deployment and retention policy remain deferred. Archived fake test businesses and their audit history are retained. The migrated test project is no longer suitable for the clean-database migration rehearsal; use a separate clean project for future test:db runs.
+
+Commit: the P03 commit containing this entry, resolvable with git log -1 --format=%H -- docs/BUILD_LOG.md. The final handoff reports its literal SHA and actual push result.
+
+Next checkpoint: **P04 - deterministic discovery domain and interview persistence**. Stop before discovery AI (P05). External business actions remain disabled.
+
 ## P02 — 2026-10-10
 
 Implemented Supabase SSR email/password sign-up/sign-in, PKCE confirmation callback, local logout, cookie refresh proxy, per-entry-point server identity guards and fresh membership authorization. Added protected create/select/rename/archive business operations and redacted audit display, with standardized JSON errors, safe redirect allowlist, same-origin mutation checks and bounded input. Auth is disabled with an honest setup message when configuration is missing. Public pages do not query tenant data. No P03 workbench shell, discovery agent, blueprint generator or live business connector was added.

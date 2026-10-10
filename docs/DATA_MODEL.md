@@ -65,3 +65,7 @@ Application roles cannot append fabricated events or update/delete/truncate hist
 Only successful committed mutations appear in the audit table. Failed transactions roll back their audit writes. API denials emit a bounded code and server-generated request ID to server logs, without record content, URL or credentials; deployment log retention is not configured. Supabase Auth owns sign-in/confirmation/sign-out audit logs. Read navigation is not a material mutation and is not persisted as a business event. A durable security-event sink, retention/export policy and tamper-evident archival are deferred; do not claim them as implemented.
 
 These are designed controls until the real database and Auth integration suites pass in the selected project. Mocked unit tests are not proof of deployed RLS.
+
+## P03 extension
+
+The tenants.business_type column is constrained to unspecified (legacy rows), agency, professional_services, real_estate, local_services or other. No JSON configuration is introduced. create_workspace(name, business_type, owner_confirmed) verifies confirmation and category, invokes the existing authenticated create_tenant function, and sets the category within the same transaction. The existing stamp and audit triggers run on this update, so a new P03 business starts at version 2. Application roles have no direct category-write grant. This broad category does not imply validated industry support or permission for live operations. All existing RLS policies continue to apply.

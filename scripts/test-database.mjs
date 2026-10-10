@@ -84,6 +84,15 @@ try {
       "utf8",
     ),
   );
+  await db.query(
+    await readFile(
+      new URL(
+        "../supabase/migrations/202610100002_workspace.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
   pass(
     "migration applies from a clean Supabase database inside rollback transaction",
   );
@@ -335,6 +344,57 @@ try {
     "delete from public.tenants where id=$1",
     [a],
     "hard deletion is disabled even for owner",
+  );
+  await asUser(users.owner);
+  const workspace = (
+    await db.query(
+      "select public.create_workspace('Workspace fixture','agency',true) as id",
+    )
+  ).rows[0].id;
+  assert.equal(
+    (
+      await db.query("select business_type from public.tenants where id=$1", [
+        workspace,
+      ])
+    ).rows[0].business_type,
+    "agency",
+  );
+  pass("workspace category is persisted transactionally");
+  await rejected(
+    "update public.tenants set business_type='other' where id=$1",
+    [workspace],
+    "category cannot be modified through unrestricted direct writes",
+  );
+  for (const args of [
+    [false, "agency"],
+    [true, "invalid"],
+  ]) {
+    await db.query("savepoint invalid_workspace");
+    let denied = false;
+    try {
+      await db.query(
+        "select public.create_workspace('Rejected fixture',$1,$2)",
+        [args[1], args[0]],
+      );
+    } catch (e) {
+      denied = e.code === "22023";
+    }
+    await db.query("rollback to savepoint invalid_workspace");
+    await db.query("release savepoint invalid_workspace");
+    assert.ok(denied);
+    pass("workspace rejects missing authority or invalid category");
+  }
+  await asUser(users.other);
+  await invisible(
+    "select * from public.tenants where id=$1",
+    [workspace],
+    "workspace onboarding preserves cross-tenant isolation",
+  );
+  await asUser(null, "anon");
+  await rejected(
+    "select public.create_workspace('Anonymous fixture','agency',true)",
+    [],
+    "anonymous cannot use workspace onboarding",
   );
   await admin();
   await db.query("set constraints all immediate");
