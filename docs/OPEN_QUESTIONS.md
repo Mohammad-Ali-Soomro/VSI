@@ -11,7 +11,7 @@ The internal development project and two confirmed test accounts are now configu
 - Is the proposed P01 brand direction accepted, or should typography, spacing or copy change after founder review?
 - Tooling follow-up: upgrade ESLint when Next.js's React/import/accessibility plugin peer ranges support the current major.
 
-Next phase: **P08 - simulated workflow execution**, after review of P07. Live execution and integrations remain deferred.
+Next phase: **P09 - policy/approval engine and control center**, after review of P08. Live execution and integrations remain deferred.
 
 - Before live founder trials: review the depth and ordering of the v1 taxonomy with the founder; decide which additional structured contradiction rules and evidence requirements belong in v2. P04 structural completeness is not semantic verification.
 - Before evidence uploads: define tenant-owned file authorization, data retention and document-sensitivity controls. P04 references are unverified and never fetched.
@@ -31,4 +31,11 @@ Next phase: **P08 - simulated workflow execution**, after review of P07. Live ex
 - Original SOP retention is resolved for this prototype: seven days, configurable, with private access and early deletion. Extracted text/review retention still needs a production policy.
 - Which deployment host and trusted always-running scheduler should eventually replace the explicitly local-only cleanup process? Alerting and operational ownership for persistent deletion failures remain deployment work.
 - Before enabling live SOP proposals, confirm model, price/spending ceiling and permission to send selected business text to that provider. Mock verification makes no live quality claim.
-- Validate the first actual workflow design with Moses before P08; P07 publication is simulation design only.
+- User authorized P08. Continue validating actual workflow designs with Moses; publication permits simulation only.
+
+## P08 follow-up
+
+- Choose a Trigger.dev project/deployment and least-privilege worker delegation before unattended durable execution. Current local simulation advances only on authenticated requests; no background delivery is claimed.
+- Decide future live execution-model configuration, spend limits and data handling. P08 enforces zero provider spend and deterministic fixtures only.
+- Define generalized work assignment, action-specific approval categories, payload expiry, escalation and delegation in P09. Current owner/approver decisions authorize simulated payloads only.
+- Define retention/export/pagination for execution inputs and trace history before using real business data; current lists show the latest 100 runs and preserve direct links to older runs.

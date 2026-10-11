@@ -74,6 +74,16 @@ export function safeReturnPath(input: unknown): string {
     tenantIdSchema.safeParse(interview[2]).success
   )
     return input;
+  const run =
+    /^\/app\/businesses\/([0-9a-f-]+)\/operations\?run=([0-9a-f-]+)$/i.exec(
+      input,
+    );
+  if (
+    run &&
+    tenantIdSchema.safeParse(run[1]).success &&
+    tenantIdSchema.safeParse(run[2]).success
+  )
+    return input;
   const workspace =
     /^\/app\/businesses\/([0-9a-f-]+)(?:\/(discover|blueprint|workflows|operations|approvals|activity|settings))?$/i.exec(
       input,

@@ -21,17 +21,11 @@ export const workspaceSchema = z
   })
   .strict();
 export const plannedSections = {
-  operations: {
-    label: "Operations",
-    title: "Practice before execution.",
-    description:
-      "A future simulation workspace will make proposed work inspectable. No agents, jobs or live integrations run here today.",
-  },
   approvals: {
     label: "Approvals",
     title: "Authority stays with people.",
     description:
-      "Exact action review and policy checks are planned. There are no pending operational approvals, and no role can authorize external execution today.",
+      "A unified policy control center is planned. Simulation payload reviews are available inside Operations run details. No role can authorize external execution today.",
   },
 } as const;
 export type PlannedSection = keyof typeof plannedSections;

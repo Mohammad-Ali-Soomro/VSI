@@ -39,4 +39,11 @@ describe("workspace trust boundaries", () => {
     ])
       expect(safeReturnPath(path)).toBe("/app");
   });
+  it("preserves exact simulation run links without enabling open redirects", () => {
+    const path = `/app/businesses/${crypto.randomUUID()}/operations?run=${crypto.randomUUID()}`;
+    expect(safeReturnPath(path)).toBe(path);
+    expect(safeReturnPath(path + "&next=https://evil.test")).toBe("/app");
+    expect(safeReturnPath(path.replace("?run=", "?next="))).toBe("/app");
+    expect(safeReturnPath(path + "#https://evil.test")).toBe("/app");
+  });
 });

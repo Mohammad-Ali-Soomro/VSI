@@ -1,12 +1,21 @@
 import type { Answer, Session, Message, Revision } from "@/lib/discovery/model";
 import type { Turn } from "@/lib/discovery/conversation";
+import type {
+  RunRow,
+  StepRow,
+  ExecutionEvent,
+  Invocation,
+  RunError,
+  ActionRequest,
+  Decision,
+} from "@/lib/execution/model";
 import type { BlueprintRow, Review, Run } from "@/lib/blueprint/model";
 import type {
   WorkflowRow,
   WorkflowReview,
   SopSource,
 } from "@/lib/workflows/model";
-// Hand-maintained P02-P07 schema contract. Regenerate against the configured database
+// Hand-maintained P02-P08 schema contract. Regenerate against the configured database
 // using the command in docs/SUPABASE.md; do not describe this as generated output.
 export type Role = "owner" | "admin" | "operator" | "approver" | "viewer";
 type Stamp = { created_at: string; updated_at: string; version: number };
@@ -41,7 +50,8 @@ export type AuditEvent = {
     | "discovery_answers"
     | "business_blueprints"
     | "workflow_definitions"
-    | "sop_sources";
+    | "sop_sources"
+    | "workflow_runs";
   entity_id: string;
   action: "insert" | "update" | "delete";
   request_id: string;
@@ -76,9 +86,40 @@ export type Database = {
       workflow_definitions: Table<WorkflowRow>;
       workflow_reviews: Table<WorkflowReview>;
       sop_sources: Table<SopSource>;
+      workflow_runs: Table<RunRow>;
+      step_runs: Table<StepRow>;
+      execution_events: Table<ExecutionEvent>;
+      tool_invocations: Table<Invocation>;
+      run_errors: Table<RunError>;
+      action_requests: Table<ActionRequest>;
+      approval_decisions: Table<Decision>;
     };
     Views: { [_ in never]: never };
     Functions: {
+      start_workflow_run: {
+        Args: {
+          p_tenant: string;
+          p_id: string;
+          p_workflow: string;
+          p_input: Record<string, string | number | boolean>;
+          p_owner_confirmed: boolean;
+          p_fault: string;
+          p_budget: number;
+          p_cost: number;
+        };
+        Returns: string;
+      };
+      command_workflow_run: {
+        Args: {
+          p_tenant: string;
+          p_id: string;
+          p_revision: number;
+          p_operation: string;
+          p_note: string;
+          p_output: Record<string, string | number | boolean>;
+        };
+        Returns: string;
+      };
       save_workflow: {
         Args: {
           p_tenant: string;

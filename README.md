@@ -2,7 +2,9 @@
 
 VSI is a planned, governed business operating kernel: understand a business, propose an operating blueprint, and eventually coordinate bounded workflows with evidence and human control.
 
-**P07 adds the governed Workflow Studio and private SOP intake.** Turn an approved blueprint proposal into an editable graph, validate and review every step, then preserve a version for simulation. Upload text-based procedures as untrusted drafts; original files expire after seven days with local scheduled cleanup and manual deletion. Nothing executes externally. Start with [workflow setup and retention](docs/WORKFLOWS.md).
+**P08 adds deterministic workflow simulations and an inspectable Operations trace.** Run a reviewed published version, stop at human tasks and exact-payload simulation approvals, inspect evidence, cancel and safely retry. Partnership and agency rehearsals share the same runner. All connectors and agent outputs are deterministic fixtures; provider cost is $0 and external actions remain disabled. Start with the [simulation walkthrough and runtime boundaries](docs/EXECUTION.md).
+
+The governed Workflow Studio and private SOP intake remain available. Original files expire after seven days with local cleanup and manual deletion; see [workflow setup and retention](docs/WORKFLOWS.md).
 
 The existing interview and Operating Blueprint experience includes evidence-linked proposals, explicit unknowns, category decisions, owner edits, comparison, approval for design, a local text export and audit history. Approved versions are preserved; changed discovery makes their source stale. See the [founder demo](docs/DEMO_SCRIPT.md), [blueprint boundaries](docs/BLUEPRINTS.md), and [conversation setup](docs/CONVERSATIONS.md).
 
@@ -43,6 +45,8 @@ pnpm test:blueprint:db
 pnpm test:blueprint
 pnpm test:workflows:db
 pnpm test:workflows
+pnpm test:execution:db
+pnpm test:execution
 # With the app running, verify synthetic original-file retention:
 pnpm test:sop:storage
 # Optional synthetic interviews (never a database reset):
@@ -73,8 +77,8 @@ Dependencies and `pnpm-lock.yaml` are pinned. Fonts are locally bundled under th
 
 ## Scope and next milestone
 
-Private TXT/PDF/DOCX intake and reviewed workflow definitions are available. Workflow execution, operational approvals, live business integrations and analytics remain deferred. Configured auth stores identities in Supabase Auth; business operations persist names, general business types, membership and redacted audit events. Use only fake test information until retention and privacy decisions are approved. Production hosting is not configured. Robots are instructed not to index this prototype; this is not access control.
+Private TXT/PDF/DOCX intake, reviewed workflow definitions and deterministic simulations are available. Human tasks and exact-payload simulation approvals are inspectable inside Operations. Durable background delivery, live business integrations and analytics remain deferred. Use only fake test information until retention and privacy decisions are approved. Production hosting is not configured. Robots are instructed not to index this prototype; this is not access control.
 
-**Next: founder review of P07, then Prompt 08 (simulated workflow execution engine).** Business execution orchestration remains deferred. Auth email confirmations support the requested login flow; business sends, purchases, contracts, payouts and publishing remain disabled. Original SOP-file deletion is the explicitly authorized retention operation. Run `pnpm sop:cleanup:watch` alongside the local app for automatic cleanup; no production scheduler is configured.
+**Next: review P08, then Prompt 09 (policy/approval engine and control center).** Auth email confirmations support the requested login flow; business sends, purchases, contracts, payouts and publishing remain disabled. Original SOP-file deletion is the explicitly authorized retention operation. Run `pnpm sop:cleanup:watch` alongside the local app for automatic cleanup; no production scheduler is configured. Simulation runs advance separately through authenticated Continue requests.
 
 Read `AGENTS.md` before work. Preserve `private-context/` as local-only even in a private repository. Never commit client source documents, transcripts, secrets, real customer data or media captures.

@@ -35,9 +35,9 @@ export default function PreviewPage() {
             discovery interviews, versioned blueprints and human review for
             design. This public explorer uses illustrative examples; it does not
             save an interview or generate a blueprint. Workflow editing and
-            execution are planned. All external sends, purchases, contracts,
-            payouts, publishing, deletions and sensitive-data disclosure remain
-            disabled.
+            deterministic simulations are available after sign-in. All external
+            sends, purchases, contracts, payouts, publishing, deletions and
+            sensitive-data disclosure remain disabled.
           </p>
           <p>
             <strong>Try the founder prototype.</strong> Sign in with your test

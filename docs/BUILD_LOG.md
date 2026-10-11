@@ -1,5 +1,33 @@
 # Build log
 
+## P08 — Deterministic simulation runner — 2026-10-11
+
+Implemented exact-version workflow runs, immutable input/graph snapshots, bounded deterministic step execution, human task blocking, exact-payload simulation approvals, explicit connector receipts, cancellation, persisted retry eligibility, audited manual retry and an Operations trace workbench. Owner/operator controls are separate from owner/explicit approver decisions; admin role alone cannot approve. Seven tenant-owned execution tables have RLS and secured writes. Application identities cannot rewrite event, receipt, error or decision history. Published workflow versions and source checks remain intact.
+
+Commercial partnership and agency synthetic examples use the same runner. Examples enter Workflow Studio as review-required SOP drafts; published blueprint-derived workflows can also run. Intake persists a canonical simulation record in step output. Research and summaries are clearly synthetic, source-linked fixtures, with model/prompt version and limitations. No live model key is present; P08 invokes no model even if a discovery key is later configured. Provider cost/cap is $0. All external business effects remain disabled.
+
+Checked current Trigger.dev task, local setup and compute-duration documentation. No Trigger.dev project/key is configured, so this release uses the permitted request-scoped synchronous development adapter. Database state persists, but jobs/timers/retries do not advance unattended. Production durable delivery and its least-privilege worker design remain blocked on deployment configuration. No paid service or production scheduler was added.
+
+### Actual verification
+
+- `pnpm install --frozen-lockfile`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build`: passed. Initial restricted-process lint/secret-scan attempts required rerunning outside the sandbox process restrictions; final commands succeeded.
+- `pnpm test`: **101 tests passed across 16 files**, including graph/capability bounds, state transitions, injection as inert data, typed entry/output validation, zero paid budget, reserved-key rejection and exact safe run redirects. The reserved-key test caught Zod's prototype-key stripping; raw input now rejects those keys before parsing.
+- `pnpm db:migrate:test`: additive migrations **010–012 applied** to the explicitly disposable Supabase database. An ambiguous SQL field alias found during real human-output testing was fixed additively; applied migrations were preserved. No database reset or customer data deletion.
+- `pnpm test:execution:db`: **31 real PostgreSQL checks passed**, all synthetic writes rolled back. Verified replay/idempotency, blocked transitions, operator/admin approval denial, explicit approver success, seven-table tenant isolation, immutable application history, frozen snapshots, actual backoff, exhausted/manual retry bounds, zero receipts on failed attempts, rejection failure path, step budget, hard $0 provider cap, unsupported idempotency policy, human timeout and revoked-owner denial.
+- `pnpm test:workflows:db`: **34 existing real PostgreSQL checks passed**, including graph/version/review/source isolation and private original retention/cleanup contracts.
+- `pnpm test:execution`: **3 authenticated browser journeys passed**, one at each 1440/768/390 width, each completing partnership and agency simulations with the same engine. Verified reload/resume, persisted human output, exact-payload approval, SIMULATED receipts, concurrent duplicate start requests, event sequence reconstruction, signed-out API denial and a second user's denied run URL/API. Automated WCAG AA/keyboard-scroll checks and mobile overflow passed under reduced motion.
+- `pnpm test:e2e --output=test-results/public-p08` with report directory `playwright-report/public-p08`: **18 public/auth/navigation/accessibility checks passed**. `pnpm test:workspace`: **3 real authenticated workspace regression journeys passed**, including switching, persistence, sign-out/sign-in and isolation.
+- Visual inspection at 1440/768/390 found and corrected missing shared button styles/page gutters. Accessibility testing caught a nonfocusable scrollable payload viewer; corrected with labeled keyboard access. Auth testing exposed lost `?run=` destinations; the exact UUID allowlist now preserves run links without allowing arbitrary redirects. Final screenshots were inspected; no horizontal page overflow.
+- Read-only scan of **205 delivery files** and built `.next/static` assets found **zero local secret-value matches**. `.env.local`, private-context and captures remain ignored. Repository metadata confirmed private visibility, main default and push permission; fetched origin/main was 0/0 divergent before delivery.
+
+### QA artifacts and limits
+
+Screenshots: `test-results/execution/execution-published-simula-82d5a-oval-receipts-and-isolation-{desktop,tablet,mobile}/execution-viewport.png`, `execution-review.png` and `operations.png`. HTML report: `playwright-report/execution/index.html`. These local artifacts are intentionally ignored. Reproduce using the step-by-step [execution walkthrough](EXECUTION.md).
+
+No new manual secret/configuration is required for the local simulation; configured test migrations are applied. Other installations must apply migrations 010–012. No live AI or durable worker integration is claimed. General work assignment, full policy approval control center, production retention/delivery and external connectors remain deferred. Next checkpoint: review P08 with the founder, then **P09 policy/approval engine and control center**. Stop at P08.
+
+Commit: the commit containing this log entry; resolve with `git log -1 --format=%H -- docs/BUILD_LOG.md`. Final delivery reports its exact SHA and push result.
+
 ## P07 — Workflow Studio and private SOP intake — 2026-10-11
 
 Implemented typed, versioned simulation-only workflow definitions from approved/current blueprint proposals, a React Flow canvas, accessible outline, step inspector, explicit saves, dirty-navigation warnings, undo/redo, validation, review, comparison and safe JSON export/import. Owner/operator publication requires every step reviewed at the current revision and acknowledgement of unresolved inputs. Published versions remain read-only; later versions preserve history. Tenant RLS, secured RPCs, source checks and append-only audit/review records enforce the boundary independently of the UI.

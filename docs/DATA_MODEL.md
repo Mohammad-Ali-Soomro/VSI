@@ -1,5 +1,9 @@
 # P02 data model and trust boundaries
 
+## P08 additions
+
+Migrations 010–012 add `workflow_runs`, `step_runs`, `execution_events`, `tool_invocations`, `run_errors`, `action_requests` and `approval_decisions`. Exact published workflow/input snapshots are immutable to application identities; transactional RPCs own all writes and tenant RLS owns reads. Human tasks are persisted waiting step runs; a general `work_items` table remains deferred. This supersedes the earlier execution/approval deferrals below for simulation only. See [execution contracts and trust boundaries](EXECUTION.md).
+
 ## P07 additions
 
 Migrations 008/009 add tenant-owned `workflow_definitions`, append-only `workflow_reviews` and `sop_sources`. Definitions use typed `workflow.v1` JSONB, UUID ownership/source columns, family version and optimistic draft revision. Approved blueprint sources must be current; SOP sources remain untrusted. RLS allows member reads, while secured transactional RPCs validate writes and append redacted audit events. Published versions cannot be edited by application identities. The private `vsi-sop-originals` bucket has no browser Storage grants; protected app downloads verify membership and expiry before the server-only storage client reads a binary.

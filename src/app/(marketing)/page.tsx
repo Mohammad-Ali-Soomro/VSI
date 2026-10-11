@@ -25,7 +25,7 @@ const stories = [
   {
     number: "03",
     title: "Define the boundaries before the work.",
-    text: "Turn reviewed plans into editable workflow definitions. Make each step, handoff and evidence requirement explicit before publishing a simulation design. Running simulations comes next; external actions stay disabled.",
+    text: "Turn reviewed plans into editable workflow definitions. Rehearse each step with deterministic fixtures, human handoffs and inspectable evidence. Simulations are available; external actions stay disabled.",
     tag: "Workflow studio · Available / Execution · Planned",
   },
 ];
@@ -166,7 +166,7 @@ export default function Home() {
               <h3>Nothing acts outside the workspace.</h3>
               <p>
                 No external sends, purchases or connected business operations.
-                Workflow execution remains a future milestone.
+                Workflow runs use explicit simulation fixtures only.
               </p>
             </article>
           </div>

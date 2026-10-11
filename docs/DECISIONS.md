@@ -1,5 +1,14 @@
 # Decisions
 
+## P08 — approved scope and implementation choices
+
+- User authorized deterministic simulated execution, persisted traces, human gates and approval behavior. External business effects remain disabled. No broader P09 policy control center is implemented.
+- Use the explicitly permitted synchronous development fallback because Trigger.dev has no configured project/key here. Official task/local setup/compute-duration APIs were checked. Persisted state is resumable; job delivery is request-driven, not durable or unattended.
+- All execution capabilities are bounded deterministic fixtures, with $0 provider cost/cap even if discovery has a live key. No model can choose transitions or write execution records. Live execution-model integration is deferred rather than implied.
+- Exact version/input snapshots, atomic step transactions, revision fencing and unique receipt keys protect retries. Human inputs conform to output schemas. The active tenant owner is accountable for simulation after explicit run-start confirmation.
+- Owner/operator run controls and owner/explicit approver decisions are distinct. Admin status does not grant approval authority. Minimal exact-payload requests/decisions are simulation-only; generalized human work assignment and policy gateway are P09.
+- Synthetic partnership/agency examples enter as review-required SOP drafts. They never claim to be an approved business blueprint or live researched opportunity. A canonical simulation record is persisted in the intake step, not sent to a CRM.
+
 ## 2026-10-11 — P07
 
 - Founder feedback was checked and logged; developer accepted the landing direction and authorized Workflow Studio plus workbench-wide readable typography.
