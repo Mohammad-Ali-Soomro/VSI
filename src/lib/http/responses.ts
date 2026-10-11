@@ -65,7 +65,11 @@ export async function apiResult(
     );
     return NextResponse.json(
       {
-        error: { code: failure.code, message: failure.message },
+        error: {
+          code: failure.code,
+          message: failure.message,
+          ...(failure.details ? { details: failure.details } : {}),
+        },
         request_id: requestId,
       },
       { status: failure.status, headers },

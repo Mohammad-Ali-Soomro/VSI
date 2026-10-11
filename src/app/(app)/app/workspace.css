@@ -1,7 +1,7 @@
 .ws-shell {
   --ws-rail: 240px;
   min-height: 100dvh;
-  font-size: 14px;
+  font-size: 16px;
   background: #fafaf0;
 }
 .ws-shell.is-collapsed {
@@ -34,7 +34,7 @@
   letter-spacing: -0.08em;
 }
 .ws-brand > a span {
-  font: 11px var(--font-body);
+  font: 14px var(--font-body);
   letter-spacing: 0.01em;
   margin-left: 8px;
 }
@@ -79,7 +79,7 @@
 .ws-sidebar nav small,
 .ws-modal nav small {
   margin-left: auto;
-  font-size: 10px;
+  font-size: 14px;
   color: #59605b;
 }
 .ws-nav-symbol {
@@ -99,11 +99,11 @@
   gap: 10px;
   color: var(--forest);
   padding-top: 48px;
-  font-size: 11px;
+  font-size: 14px;
 }
 .ws-rail-bottom p {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 14px;
   margin-top: 5px;
 }
 .is-collapsed .ws-sidebar nav a > span:not(.ws-nav-symbol),
@@ -165,7 +165,7 @@
   color: var(--muted);
 }
 .ws-command-trigger kbd {
-  font-size: 11px;
+  font-size: 14px;
 }
 .ws-account {
   position: relative;
@@ -197,7 +197,7 @@
   padding: 18px 40px;
   display: flex;
   gap: 12px;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   align-items: center;
 }
@@ -206,7 +206,7 @@
   border: 1px solid var(--line);
   padding: 2px 8px;
   border-radius: 4px;
-  font-size: 10px;
+  font-size: 14px;
 }
 .ws-content {
   max-width: 1280px;
@@ -227,7 +227,7 @@
 .ws-eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--forest);
   margin-bottom: 18px;
@@ -242,12 +242,12 @@
   color: var(--muted);
   max-width: 590px;
   margin-top: 20px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.7;
 }
 .ws-page-header > .button {
   flex-shrink: 0;
-  font-size: 13px;
+  font-size: 15px;
   min-height: 44px;
   padding: 10px 18px;
   margin-top: 32px;
@@ -259,7 +259,7 @@
   border: 1px solid #b8c6b8;
   border-radius: 5px;
   padding: 4px 9px;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--forest);
   white-space: nowrap;
 }
@@ -276,7 +276,7 @@
   gap: 16px 32px;
   padding: 16px 0;
   border-block: 1px solid var(--line);
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   margin-bottom: 32px;
 }
@@ -314,11 +314,11 @@
   max-width: 450px;
   margin: 16px auto 24px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 .ws-empty .button {
-  font-size: 13px;
+  font-size: 15px;
   padding: 10px 16px;
   min-height: 44px;
 }
@@ -339,14 +339,14 @@
   list-style: none;
   padding: 0;
   margin: 28px 0;
-  font-size: 12px;
+  font-size: 15px;
 }
 .ws-context-panel li {
   border-bottom: 1px solid #ffffff30;
   padding: 10px 0;
 }
 .ws-context-panel a {
-  font-size: 12px;
+  font-size: 15px;
   text-decoration: underline;
   text-underline-offset: 5px;
 }
@@ -367,7 +367,7 @@
 }
 .ws-section-heading > a,
 .ws-section-heading > span {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 .ws-activity-list {
@@ -398,7 +398,7 @@
 }
 .ws-activity p,
 .ws-activity time {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted);
   overflow-wrap: anywhere;
 }
@@ -407,7 +407,7 @@
   flex-shrink: 0;
 }
 .ws-activity details {
-  font-size: 11px;
+  font-size: 14px;
   margin-top: 5px;
 }
 .ws-activity summary {
@@ -432,7 +432,7 @@
   overflow-wrap: anywhere;
 }
 .ws-business-row p {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 .ws-monogram {
@@ -448,7 +448,7 @@
 }
 .ws-footnote {
   margin-top: 30px;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 .ws-onboarding {
@@ -474,12 +474,12 @@
   padding: 16px 0;
 }
 .ws-onboarding-story li > span {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted);
   padding-top: 3px;
 }
 .ws-onboarding-story li p {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 .ws-create-form {
@@ -500,7 +500,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
 }
 .ws-create-form .ws-checkbox input {
@@ -524,7 +524,7 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 10px;
+  font-size: 14px;
   color: var(--muted);
 }
 .ws-modal {
@@ -591,7 +591,7 @@
   border-radius: 6px;
 }
 .ws-command-help {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted);
   padding-top: 16px;
 }
@@ -683,13 +683,13 @@
   }
   .ws-switcher {
     max-width: 180px;
-    font-size: 12px;
+    font-size: 15px;
   }
   .ws-switcher > svg:first-child {
     display: none;
   }
   .ws-account summary {
-    font-size: 11px;
+    font-size: 14px;
   }
   .ws-breadcrumb {
     padding: 16px 20px;
@@ -712,7 +712,7 @@
     margin-top: 0;
   }
   .ws-description {
-    font-size: 14px;
+    font-size: 16px;
   }
   .ws-overview-split,
   .ws-onboarding {
@@ -860,7 +860,7 @@
   float: right;
 }
 .discovery-coverage details {
-  font-size: 12px;
+  font-size: 15px;
   margin-top: 8px;
 }
 .discovery-review {
@@ -881,7 +881,7 @@
 }
 .discovery-history p {
   margin: 8px 0;
-  font-size: 13px;
+  font-size: 15px;
 }
 .discovery-history-entry small {
   overflow-wrap: anywhere;

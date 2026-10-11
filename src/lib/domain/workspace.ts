@@ -21,12 +21,6 @@ export const workspaceSchema = z
   })
   .strict();
 export const plannedSections = {
-  workflows: {
-    label: "Workflows",
-    title: "Make the process explicit.",
-    description:
-      "Workflow design is planned after discovery and blueprint review, with clear inputs, owners, evidence and permitted transitions.",
-  },
   operations: {
     label: "Operations",
     title: "Practice before execution.",

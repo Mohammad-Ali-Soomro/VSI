@@ -1,4 +1,7 @@
 export type ErrorCode =
+  | "SOP_INPUT"
+  | "SOP_RETRY"
+  | "SOP_STORAGE_SETUP"
   | "BLUEPRINT_SETUP"
   | "BLUEPRINT_BUDGET"
   | "BLUEPRINT_RETRY"
@@ -13,6 +16,21 @@ export type ErrorCode =
   | "UNAVAILABLE"
   | "INTERNAL";
 const definitions: Record<ErrorCode, { status: number; message: string }> = {
+  SOP_INPUT: {
+    status: 400,
+    message:
+      "Use a UTF-8 TXT, text-based PDF or DOCX up to 2 MB and 50,000 extracted characters. Scans, encrypted PDFs, macros and externally linked documents are unsupported. Remove credentials and try a shorter plain-text SOP.",
+  },
+  SOP_RETRY: {
+    status: 503,
+    message:
+      "The SOP proposal could not be completed. Saved sources and existing workflows are safe. Reload to inspect sources, then submit again within the intake budget.",
+  },
+  SOP_STORAGE_SETUP: {
+    status: 503,
+    message:
+      "Private original storage is not configured. Add the server-only Supabase secret and restart, or paste text without uploading an original.",
+  },
   BLUEPRINT_SETUP: {
     status: 503,
     message:
@@ -68,13 +86,20 @@ const definitions: Record<ErrorCode, { status: number; message: string }> = {
   },
 };
 export class AppError extends Error {
-  constructor(readonly code: ErrorCode) {
+  constructor(
+    readonly code: ErrorCode,
+    readonly details?: string[],
+  ) {
     super(definitions[code].message);
   }
 }
 export function publicError(error: unknown) {
   const code = error instanceof AppError ? error.code : "INTERNAL";
-  return { code, ...definitions[code] };
+  return {
+    code,
+    ...definitions[code],
+    details: error instanceof AppError ? error.details : undefined,
+  };
 }
 export type FormState = {
   status: "idle" | "error" | "success";

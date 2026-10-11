@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.14.0",
   "engines": {
-    "node": ">=22.12.0 <25"
+    "node": ">=22.13.0 <25"
   },
   "scripts": {
     "dev": "next dev",
@@ -28,7 +28,12 @@
     "test:conversation": "playwright test --config playwright.conversation.config.ts",
     "test:blueprint:db": "node --env-file-if-exists=.env.local scripts/test-blueprint-db.mjs",
     "test:blueprint": "playwright test --config playwright.blueprint.config.ts",
-    "demo:seed": "node --env-file-if-exists=.env.local scripts/demo-seed.mjs"
+    "demo:seed": "node --env-file-if-exists=.env.local scripts/demo-seed.mjs",
+    "sop:cleanup": "node --env-file-if-exists=.env.local scripts/sop-cleanup.mjs",
+    "sop:cleanup:watch": "node --env-file-if-exists=.env.local scripts/sop-cleanup.mjs --watch",
+    "test:workflows": "playwright test --config playwright.workflows.config.ts",
+    "test:workflows:db": "node --env-file-if-exists=.env.local scripts/test-workflows-db.mjs",
+    "test:sop:storage": "node --env-file-if-exists=.env.local scripts/test-sop-storage.mjs"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "5.3.0",
@@ -36,11 +41,15 @@
     "@openai/agents": "0.20.0",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.117.3",
+    "@xyflow/react": "12.12.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
+    "fflate": "0.8.3",
     "lucide-react": "1.54.0",
+    "mammoth": "1.13.0",
     "next": "16.4.0",
     "openai": "7.32.0",
+    "pdfjs-dist": "6.4.299",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "0.0.1",

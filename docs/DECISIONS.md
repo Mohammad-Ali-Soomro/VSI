@@ -1,5 +1,16 @@
 # Decisions
 
+## 2026-10-11 — P07
+
+- Founder feedback was checked and logged; developer accepted the landing direction and authorized Workflow Studio plus workbench-wide readable typography.
+- Approved retention decision: original SOP uploads remain private for seven days, configurable for future deployments, with automatic deletion, early manual deletion and logged retries. Extracted text and review history remain. The developer explicitly chose a local scheduler only; no production job is configured.
+- Original-file deletion is a narrow authorized lifecycle operation, not business execution. Tenant membership and expiry are rechecked on every download. Files are streamed through protected app routes instead of issuing bearer signed URLs, honoring the request for no publicly accessible file URLs and allowing immediate revocation/expiry.
+- React Flow 12.12.0 provides the canvas; an accessible outline and inspector support smaller screens and keyboard edits. The bounded model is an acyclic graph; cycles, missing terminals and unknown capabilities are rejected in TypeScript and PostgreSQL.
+- Owner/admin/operator may draft; only owner/operator can review and publish for simulation. Publication requires per-step review at the saved revision and acknowledgement of unknowns. Admin does not acquire approval rights. Publishing cannot activate anything.
+- Versions and reviews are preserved with application mutation guards and RLS; database administrators remain trusted. The privileged client handles private original binaries and cleanup metadata only. User authorization and graph queries continue through the authenticated RLS client.
+- SOP proposals use deterministic mock without an explicitly configured live model/key. Live adapter has no tools, one bounded call and strict output/citation validation. All proposed steps begin untrusted; no source instruction confers authority. PDF/DOCX/TXT extraction runs in a bounded worker with active-content rejection.
+- See WORKFLOWS.md for exact limits, commands and trust boundaries. Production scheduling, richer graph rules, OCR and simulation execution are deferred.
+
 ## 2026-10-10 — P02
 
 ### Approved scope

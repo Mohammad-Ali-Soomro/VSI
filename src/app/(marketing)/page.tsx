@@ -25,8 +25,8 @@ const stories = [
   {
     number: "03",
     title: "Define the boundaries before the work.",
-    text: "The next step is to turn reviewed plans into bounded workflows, then test them in simulation. Every consequential action will need explicit authority and evidence.",
-    tag: "Workflow studio & simulation · Planned",
+    text: "Turn reviewed plans into editable workflow definitions. Make each step, handoff and evidence requirement explicit before publishing a simulation design. Running simulations comes next; external actions stay disabled.",
+    tag: "Workflow studio · Available / Execution · Planned",
   },
 ];
 

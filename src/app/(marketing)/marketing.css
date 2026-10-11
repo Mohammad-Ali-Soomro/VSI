@@ -8,7 +8,7 @@
   font-size: 18px;
 }
 .marketing-site .eyebrow {
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.12em;
 }
 .marketing-site .button,
@@ -142,7 +142,7 @@
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.06em;
   padding-bottom: 24px;
   color: #edf2ff;
@@ -184,7 +184,7 @@
   color: var(--brand-peach);
 }
 .path-label {
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.1em;
 }
 .intelligence-path h3 {
@@ -323,7 +323,7 @@
   border-top: 1px solid #ffffff45;
 }
 .landing-principles article > span {
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.1em;
   color: #e0ebe7;
 }
@@ -418,7 +418,7 @@
   font-size: 14px;
 }
 .marketing-site .preview-tabs button span {
-  font-size: 13px;
+  font-size: 14px;
 }
 @media (max-width: 1100px) {
   .marketing-site .navigation {
@@ -502,7 +502,7 @@
 }
 @media (max-width: 540px) {
   .marketing-site .eyebrow {
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: 0.09em;
   }
   .marketing-site .header-inner {
@@ -547,7 +547,7 @@
   .intelligence-map figcaption {
     flex-direction: column;
     gap: 6px;
-    font-size: 12px;
+    font-size: 14px;
     padding-bottom: 18px;
   }
   .intelligence-map figcaption span:last-child {

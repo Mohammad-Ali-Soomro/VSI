@@ -143,6 +143,10 @@ export function CommandMenu({
             href: "/app/businesses/" + current.id + "/blueprint",
           },
           {
+            name: "Workflows",
+            href: "/app/businesses/" + current.id + "/workflows",
+          },
+          {
             name: "Activity",
             href: "/app/businesses/" + current.id + "/activity",
           },
@@ -277,6 +281,19 @@ export function Sidebar({
                 &#9671;
               </span>
               <span>Blueprint</span>
+            </Link>
+            <Link
+              href={base + "/workflows"}
+              title="Workflows"
+              aria-current={
+                pathname === base + "/workflows" ? "page" : undefined
+              }
+              onClick={onNavigate}
+            >
+              <span className="ws-nav-symbol" aria-hidden="true">
+                &#8644;
+              </span>
+              <span>Workflows</span>
             </Link>
             {Object.entries(plannedSections).map(([key, value], i) => (
               <Link

@@ -56,10 +56,13 @@ export default async function Page({
               ? "Continue business discovery."
               : "No discovery sessions yet."
           }
-          description="Explore how this business works, confirm what is learned and review unresolved questions. Blueprint generation and external operations remain unavailable."
+          description="Explore how this business works, confirm what is learned and review unresolved questions. Review its blueprint, then design workflows for simulation. External operations remain disabled."
         >
           <Link className="button button-secondary" href={base + "/discover"}>
             Open discovery &#8599;
+          </Link>
+          <Link className="text-link" href={base + "/workflows"}>
+            Open Workflow Studio &#8599;
           </Link>
         </EmptyState>
         <aside className="ws-context-panel">

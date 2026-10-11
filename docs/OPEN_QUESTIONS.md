@@ -11,7 +11,7 @@ The internal development project and two confirmed test accounts are now configu
 - Is the proposed P01 brand direction accepted, or should typography, spacing or copy change after founder review?
 - Tooling follow-up: upgrade ESLint when Next.js's React/import/accessibility plugin peer ranges support the current major.
 
-Next phase: **P06 - versioned blueprint generation and human review**. Execution, approvals, integrations and reporting remain deferred.
+Next phase: **P08 - simulated workflow execution**, after review of P07. Live execution and integrations remain deferred.
 
 - Before live founder trials: review the depth and ordering of the v1 taxonomy with the founder; decide which additional structured contradiction rules and evidence requirements belong in v2. P04 structural completeness is not semantic verification.
 - Before evidence uploads: define tenant-owned file authorization, data retention and document-sensitivity controls. P04 references are unverified and never fetched.
@@ -21,7 +21,14 @@ Next phase: **P06 - versioned blueprint generation and human review**. Execution
 
 ## P06 founder checkpoint
 
-- Moses must test the interview-to-blueprint review release before P07. Capture sanitized requested changes in FOUNDER_FEEDBACK.md; no founder acceptance is assumed.
+- First-demo design feedback was logged and the developer accepted the visual update and authorized P07. Continue recording functional review findings in FOUNDER_FEEDBACK.md; this is not blanket operational acceptance.
 - Confirm named responsibilities, jurisdiction, authority thresholds, actual connector choices and KPI baselines per business. Gaps are not resolved by design approval.
 - Live blueprint model quality, prices/spend limits and provider data handling remain unverified without explicit live configuration.
 - Delegated design review, large-history pagination, advanced structured editing, automated merge assistance and production export/retention policy remain future decisions.
+
+## P07 follow-up
+
+- Original SOP retention is resolved for this prototype: seven days, configurable, with private access and early deletion. Extracted text/review retention still needs a production policy.
+- Which deployment host and trusted always-running scheduler should eventually replace the explicitly local-only cleanup process? Alerting and operational ownership for persistent deletion failures remain deployment work.
+- Before enabling live SOP proposals, confirm model, price/spending ceiling and permission to send selected business text to that provider. Mock verification makes no live quality claim.
+- Validate the first actual workflow design with Moses before P08; P07 publication is simulation design only.

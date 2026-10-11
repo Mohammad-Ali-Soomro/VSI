@@ -23,7 +23,7 @@
 }
 .conversation-subtitle {
   max-width: 600px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin: 0;
 }
@@ -34,14 +34,14 @@
   display: flex;
   gap: 10px;
   color: var(--forest);
-  font-size: 12px;
+  font-size: 15px;
   padding-top: 10px;
   flex-shrink: 0;
 }
 .conversation-stamp small {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
   margin-top: 4px;
 }
 .conversation-toolbar {
@@ -50,7 +50,7 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 12px;
+  font-size: 15px;
   flex-wrap: wrap;
 }
 .conversation-toolbar > div {
@@ -86,7 +86,7 @@
 }
 .conversation-intro p,
 .conversation-current p {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--muted);
 }
@@ -104,7 +104,7 @@
   border-left: 2px solid #b9c0b7;
 }
 .conversation-person > span {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.07em;
@@ -129,7 +129,7 @@
   display: block;
   color: var(--muted);
   margin-top: 14px;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
 }
 .conversation-warning {
@@ -137,7 +137,7 @@
   padding: 12px;
   border-left: 2px solid #9d6b30;
   background: #f7e9d8;
-  font-size: 13px !important;
+  font-size: 15px !important;
 }
 .conversation-proposals {
   margin-top: 22px;
@@ -152,15 +152,15 @@
   align-items: flex-start;
 }
 .conversation-fact small {
-  font-size: 10px;
+  font-size: 14px;
   color: var(--muted);
 }
 .conversation-fact p {
-  font-size: 14px;
+  font-size: 16px;
   margin: 6px 0;
 }
 .conversation-fact details {
-  font-size: 12px;
+  font-size: 15px;
 }
 .conversation-fact button,
 .conversation-suggestions button,
@@ -168,14 +168,14 @@
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 15px;
   flex-shrink: 0;
   background: #f0e2f4;
 }
 .conversation-confirmed {
   display: flex;
   gap: 5px;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--forest);
   align-items: center;
 }
@@ -200,7 +200,7 @@
   z-index: 3;
 }
 .conversation-composer > p {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   margin-bottom: 8px;
 }
@@ -242,7 +242,7 @@
   margin-top: 8px;
 }
 .conversation-composer small {
-  font-size: 10px;
+  font-size: 14px;
   color: var(--muted);
 }
 .conversation-inspector {
@@ -251,7 +251,7 @@
   min-width: 0;
 }
 .conversation-inspector summary {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -260,7 +260,7 @@
   font-weight: 400;
 }
 .conversation-inspector > details > p {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
   margin: 14px 0;
   color: var(--muted);
@@ -270,19 +270,19 @@
   border-bottom: 1px solid var(--line);
 }
 .conversation-learned small {
-  font-size: 10px;
+  font-size: 14px;
   color: var(--muted);
   display: block;
 }
 .conversation-learned p {
-  font-size: 13px;
+  font-size: 15px;
   margin: 6px 0;
 }
 .conversation-learned button {
   display: flex;
   gap: 6px;
   align-items: center;
-  font-size: 11px;
+  font-size: 14px;
   margin-top: 10px;
   color: var(--forest);
 }
@@ -295,7 +295,7 @@
   gap: 12px;
   border-bottom: 1px solid var(--line);
   padding: 10px 0;
-  font-size: 11px;
+  font-size: 14px;
 }
 .conversation-boundary {
   margin-top: 32px;
@@ -310,7 +310,7 @@
   margin: 12px 0;
 }
 .conversation-boundary small {
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
   display: block;
 }
@@ -342,7 +342,7 @@
 }
 .conversation-review p,
 .conversation-review li {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 .conversation-review label {

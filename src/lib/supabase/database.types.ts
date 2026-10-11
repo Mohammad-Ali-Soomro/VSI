@@ -1,7 +1,12 @@
 import type { Answer, Session, Message, Revision } from "@/lib/discovery/model";
 import type { Turn } from "@/lib/discovery/conversation";
 import type { BlueprintRow, Review, Run } from "@/lib/blueprint/model";
-// Hand-maintained P02-P06 schema contract. Regenerate against the configured database
+import type {
+  WorkflowRow,
+  WorkflowReview,
+  SopSource,
+} from "@/lib/workflows/model";
+// Hand-maintained P02-P07 schema contract. Regenerate against the configured database
 // using the command in docs/SUPABASE.md; do not describe this as generated output.
 export type Role = "owner" | "admin" | "operator" | "approver" | "viewer";
 type Stamp = { created_at: string; updated_at: string; version: number };
@@ -34,7 +39,9 @@ export type AuditEvent = {
     | "memberships"
     | "discovery_sessions"
     | "discovery_answers"
-    | "business_blueprints";
+    | "business_blueprints"
+    | "workflow_definitions"
+    | "sop_sources";
   entity_id: string;
   action: "insert" | "update" | "delete";
   request_id: string;
@@ -66,9 +73,70 @@ export type Database = {
       business_blueprints: Table<BlueprintRow>;
       blueprint_reviews: Table<Review>;
       blueprint_runs: Table<Run>;
+      workflow_definitions: Table<WorkflowRow>;
+      workflow_reviews: Table<WorkflowReview>;
+      sop_sources: Table<SopSource>;
     };
     Views: { [_ in never]: never };
     Functions: {
+      save_workflow: {
+        Args: {
+          p_tenant: string;
+          p_id: string;
+          p_revision: number;
+          p_content: unknown;
+          p_blueprint: string | null;
+          p_proposal: string | null;
+          p_source: string | null;
+          p_notes: string;
+        };
+        Returns: string;
+      };
+      review_workflow: {
+        Args: {
+          p_tenant: string;
+          p_id: string;
+          p_revision: number;
+          p_node: string;
+          p_note: string;
+        };
+        Returns: undefined;
+      };
+      publish_workflow: {
+        Args: {
+          p_tenant: string;
+          p_id: string;
+          p_revision: number;
+          p_acknowledge: boolean;
+        };
+        Returns: undefined;
+      };
+      revise_workflow: {
+        Args: { p_tenant: string; p_id: string; p_request: string };
+        Returns: string;
+      };
+      create_sop_source: {
+        Args: {
+          p_tenant: string;
+          p_id: string;
+          p_filename: string;
+          p_media: string;
+          p_text: string;
+          p_hash: string;
+          p_original: boolean;
+        };
+        Returns: boolean;
+      };
+      request_sop_deletion: {
+        Args: { p_tenant: string; p_id: string };
+        Returns: undefined;
+      };
+      finish_sop_deletion: {
+        Args: { p_id: string; p_success: boolean };
+        Returns: undefined;
+      };
+      claim_sop_cleanup: { Args: Record<string, never>; Returns: SopSource[] };
+      set_sop_retention: { Args: { p_days: number }; Returns: undefined };
       begin_blueprint: {
         Args: { p_tenant: string; p_session: string; p_request: string };
         Returns: { claimed: boolean; run: Run };

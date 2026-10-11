@@ -183,6 +183,14 @@ export function BlueprintWorkspace({
           unknowns and human decisions stay in view.
         </p>
         <div className="bp-toolbar">
+          {approved && !stale && (
+            <Link
+              href={`/app/businesses/${tenant.id}/workflows`}
+              className="button button-secondary"
+            >
+              Open Workflow Studio <ArrowRight size={16} />
+            </Link>
+          )}
           <span className="bp-mode">
             {state.mode === "mock"
               ? "Scripted proposal"

@@ -2,13 +2,15 @@
 
 VSI is a planned, governed business operating kernel: understand a business, propose an operating blueprint, and eventually coordinate bounded workflows with evidence and human control.
 
-**P06 adds versioned Operating Blueprints for the first founder review.** A reviewed discovery snapshot becomes an evidence-linked proposal with explicit unknowns, category decisions, owner edits, comparison, approval for design, a local text export and audit history. Approved versions are preserved; changed discovery makes their source stale. No agent, connector, workflow or external business action is activated. Start with the [founder demo](docs/DEMO_SCRIPT.md), [blueprint setup and boundaries](docs/BLUEPRINTS.md), and [conversation setup](docs/CONVERSATIONS.md).
+**P07 adds the governed Workflow Studio and private SOP intake.** Turn an approved blueprint proposal into an editable graph, validate and review every step, then preserve a version for simulation. Upload text-based procedures as untrusted drafts; original files expire after seven days with local scheduled cleanup and manual deletion. Nothing executes externally. Start with [workflow setup and retention](docs/WORKFLOWS.md).
 
-The 2026-10-11 founder design follow-up refreshes the public landing page with a cobalt, peach, ice, forest and lavender palette, larger typography and clearer discovery-to-blueprint positioning. See [recorded feedback](docs/FOUNDER_FEEDBACK.md) and [design notes](docs/DESIGN.md). Workflow Studio is still planned.
+The existing interview and Operating Blueprint experience includes evidence-linked proposals, explicit unknowns, category decisions, owner edits, comparison, approval for design, a local text export and audit history. Approved versions are preserved; changed discovery makes their source stale. See the [founder demo](docs/DEMO_SCRIPT.md), [blueprint boundaries](docs/BLUEPRINTS.md), and [conversation setup](docs/CONVERSATIONS.md).
+
+The 2026-10-11 founder design follow-up refreshes the public landing page with a cobalt, peach, ice, forest and lavender palette, larger typography and clearer discovery-to-blueprint positioning. See [recorded feedback](docs/FOUNDER_FEEDBACK.md) and [design notes](docs/DESIGN.md). P07 now adds the governed Workflow Studio and private SOP intake, with larger workbench typography. See [workflow setup, retention and boundaries](docs/WORKFLOWS.md).
 
 ## Start a fresh clone
 
-Use Node.js 24 LTS (22.12+ is also supported) and pnpm 10.14.0. If pnpm is missing, install it with `npm install --global pnpm@10.14.0`.
+Use Node.js 24 LTS (22.13+ is also supported) and pnpm 10.14.0. If pnpm is missing, install it with `npm install --global pnpm@10.14.0`.
 
 ```sh
 git clone https://github.com/Mohammad-Ali-Soomro/VSI.git
@@ -17,7 +19,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open <http://localhost:3000>. Repository access requires GitHub authorization because the repository is private. For authentication, copy `.env.example` to `.env.local` and follow [Supabase setup](docs/SUPABASE.md). Set `APP_ORIGIN`, `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, apply migrations, configure email confirmation and restart. Never use a service-role key in this application. Missing or invalid Supabase settings show an honest setup state and deny protected access. Public pages query no tenant data.
+Open <http://localhost:3000>. Repository access requires GitHub authorization because the repository is private. For authentication, copy `.env.example` to `.env.local` and follow [Supabase setup](docs/SUPABASE.md). Set `APP_ORIGIN`, `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, apply migrations, configure email confirmation and restart. The user/session client must use a publishable key. P07 additionally uses a server-only secret client exclusively for private original-file maintenance; see [workflow setup](docs/WORKFLOWS.md). Missing or invalid Supabase settings show an honest setup state and deny protected access. Public pages query no tenant data.
 
 ## Verify
 
@@ -39,6 +41,10 @@ pnpm test:conversation:db
 pnpm test:conversation
 pnpm test:blueprint:db
 pnpm test:blueprint
+pnpm test:workflows:db
+pnpm test:workflows
+# With the app running, verify synthetic original-file retention:
+pnpm test:sop:storage
 # Optional synthetic interviews (never a database reset):
 pnpm demo:seed
 ```
@@ -67,8 +73,8 @@ Dependencies and `pnpm-lock.yaml` are pinned. Fonts are locally bundled under th
 
 ## Scope and next milestone
 
-Uploads, workflow execution, operational approvals, live business integrations and analytics remain deferred. Configured auth stores identities in Supabase Auth; business operations persist names, general business types, membership and redacted audit events. Use only fake test information until retention and privacy decisions are approved. Production hosting is not configured. Robots are instructed not to index this prototype; this is not access control.
+Private TXT/PDF/DOCX intake and reviewed workflow definitions are available. Workflow execution, operational approvals, live business integrations and analytics remain deferred. Configured auth stores identities in Supabase Auth; business operations persist names, general business types, membership and redacted audit events. Use only fake test information until retention and privacy decisions are approved. Production hosting is not configured. Robots are instructed not to index this prototype; this is not access control.
 
-**Next: have Moses test P06 and capture sanitized feedback before Prompt 07 (workflow editor and SOP ingestion).** Business execution orchestration remains deferred. Auth email confirmations support the requested login flow; business sends, purchases, contracts, payouts, publishing and deletion remain disabled.
+**Next: founder review of P07, then Prompt 08 (simulated workflow execution engine).** Business execution orchestration remains deferred. Auth email confirmations support the requested login flow; business sends, purchases, contracts, payouts and publishing remain disabled. Original SOP-file deletion is the explicitly authorized retention operation. Run `pnpm sop:cleanup:watch` alongside the local app for automatic cleanup; no production scheduler is configured.
 
 Read `AGENTS.md` before work. Preserve `private-context/` as local-only even in a private repository. Never commit client source documents, transcripts, secrets, real customer data or media captures.

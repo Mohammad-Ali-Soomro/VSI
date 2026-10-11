@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "workflow.v1"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120
+    },
+    "business_outcome": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 1000
+    },
+    "trigger": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 400
+    },
+    "owner": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "stage": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "nodes": {
+      "minItems": 3,
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,49}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "start",
+              "intake",
+              "draft",
+              "research",
+              "decision",
+              "human_task",
+              "approval",
+              "simulated_connector",
+              "wait",
+              "success",
+              "failure"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1600
+          },
+          "actor": {
+            "type": "string",
+            "enum": ["agent", "human", "system"]
+          },
+          "capability": {
+            "type": "string",
+            "enum": [
+              "none",
+              "summarize",
+              "classify",
+              "draft",
+              "check_evidence",
+              "simulate_connector"
+            ]
+          },
+          "policy_category": {
+            "type": "string",
+            "enum": ["internal_analysis", "human_review", "simulation_only"]
+          },
+          "input_schema": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,49}$"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["string", "number", "boolean"]
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              },
+              "required": ["name", "type", "required"],
+              "additionalProperties": false
+            }
+          },
+          "output_schema": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,49}$"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["string", "number", "boolean"]
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              },
+              "required": ["name", "type", "required"],
+              "additionalProperties": false
+            }
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "idempotency": {
+            "type": "string",
+            "enum": ["workflow_run_step", "business_record_step"]
+          },
+          "required_evidence": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "escalation": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "owner": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "stage": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "evidence": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -10000,
+                "maximum": 10000
+              },
+              "y": {
+                "type": "number",
+                "minimum": -10000,
+                "maximum": 10000
+              }
+            },
+            "required": ["x", "y"],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "description",
+          "actor",
+          "capability",
+          "policy_category",
+          "input_schema",
+          "output_schema",
+          "timeout_seconds",
+          "idempotency",
+          "required_evidence",
+          "escalation",
+          "owner",
+          "stage",
+          "evidence",
+          "position"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "edges": {
+      "minItems": 2,
+      "maxItems": 250,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,49}$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,49}$"
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,49}$"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": ["success", "failure"]
+          },
+          "condition": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,49}$"
+                  },
+                  "op": {
+                    "type": "string",
+                    "enum": ["equals", "not_equals"]
+                  },
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "boolean"
+                      }
+                    ]
+                  }
+                },
+                "required": ["field", "op", "value"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["id", "source", "target", "outcome", "condition"],
+        "additionalProperties": false
+      }
+    },
+    "unknowns": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      }
+    },
+    "external_execution": {
+      "type": "string",
+      "const": "disabled"
+    }
+  },
+  "required": [
+    "schema_version",
+    "name",
+    "business_outcome",
+    "trigger",
+    "owner",
+    "stage",
+    "nodes",
+    "edges",
+    "unknowns",
+    "external_execution"
+  ],
+  "additionalProperties": false
+}

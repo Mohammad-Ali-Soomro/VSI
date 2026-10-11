@@ -1,5 +1,11 @@
 # P02 data model and trust boundaries
 
+## P07 additions
+
+Migrations 008/009 add tenant-owned `workflow_definitions`, append-only `workflow_reviews` and `sop_sources`. Definitions use typed `workflow.v1` JSONB, UUID ownership/source columns, family version and optimistic draft revision. Approved blueprint sources must be current; SOP sources remain untrusted. RLS allows member reads, while secured transactional RPCs validate writes and append redacted audit events. Published versions cannot be edited by application identities. The private `vsi-sop-originals` bucket has no browser Storage grants; protected app downloads verify membership and expiry before the server-only storage client reads a binary.
+
+Originals expire after seven days by default, with configurable future-upload retention. Cleanup claims are leased, failures record bounded error/attempt/next retry, and success is recorded only after actual Storage removal. Extracted text, versions and review history survive original deletion. See [Workflow Studio](WORKFLOWS.md) for role rules, limits and local scheduler setup. This supersedes the earlier deferral of workflow definitions and SOP upload storage below; execution-related entities remain deferred.
+
 One **tenant** is one business workspace. UI calls it a business; database names consistently use `tenants` and `tenant_id`. An identity may have independent membership in several tenants. No browser-selected tenant ID is itself authorization.
 
 ## Implemented schema
@@ -47,7 +53,7 @@ P02 has no self-service invitation or membership-edit API. Test operators/viewer
 
 ## Enforcement
 
-- The request-scoped SSR client uses only a publishable/anon key plus cookies. No service-role credential exists in the app. The environment validator rejects secret keys and legacy JWT keys whose role is not `anon`.
+- The request-scoped SSR client uses only a publishable/anon key plus cookies. The user/session environment validator rejects secret keys and legacy JWT keys whose role is not `anon`. P07 adds a separate server-only privileged client solely for private original-file maintenance, as described above.
 - `proxy.ts` refreshes tokens with `getClaims`; every protected server entry point independently calls `getUser`, rejecting missing/anonymous identities. Server Components use read-only cookie adapters; actions/handlers enable cookie writes. All auth/protected responses are private/no-store.
 - `requireTenant` verifies active membership for the server-confirmed user, validates its role and derives the subsequent query ID from that membership. IDs in hidden fields, routes and JSON are treated as untrusted candidates.
 - PostgreSQL RLS is the final boundary, including for direct PostgREST calls and membership changes racing application checks. The SECURITY DEFINER membership helper is outside the exposed schema, has an empty search path, accepts no user ID and only returns the caller's active role. It avoids recursive membership RLS.

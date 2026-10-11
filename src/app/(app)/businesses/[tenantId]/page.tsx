@@ -82,8 +82,8 @@ export default async function BusinessPage({
         </section>
       </div>
       <p className="form-notice">
-        Discovery interviews, AI agents, blueprints and workflows are not
-        available in this milestone.
+        Use the operator workbench for discovery, blueprint review and workflow
+        design. External business operations remain disabled.
       </p>
     </main>
   );
