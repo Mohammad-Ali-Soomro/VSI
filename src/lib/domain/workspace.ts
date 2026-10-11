@@ -20,12 +20,8 @@ export const workspaceSchema = z
     ownerConfirmed: z.literal(true),
   })
   .strict();
-export const plannedSections = {
-  approvals: {
-    label: "Approvals",
-    title: "Authority stays with people.",
-    description:
-      "A unified policy control center is planned. Simulation payload reviews are available inside Operations run details. No role can authorize external execution today.",
-  },
-} as const;
+export const plannedSections: Record<
+  string,
+  { label: string; title: string; description: string }
+> = {};
 export type PlannedSection = keyof typeof plannedSections;

@@ -147,6 +147,10 @@ export function CommandMenu({
             href: "/app/businesses/" + current.id + "/workflows",
           },
           {
+            name: "Approvals",
+            href: "/app/businesses/" + current.id + "/approvals",
+          },
+          {
             name: "Operations",
             href: "/app/businesses/" + current.id + "/operations",
           },
@@ -309,6 +313,17 @@ export function Sidebar({
             >
               <Activity size={18} aria-hidden="true" />
               <span>Operations</span>
+            </Link>
+            <Link
+              href={base + "/approvals"}
+              title="Approvals"
+              aria-current={
+                pathname === base + "/approvals" ? "page" : undefined
+              }
+              onClick={onNavigate}
+            >
+              <ShieldCheck size={18} aria-hidden="true" />
+              <span>Approvals</span>
             </Link>
             {Object.entries(plannedSections).map(([key, value], i) => (
               <Link

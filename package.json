@@ -35,7 +35,9 @@
     "test:workflows:db": "node --env-file-if-exists=.env.local scripts/test-workflows-db.mjs",
     "test:sop:storage": "node --env-file-if-exists=.env.local scripts/test-sop-storage.mjs",
     "test:execution": "playwright test --config playwright.execution.config.ts",
-    "test:execution:db": "node --env-file-if-exists=.env.local scripts/test-execution-db.mjs"
+    "test:execution:db": "node --env-file-if-exists=.env.local scripts/test-execution-db.mjs",
+    "test:governance:db": "node --env-file-if-exists=.env.local scripts/test-governance-db.mjs",
+    "test:governance": "playwright test --config playwright.governance.config.ts"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "5.3.0",

@@ -48,8 +48,7 @@ export function Operations({
   const api = `/api/businesses/${tenantId}/execution`,
     base = `/app/businesses/${tenantId}`,
     r = state.selected;
-  const writer = ["owner", "operator"].includes(state.role),
-    approver = ["owner", "approver"].includes(state.role);
+  const writer = ["owner", "operator"].includes(state.role);
   async function request(data?: unknown, suffix = "") {
     setBusy(true);
     setError("");
@@ -454,29 +453,14 @@ export function Operations({
                   Complete human task
                 </button>
               )}
-              {r.status === "waiting_for_approval" && (
-                <>
-                  <button
-                    className="button button-primary"
-                    disabled={busy || !approver || note.trim().length < 5}
-                    onClick={() => command("approve")}
-                  >
-                    Approve simulation payload
-                  </button>
-                  <button
-                    className="button button-secondary"
-                    disabled={busy || !approver || note.trim().length < 5}
-                    onClick={() => command("reject")}
-                  >
-                    Reject and follow failure path
-                  </button>
-                  {!approver && (
-                    <p>
-                      An owner or explicit approver must decide. Operator/admin
-                      roles do not grant approval authority.
-                    </p>
-                  )}
-                </>
+              {(r.status === "waiting_for_approval" ||
+                current?.capability === "simulate_connector") && (
+                <Link
+                  className="button button-secondary"
+                  href={base + "/approvals"}
+                >
+                  Open Approval Workbench
+                </Link>
               )}
               {r.status === "failed" &&
                 state.errors.some(

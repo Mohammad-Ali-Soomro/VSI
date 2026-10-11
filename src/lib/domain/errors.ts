@@ -1,4 +1,5 @@
 export type ErrorCode =
+  | "POLICY_DENIED"
   | "SOP_INPUT"
   | "SOP_RETRY"
   | "SOP_STORAGE_SETUP"
@@ -16,6 +17,11 @@ export type ErrorCode =
   | "UNAVAILABLE"
   | "INTERNAL";
 const definitions: Record<ErrorCode, { status: number; message: string }> = {
+  POLICY_DENIED: {
+    status: 403,
+    message:
+      "Policy denied this action. Review the recorded reason in Approvals; no external effect occurred.",
+  },
   SOP_INPUT: {
     status: 400,
     message:

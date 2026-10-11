@@ -111,3 +111,13 @@
 - Use an original cobalt hero with peach display accents, ice-blue discovery section, forest governance section and lavender invitation. Retain EB Garamond and Figtree. Scope public styles to the marketing layout so operator workbench density is unchanged.
 - Public copy now distinguishes available discovery/blueprint review from planned workflows and execution. Workspace CTAs use the existing protected route; the no-login explorer remains an explicitly illustrative preview.
 - This feedback refinement precedes P07 implementation. The recorded design review is not blanket functional sign-off. No workflow editor, SOP ingestion, database change or live operation is introduced here.
+
+## P09 - Human authority (2026-10-11)
+
+- User-authorized scope: deterministic policies, immutable approval versions, human review and simulated gateway enforcement. No real external effects or production scheduler.
+- Use strict TypeScript policy evaluation plus a service-only transactional RPC. Existing server secret remains private; it now also authorizes scoped governance commits. RPCs independently recheck membership, designated reviewer, freshness and hashes. The database/server administrators remain trusted.
+- Observe/Assist cannot authorize executable requests. Governed Execution/Bounded Autonomy still require explicit human review in this prototype. Percentage preferences are intent notes only.
+- High-risk categories require separation of duties. An owner/admin may explicitly allow self-review for low-risk simulations; there is no implicit owner/admin category authority.
+- Store exact canonical payload and policy SHA-256 snapshots. Payload edits create a new immutable family version; policy revisions invalidate existing approvals. Legacy P08 decisions cannot grant P09 authority.
+- Deadlines are enforced on commands; escalation flags reconcile on workbench refresh. Unattended escalation/notifications remain deferred with synchronous runner infrastructure. No claim of durable background handling.
+- Original P08 direct rejection-to-failure behavior is replaced by a blocked run awaiting revision or cancellation. Full model/trust/limit documentation: GOVERNANCE.md.

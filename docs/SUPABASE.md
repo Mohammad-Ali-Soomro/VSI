@@ -7,7 +7,7 @@ References checked: [Supabase SSR](https://supabase.com/docs/guides/auth/server-
 ## Configure an internal test project
 
 1. Select a Supabase **development/test** project and region. No project is created or modified by this milestone automatically. Keep production/customer information out of initial testing.
-2. In project settings, obtain the project URL and **publishable** key (legacy **anon** key is also supported). Never put a service-role/secret key into the user/session client or browser. P07 private original-file maintenance has a separate server-only key, described below. Copy `.env.example` to ignored `.env.local` and set:
+2. In project settings, obtain the project URL and **publishable** key (legacy **anon** key is also supported). Never put a service-role/secret key into the user/session client or browser. P07 private original-file maintenance and P09 governance commits use separate server-only clients with SUPABASE_SECRET_KEY, described below. Copy `.env.example` to ignored `.env.local` and set:
    - `APP_ORIGIN`: `http://localhost:3000` locally, or the exact HTTPS origin for a future approved deployment. No path/query/credentials. Use this same origin in the browser.
    - `SUPABASE_URL`: project HTTPS URL, or the local CLI API URL.
    - `SUPABASE_PUBLISHABLE_KEY`: publishable/anon key. These settings are server-only because P02 has no browser Supabase client.
@@ -76,3 +76,7 @@ Apply 202610100004_conversations.sql after the discovery migration. It adds RLS-
 ## P07 private original storage
 
 Apply migrations 008/009 for workflow contracts, RLS, review RPCs and the private SOP bucket. Add `SUPABASE_SECRET_KEY` and a random `CRON_SECRET` of at least 32 characters only to ignored server environment settings. Run `pnpm sop:cleanup:watch` alongside the local app. Seven-day retention applies by default; `SOP_RETENTION_DAYS` controls new uploads after the next cleanup tick. No production scheduler is configured. Read [Workflow Studio setup](WORKFLOWS.md) for exact trust boundaries, private downloads and verification commands.
+
+## P09 authority boundary
+
+Apply migrations 013 through 015 in order, after P08. The governance RPCs are service-role-only and recheck the authenticated actor and tenant; a user JWT cannot forge an allowed evaluation. The server uses the existing ignored SUPABASE_SECRET_KEY only after authenticating and validating membership. RLS still governs tenant reads, and append-only triggers protect policy/event/receipt history from application mutation. See [GOVERNANCE.md](GOVERNANCE.md) for exact lifecycle, limitations and verification commands. No production connector is installed.

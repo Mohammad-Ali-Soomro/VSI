@@ -7,6 +7,7 @@ import { AppError } from "@/lib/domain/errors";
 import { commandSchema } from "@/lib/execution/model";
 import { executionFixture } from "@/lib/execution/fixtures";
 import { createHash } from "node:crypto";
+import { actionGateway } from "@/lib/governance/server";
 
 export async function executionState(
   identity: Identity,
@@ -120,6 +121,22 @@ export interface SimulationRunner {
 }
 export const synchronousRunner: SimulationRunner = {
   async advance(identity, tenant, id, revision) {
+    const current = await identity.client
+      .from("workflow_runs")
+      .select("*")
+      .eq("tenant_id", tenant)
+      .eq("id", id)
+      .single();
+    workflowRpcError(current.error);
+    const run = current.data;
+    if (!run || run.revision !== revision) return;
+    if (
+      run.graph.nodes.find((n) => n.id === run.current_node)?.capability ===
+      "simulate_connector"
+    ) {
+      await actionGateway(identity, tenant, id);
+      return;
+    }
     const result = await identity.client.rpc("command_workflow_run", {
       p_tenant: tenant,
       p_id: id,
@@ -129,6 +146,10 @@ export const synchronousRunner: SimulationRunner = {
       p_output: {},
     });
     workflowRpcError(result.error);
+    if (!result.data)
+      throw new AppError("POLICY_DENIED", [
+        "Use the Approval Workbench for action decisions.",
+      ]);
   },
 };
 export async function mutateExecution(
@@ -184,6 +205,10 @@ export async function mutateExecution(
       p_output: c.output,
     });
     workflowRpcError(result.error);
+    if (!result.data)
+      throw new AppError("POLICY_DENIED", [
+        "Use the Approval Workbench for action decisions.",
+      ]);
   }
   return executionState(identity, tenant.id, id);
 }

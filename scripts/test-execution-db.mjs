@@ -2,6 +2,7 @@ import pg from "pg";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { approveFixture } from "./governance-test-fixture.mjs";
 import { workflowFixture } from "./workflow-test-fixture.mjs";
 if (
   !process.env.TEST_DATABASE_URL ||
@@ -185,40 +186,45 @@ try {
   let r = await command(id);
   assert.equal(r.status, "waiting_for_human");
   pass("human task blocks");
-  await denied(
-    commandSql,
-    [tenant, id, r.revision, "approve", "Cannot skip human", {}],
-    "22023",
+  assert.equal(
+    (
+      await db.query(commandSql, [
+        tenant,
+        id,
+        r.revision,
+        "approve",
+        "Cannot skip human",
+        {},
+      ])
+    ).rows[0].command_workflow_run,
+    null,
   );
+  pass("legacy approval bypass denied and audited");
   r = await command(id, "human", { result: "Qualified fictional target" });
   assert.equal(r.status, "running");
   r = await command(id);
   assert.equal(r.status, "waiting_for_approval");
-  await asUser(users[2]);
-  await denied(commandSql, [
-    tenant,
-    id,
-    r.revision,
-    "approve",
-    "Operator is not approver",
-    {},
-  ]);
-  await asUser(users[4]);
-  await denied(commandSql, [
-    tenant,
-    id,
-    r.revision,
-    "approve",
-    "Admin is not approver",
-    {},
-  ]);
-  await asUser(users[5]);
-  await command(id, "approve");
+  for (const actor of [users[2], users[4], users[5]]) {
+    await asUser(actor);
+    assert.equal(
+      (
+        await db.query(commandSql, [
+          tenant,
+          id,
+          r.revision,
+          "approve",
+          "Legacy path denied",
+          {},
+        ])
+      ).rows[0].command_workflow_run,
+      null,
+    );
+  }
   await asUser(users[0]);
-  await command(id);
+  await approveFixture(db, tenant, id, users[0], users[5]);
   r = await command(id);
   assert.equal(r.status, "completed");
-  pass("explicit approver unblocks simulated connector and completion");
+  pass("explicit policy and separate reviewer unblock simulated completion");
   const receipts = (
     await db.query(
       "select receipt from public.tool_invocations where run_id=$1",
@@ -251,7 +257,7 @@ try {
   assert.equal(
     (
       await db.query(
-        "select count(*)::int n from public.audit_events where run_id=$1",
+        "select count(*)::int n from public.audit_events where run_id=$1 and entity_type='workflow_runs'",
         [id],
       )
     ).rows[0].n,
@@ -407,7 +413,7 @@ try {
   await command(rejected, "human", { result: "Not qualified" });
   await command(rejected);
   await command(rejected, "reject");
-  assert.equal((await command(rejected)).status, "failed");
+  assert.equal((await command(rejected)).status, "waiting_for_approval");
   assert.equal(
     (
       await db.query(
@@ -417,7 +423,7 @@ try {
     ).rows[0].n,
     0,
   );
-  pass("rejection follows failure edge without connector");
+  pass("legacy rejection denied without advancing or connector effects");
   const short = structuredClone(graph);
   short.nodes.find((n) => n.id === "work").timeout_seconds = 1;
   const shortWorkflow = await publish(short),

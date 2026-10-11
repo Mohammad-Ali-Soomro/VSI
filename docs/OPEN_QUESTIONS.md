@@ -1,5 +1,12 @@
 # Open questions
 
+## P09 follow-up
+
+- Confirm real category/destination/value/evidence policy values with the founder. No production permissions are seeded.
+- Choose an unattended scheduler and notification transport before claiming automatic escalations; this release flags deadlines on authorized refresh and denies expired commands.
+- General work assignment, delegated/multiple approvers and archival pagination remain deferred.
+- Real connector effects remain disabled; any later production gateway needs separate design/security approval.
+
 The internal development project and two confirmed test accounts are now configured through ignored local environment variables. No founder decisions are inferred from examples.
 
 - Production project, region/data residency, admission and invitation policies remain undecided. The configured project is for internal testing only.
@@ -11,7 +18,7 @@ The internal development project and two confirmed test accounts are now configu
 - Is the proposed P01 brand direction accepted, or should typography, spacing or copy change after founder review?
 - Tooling follow-up: upgrade ESLint when Next.js's React/import/accessibility plugin peer ranges support the current major.
 
-Next phase: **P09 - policy/approval engine and control center**, after review of P08. Live execution and integrations remain deferred.
+Next phase: **P10 - commercial-partnership configuration**, after review of P09. Live execution and integrations remain deferred.
 
 - Before live founder trials: review the depth and ordering of the v1 taxonomy with the founder; decide which additional structured contradiction rules and evidence requirements belong in v2. P04 structural completeness is not semantic verification.
 - Before evidence uploads: define tenant-owned file authorization, data retention and document-sensitivity controls. P04 references are unverified and never fetched.

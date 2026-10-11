@@ -1,5 +1,7 @@
 # P08: inspectable simulation execution
 
+P09 supersedes the original direct simulation approval below. Use the [Approval Workbench](GOVERNANCE.md) and an explicit category policy; legacy approval calls now deny. Rejection leaves a run blocked for revision/cancellation. External effects remain disabled.
+
 External business execution is **disabled**. This release runs deterministic fixture capabilities only, including agent-shaped summary/draft steps. It makes zero model/provider calls regardless of OPENAI_API_KEY or MOCK_AI. Actual provider cost and its enforced cap are both $0. This is a deliberate local fallback, not a live-agent or durable-job claim.
 
 ## Try the two examples
@@ -10,16 +12,16 @@ External business execution is **disabled**. This release runs deterministic fix
 4. Return to Operations, select **New simulation**, select the exact published version, inspect the input JSON and confirm the accountable business owner. Use fictional data.
 5. **Continue simulation** advances up to 12 atomic steps, stopping at a human task, approval, timer, retry or terminal state. Reloading preserves the URL and saved trace.
 6. At Human qualification, inspect the research fixture and enter the declared output (the examples require a string named `result`) plus a reason. Complete the task, then continue to the exact-payload review.
-7. An owner or explicit approver accepts/rejects the immutable action payload. Operator and admin roles alone cannot approve. Rejection follows the graph's failure edge. Approval permits only the next simulated step.
-8. Continue to inspect the `SIMULATED` receipt, timestamp, request hash and tool version. No email is sent. The agency example uses exactly the same runner code.
+7. Open the Approval Workbench, configure an explicit policy and prepare an exact action request. Only its designated eligible reviewer may approve. Rejection keeps the run blocked for revision or cancellation. See GOVERNANCE.md.
+8. Execute the approved simulation from the workbench, then return to Operations and continue to the terminal step. Inspect the `SIMULATED` receipt, timestamp, request hash and tool version. No email is sent. The agency example uses exactly the same runner code.
 
 The intake step stores a canonical **simulation record** ID and data in its persisted step output/run context. It is not a CRM record or a production integration. Fixture research cites `https://example.com/fictional-target` as a synthetic source; the server never fetches it. Drafts are explicitly synthetic templates, not researched recommendations.
 
 ## Runtime and persistence
 
-`SimulationRunner` in `src/lib/data/execution.ts` isolates delivery from the domain. Its request-scoped development adapter invokes one secured PostgreSQL transaction per step. It uses the authenticated Supabase user's token, verified membership and RPC role checks; no service role or stored worker refresh token. Closing the browser stops delivery, but committed state survives. Continue explicitly resumes after signing back in. No leases are needed for these entirely transactional, network-free steps: `FOR UPDATE`, expected revision, unique run idempotency keys and unique step/receipt keys prevent duplicate committed effects.
+`SimulationRunner` in `src/lib/data/execution.ts` isolates delivery from the domain. Its request-scoped development adapter invokes one secured PostgreSQL transaction per step. It uses the authenticated Supabase user's token, verified membership and RPC role checks; no stored worker refresh token. P09 connector steps instead converge on the server-only governance gateway and its scoped service-role RPC. Closing the browser stops delivery, but committed state survives. Continue explicitly resumes after signing back in. No leases are needed for these entirely transactional, network-free steps: `FOR UPDATE`, expected revision, unique run idempotency keys and unique step/receipt keys prevent duplicate committed effects.
 
-`workflow_runs` freezes the exact workflow ID/version/hash, graph, input/hash, actor, accountable owner, simulation policy version and limits. `step_runs` records attempts, typed IO, provenance and timing. Append-only `execution_events`, `tool_invocations`, `run_errors` and `approval_decisions` preserve historical transitions, receipts, failures and exact-payload decisions. `action_requests` is the minimal simulation approval queue. The persisted waiting step is the human task; a separate generalized `work_items` module is deferred to P09.
+`workflow_runs` freezes the exact workflow ID/version/hash, graph, input/hash, actor, accountable owner, simulation policy version and limits. `step_runs` records attempts, typed IO, provenance and timing. Append-only `execution_events`, `tool_invocations`, `run_errors` and `approval_decisions` preserve historical transitions, receipts, failures and exact-payload decisions. `action_requests` retains the legacy simulation step gate; P09 `governed_actions` is the authoritative action review queue. The persisted waiting step is the human task; a separate generalized `work_items` module remains deferred beyond P09.
 
 All seven execution tables have tenant RLS, indexed composite ownership FKs and no direct application writes. Event, receipt, error and decision history rejects application update/delete/truncate. A database owner still controls the database; this is application-level append-only history, not protection from a database administrator. Audit events describe committed transitions; execution failures live in `run_errors` and event actions, so a committed audit `succeeded` outcome never claims the simulated task succeeded.
 
@@ -52,4 +54,4 @@ No new secret or environment variable is required for P08. Apply migrations 010â
 
 Run `pnpm test`, `pnpm test:execution:db` and `pnpm test:execution`. Database tests use real PostgreSQL role/RLS enforcement and roll back synthetic fixtures. Browser tests use the two confirmed test Auth identities, archive only their newly created synthetic businesses and save screenshots under `test-results/execution/`. Run the build first and stop another server on port 3000 before Playwright starts its own server. Reports are under `playwright-report/execution/`.
 
-Production durability, live models for execution steps, generalized work queues and the full action policy/control center remain future work. P09 is the next checkpoint; no production business connector is enabled by this release.
+Production durability, live models for execution steps and generalized work queues remain future work. P09 now provides the action policy/control center. P10 is the next checkpoint; no production business connector is enabled by this release.

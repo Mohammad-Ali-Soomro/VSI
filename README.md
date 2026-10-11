@@ -2,6 +2,8 @@
 
 VSI is a planned, governed business operating kernel: understand a business, propose an operating blueprint, and eventually coordinate bounded workflows with evidence and human control.
 
+**P09 adds action-specific policies, immutable approval versions and a human review workbench.** Configure exact authority, inspect evidence and payload changes, and record simulation-only outcomes. Begin with the [governance walkthrough and trust boundaries](docs/GOVERNANCE.md).
+
 **P08 adds deterministic workflow simulations and an inspectable Operations trace.** Run a reviewed published version, stop at human tasks and exact-payload simulation approvals, inspect evidence, cancel and safely retry. Partnership and agency rehearsals share the same runner. All connectors and agent outputs are deterministic fixtures; provider cost is $0 and external actions remain disabled. Start with the [simulation walkthrough and runtime boundaries](docs/EXECUTION.md).
 
 The governed Workflow Studio and private SOP intake remain available. Original files expire after seven days with local cleanup and manual deletion; see [workflow setup and retention](docs/WORKFLOWS.md).
@@ -21,7 +23,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open <http://localhost:3000>. Repository access requires GitHub authorization because the repository is private. For authentication, copy `.env.example` to `.env.local` and follow [Supabase setup](docs/SUPABASE.md). Set `APP_ORIGIN`, `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, apply migrations, configure email confirmation and restart. The user/session client must use a publishable key. P07 additionally uses a server-only secret client exclusively for private original-file maintenance; see [workflow setup](docs/WORKFLOWS.md). Missing or invalid Supabase settings show an honest setup state and deny protected access. Public pages query no tenant data.
+Open <http://localhost:3000>. Repository access requires GitHub authorization because the repository is private. For authentication, copy `.env.example` to `.env.local` and follow [Supabase setup](docs/SUPABASE.md). Set `APP_ORIGIN`, `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, apply migrations, configure email confirmation and restart. The user/session client must use a publishable key. P07/P09 use private server-only secret clients for original-file maintenance and scoped governance commit RPCs; see [workflow setup](docs/WORKFLOWS.md). Missing or invalid Supabase settings show an honest setup state and deny protected access. Public pages query no tenant data.
 
 ## Verify
 
@@ -47,6 +49,8 @@ pnpm test:workflows:db
 pnpm test:workflows
 pnpm test:execution:db
 pnpm test:execution
+pnpm test:governance:db
+pnpm test:governance
 # With the app running, verify synthetic original-file retention:
 pnpm test:sop:storage
 # Optional synthetic interviews (never a database reset):

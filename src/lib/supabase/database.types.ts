@@ -1,6 +1,11 @@
 import type { Answer, Session, Message, Revision } from "@/lib/discovery/model";
 import type { Turn } from "@/lib/discovery/conversation";
 import type {
+  PolicyRow,
+  ActionRow,
+  GovernanceEvent,
+} from "@/lib/governance/model";
+import type {
   RunRow,
   StepRow,
   ExecutionEvent,
@@ -15,7 +20,7 @@ import type {
   WorkflowReview,
   SopSource,
 } from "@/lib/workflows/model";
-// Hand-maintained P02-P08 schema contract. Regenerate against the configured database
+// Hand-maintained P02-P09 schema contract. Regenerate against the configured database
 // using the command in docs/SUPABASE.md; do not describe this as generated output.
 export type Role = "owner" | "admin" | "operator" | "approver" | "viewer";
 type Stamp = { created_at: string; updated_at: string; version: number };
@@ -51,14 +56,15 @@ export type AuditEvent = {
     | "business_blueprints"
     | "workflow_definitions"
     | "sop_sources"
-    | "workflow_runs";
+    | "workflow_runs"
+    | "governance";
   entity_id: string;
   action: "insert" | "update" | "delete";
   request_id: string;
   run_id: string | null;
   before_summary: string | null;
   after_summary: string | null;
-  outcome: "succeeded";
+  outcome: "succeeded" | "denied";
   occurred_at: string;
   created_at: string;
 };
@@ -86,6 +92,18 @@ export type Database = {
       workflow_definitions: Table<WorkflowRow>;
       workflow_reviews: Table<WorkflowReview>;
       sop_sources: Table<SopSource>;
+      policy_rules: Table<PolicyRow>;
+      governed_actions: Table<ActionRow & { target_node: string | null }>;
+      governance_events: Table<GovernanceEvent>;
+      governance_receipts: Table<{
+        id: string;
+        tenant_id: string;
+        action_id: string;
+        run_id: string;
+        receipt: Record<string, unknown>;
+        created_at: string;
+        updated_at: string;
+      }>;
       workflow_runs: Table<RunRow>;
       step_runs: Table<StepRow>;
       execution_events: Table<ExecutionEvent>;
@@ -96,6 +114,23 @@ export type Database = {
     };
     Views: { [_ in never]: never };
     Functions: {
+      governance_commit: {
+        Args: {
+          p_actor: string;
+          p_tenant: string;
+          p_command: Record<string, unknown>;
+        };
+        Returns: { ok: boolean; reason?: string; id?: string };
+      };
+      governance_denial: {
+        Args: {
+          p_actor: string | null;
+          p_tenant: string | null;
+          p_operation: string;
+          p_reason: string;
+        };
+        Returns: { ok: boolean; reason: string };
+      };
       start_workflow_run: {
         Args: {
           p_tenant: string;
@@ -118,7 +153,7 @@ export type Database = {
           p_note: string;
           p_output: Record<string, string | number | boolean>;
         };
-        Returns: string;
+        Returns: string | null;
       };
       save_workflow: {
         Args: {

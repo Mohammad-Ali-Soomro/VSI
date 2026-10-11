@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import AxeBuilder from "@axe-core/playwright";
+import { reviewSimulation } from "./governance-helper";
 const origin = process.env.TEST_APP_ORIGIN ?? "http://localhost:3000";
 test("published simulation, human gate, exact approval, receipts and isolation", async ({
   page,
@@ -43,6 +43,9 @@ test("published simulation, human gate, exact approval, receipts and isolation",
       .getByLabel("Password", { exact: true })
       .fill(process.env.TEST_USER_A_PASSWORD!);
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(base + "/operations"), {
+      timeout: 30000,
+    });
     await expect(page.locator(".ex-workbench")).toBeVisible();
     for (const scenario of ["partnership", "agency"] as const) {
       const example = await post(api + "/example", {
@@ -137,46 +140,16 @@ test("published simulation, human gate, exact approval, receipts and isolation",
       ).toBeVisible();
       await page.getByRole("button", { name: "Continue simulation" }).click();
       await expect(
-        page.getByRole("button", { name: "Approve simulation payload" }),
+        page.getByRole("link", { name: "Open Approval Workbench" }),
       ).toBeVisible();
-      if (scenario === "partnership") {
-        await page
-          .getByText("Exact action payload and hash", { exact: true })
-          .click();
-        await expect(page.locator(".ex-inspector pre").first()).toBeVisible();
-        expect(
-          await page.evaluate(
-            () => document.documentElement.scrollWidth <= window.innerWidth,
-          ),
-        ).toBe(true);
-        expect(
-          (
-            await new AxeBuilder({ page })
-              .include(".ex-workbench")
-              .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-              .analyze()
-          ).violations,
-        ).toEqual([]);
-        await page.evaluate(() => window.scrollTo(0, 0));
-        await page.screenshot({
-          path: info.outputPath("execution-viewport.png"),
-        });
-        await page.screenshot({
-          path: info.outputPath("execution-review.png"),
-          fullPage: true,
-        });
-      }
-      await page
-        .getByLabel("Reason / review note")
-        .fill(
-          "Exact fictional payload checked; simulation only, no live authority.",
-        );
-      await page
-        .getByRole("button", { name: "Approve simulation payload" })
-        .click();
-      await expect(
-        page.getByRole("button", { name: "Continue simulation" }),
-      ).toBeVisible();
+      await reviewSimulation(
+        page,
+        tenant,
+        id,
+        signed.data.user!.id,
+        info,
+        scenario === "partnership",
+      );
       await page.getByRole("button", { name: "Continue simulation" }).click();
       await expect(
         page.getByText(
@@ -192,7 +165,7 @@ test("published simulation, human gate, exact approval, receipts and isolation",
           (t: { receipt: { mode: string } }) => t.receipt.mode === "SIMULATED",
         ),
       ).toBe(true);
-      expect(state.decisions).toHaveLength(1);
+      expect(state.decisions.length).toBeGreaterThanOrEqual(1);
       expect(state.events.length).toBe(state.selected.revision);
       if (scenario === "partnership") {
         const other = await browser.newContext();
@@ -216,6 +189,27 @@ test("published simulation, human gate, exact approval, receipts and isolation",
         expect((await bpage.request.get(api + "?run=" + id)).status()).toBe(
           404,
         );
+        expect(
+          (
+            await bpage.request.get("/api/businesses/" + tenant + "/governance")
+          ).status(),
+        ).toBe(404);
+        expect(
+          (
+            await bpage.request.post(
+              "/api/businesses/" + tenant + "/governance",
+              {
+                headers: { origin },
+                data: {
+                  operation: "execute",
+                  id: crypto.randomUUID(),
+                  revision: 1,
+                  note: "Cross tenant attempt",
+                },
+              },
+            )
+          ).status(),
+        ).toBe(404);
         await other.close();
       }
       await page.getByRole("link", { name: "All runs", exact: true }).click();
