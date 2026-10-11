@@ -1,5 +1,13 @@
 # Open questions
 
+## P10 founder decisions still needed
+
+- Confirm actual partnership stages, qualification evidence, target sectors/geographies and commercial success definition.
+- Confirm accountable operators, eligible reviewers, separation of duties, destinations, value limits and allowed hours. No live policy defaults are inferred.
+- Choose and authorize a public research provider, its data handling and spend limits; confirm contact provenance/consent rules.
+- Confirm follow-up SLA, cadence, escalation, outcomes and whether multiple concurrent opportunities per account are needed.
+- Define live deployment authorization separately; this release cannot send messages or claim real commercial results.
+
 ## P09 follow-up
 
 - Confirm real category/destination/value/evidence policy values with the founder. No production permissions are seeded.

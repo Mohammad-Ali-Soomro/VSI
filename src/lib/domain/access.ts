@@ -66,6 +66,16 @@ export function safeReturnPath(input: unknown): string {
     input === "/app/businesses/new"
   )
     return input;
+  const dossier =
+    /^\/app\/businesses\/([0-9a-f-]+)\/partnerships\/([0-9a-f-]+)$/i.exec(
+      input,
+    );
+  if (
+    dossier &&
+    tenantIdSchema.safeParse(dossier[1]).success &&
+    tenantIdSchema.safeParse(dossier[2]).success
+  )
+    return input;
   const interview =
     /^\/app\/businesses\/([0-9a-f-]+)\/discover\/([0-9a-f-]+)$/i.exec(input);
   if (
@@ -85,7 +95,7 @@ export function safeReturnPath(input: unknown): string {
   )
     return input;
   const workspace =
-    /^\/app\/businesses\/([0-9a-f-]+)(?:\/(discover|blueprint|workflows|operations|approvals|activity|settings))?$/i.exec(
+    /^\/app\/businesses\/([0-9a-f-]+)(?:\/(discover|blueprint|workflows|operations|approvals|partnerships|activity|settings))?$/i.exec(
       input,
     );
   if (workspace && tenantIdSchema.safeParse(workspace[1]).success) return input;

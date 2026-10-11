@@ -151,6 +151,10 @@ export function CommandMenu({
             href: "/app/businesses/" + current.id + "/approvals",
           },
           {
+            name: "Commercial partnerships",
+            href: "/app/businesses/" + current.id + "/partnerships",
+          },
+          {
             name: "Operations",
             href: "/app/businesses/" + current.id + "/operations",
           },
@@ -324,6 +328,17 @@ export function Sidebar({
             >
               <ShieldCheck size={18} aria-hidden="true" />
               <span>Approvals</span>
+            </Link>
+            <Link
+              href={base + "/partnerships"}
+              title="Partnerships"
+              aria-current={
+                pathname.startsWith(base + "/partnerships") ? "page" : undefined
+              }
+              onClick={onNavigate}
+            >
+              <Building2 size={18} aria-hidden="true" />
+              <span>Partnerships</span>
             </Link>
             {Object.entries(plannedSections).map(([key, value], i) => (
               <Link

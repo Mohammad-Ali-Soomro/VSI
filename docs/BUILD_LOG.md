@@ -1,5 +1,28 @@
 # Build log
 
+## P10 - Commercial partnerships reference configuration - 2026-10-11
+
+Implemented tenant-scoped canonical accounts, supplied contacts, source records, opportunities, duplicate review, fixture claims, versioned briefs/exact drafts, explained human tasks and append-only events. Form/CSV intake is bounded, atomic and idempotent; exact user-attested domains deduplicate, while similar names require explicit resolution. The pipeline/dossier, source inspector, version comparison, task queue, local export and SQL-derived reporter reuse the existing workbench. Stages and two-day due dates are labeled proposed V1 defaults.
+
+The ordinary reviewed workflow template uses the existing runner and P09 gateway. An exact `email_outbound` request requires an explicit policy and eligible reviewer; revisions revoke prior authority. Simulated completion creates follow-up work transactionally. Closing a dossier cancels outstanding authority and its active run. No actual research fetch, messaging, paid model or external business effect is enabled.
+
+Verification executed:
+
+- `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm build`: passed. Initial sandbox worker EPERM failures were rerun with authorized process permissions; no rules were disabled.
+- `pnpm test`: 136 tests across 18 files passed, including domain normalization, unsafe inputs, strict CSV limits, evidence shapes and authority/transition boundaries.
+- `pnpm test:partnerships:db`: 24 real PostgreSQL checks passed, with fixtures rolled back. Covers exact/replayed intake, fuzzy review, evidence failure atomicity, operator/viewer and cross-tenant access/count/write restrictions, immutable brief history, metrics reconciliation, provider failure, closure cancellation and inability to revive authority.
+- `pnpm test:governance:db`: all 24 existing real PostgreSQL authority checks passed, including actual expiration/escalation deadlines. No synthetic timestamp manipulation.
+- `pnpm test:partnerships`: three authenticated journeys passed at 1440/768/390, covering concurrent imports, research/qualification, request changes, immutable revisions, approval invalidation, denied old-token replay, shared simulated receipt, explained follow-up, reconciled metrics, XSS-as-text, cross-user denial, Escape/focus recovery, reduced motion, axe and no page overflow. The final capture run also passed all three journeys after the scrollable timeline refinement; screenshots wait for the loaded pipeline. Desktop/tablet/mobile pipeline and dossier captures were visually inspected.
+- Migrations 016-019 applied incrementally to the explicitly disposable configured project; initial 016 was rehearsed in a rolled-back transaction first. Later migrations preserve brief content, cancel closed-dossier authority and distinguish revisions from real stage movement. Existing data was not reset; earlier applied files were not rewritten. Use fix-forward migrations after records exist.
+- Initial browser testing exposed a PostgreSQL offset timestamp rejected by strict ISO validation. Fixed at the server normalization boundary and verified by the completed journeys; failed research had not persisted partial claims.
+- Configured-secret-value scan: zero matches across 238 reviewable files and 33 browser JavaScript bundles. `.env.local`, private context and screenshots remain ignored. Repository visibility private, default main, authenticated push allowed; fetched origin/main had no divergence.
+
+QA artifacts: `playwright-report/partnerships/index.html`; screenshots under `test-results/partnerships/partnerships-canonical-tar-16884-visions-tasks-and-isolation-{desktop,tablet,mobile}/partnership-{pipeline,dossier}-{desktop,tablet,mobile}.png`. They remain local and reproducible, not committed. Seed CSV: `fixtures/partnership-targets.csv`; walkthrough: `docs/PARTNERSHIP_DEMO.md`; trust boundaries and limits: `docs/PARTNERSHIPS.md`.
+
+No new keys/configuration required. Humans must review/publish the template and explicitly configure a temporary simulation policy. Research supports the named synthetic fixture only; other targets fail safely until a public provider is authorized. One opportunity per account, conservative fuzzy matching, 1,000-opportunity listing ceiling, latest 500 displayed events and synchronous execution are intentional prototype limits. Actual founder stages, qualification, commercial terms, target markets, reviewer assignments, follow-up SLA and research provider remain open.
+
+Delivery commit is identified by `git log -1 --format=%H --grep="feat(partnerships): add reference commercial workflow"`; the final response records its exact SHA and push outcome. Stop at P10. Next: founder tests this reference workflow, then P11 agency/real-estate reuse configurations when requested.
+
 ## P09 - Human authority, policy engine and approval workbench - 2026-10-11
 
 Implemented versioned strict policies, exact immutable action payloads, policy/payload SHA-256 snapshots, designated reviewers, separation of duties, draft/submission/change/rejection/approval/expiry/cancellation and simulated execution. Policy revisions invalidate previous approvals; content changes create a new version. The server evaluates category, capability, exact destination, monetary cap, evidence, claimed confidence, sensitivity, UTC hours, ownership and reviewer constraints before submission/approval/execution. Percentage participation preferences remain inert notes.

@@ -2,6 +2,8 @@
 
 VSI is a planned, governed business operating kernel: understand a business, propose an operating blueprint, and eventually coordinate bounded workflows with evidence and human control.
 
+**P10 adds the commercial partnership reference configuration.** Canonical target intake, dedup review, controlled research evidence, versioned briefs and human follow-ups reuse the existing workflow runner and approval gateway. Open Partnerships inside a business. Start with the [synthetic walkthrough](docs/PARTNERSHIP_DEMO.md) and [data/authority boundaries](docs/PARTNERSHIPS.md). No live research provider, actual outbound messaging or new paid credential is enabled. Run `pnpm test:partnerships:db` and `pnpm test:partnerships` for dedicated verification.
+
 **P09 adds action-specific policies, immutable approval versions and a human review workbench.** Configure exact authority, inspect evidence and payload changes, and record simulation-only outcomes. Begin with the [governance walkthrough and trust boundaries](docs/GOVERNANCE.md).
 
 **P08 adds deterministic workflow simulations and an inspectable Operations trace.** Run a reviewed published version, stop at human tasks and exact-payload simulation approvals, inspect evidence, cancel and safely retry. Partnership and agency rehearsals share the same runner. All connectors and agent outputs are deterministic fixtures; provider cost is $0 and external actions remain disabled. Start with the [simulation walkthrough and runtime boundaries](docs/EXECUTION.md).

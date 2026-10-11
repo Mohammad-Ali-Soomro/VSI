@@ -1,0 +1,282 @@
+.pp-workbench {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink, #1a1a1a);
+}
+.pp-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+.pp-heading h1 {
+  font-size: clamp(2.2rem, 4vw, 3.7rem);
+  line-height: 1.08;
+  margin: 0.6rem 0;
+  font-family: var(--font-display), serif;
+  overflow-wrap: anywhere;
+}
+.pp-heading p {
+  max-width: 48rem;
+}
+.pp-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pp-banner {
+  background: #e1ece7;
+  border-left: 3px solid #034f46;
+  padding: 1rem 1.25rem;
+}
+.pp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  border-bottom: 1px solid #b9c2b9;
+  padding: 1rem 0;
+  margin-bottom: 1.5rem;
+}
+.pp-tabs button {
+  background: none;
+  border: 0;
+  text-decoration: underline;
+}
+.pp-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid #c4c8be;
+}
+.pp-metrics dt {
+  font-size: 15px;
+}
+.pp-metrics dd {
+  font-size: 2rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.pp-meta,
+.pp-workbench small {
+  font-size: 14px;
+  color: #47554f;
+}
+.pp-workbench small {
+  display: block;
+}
+.pp-search {
+  display: block;
+  max-width: 28rem;
+  margin: 1.5rem 0;
+}
+.pp-workbench input:not([type="checkbox"]),
+.pp-workbench select,
+.pp-workbench textarea,
+.pp-form input:not([type="checkbox"]),
+.pp-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  padding: 0.7rem;
+  border: 1px solid #87988c;
+  background: #fffef8;
+  border-radius: 5px;
+}
+.pp-workbench textarea {
+  min-height: 100px;
+}
+.pp-table-wrap {
+  max-width: 100%;
+  overflow: auto;
+}
+.pp-workbench table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.pp-workbench caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.8rem 0;
+}
+.pp-workbench th {
+  text-align: left;
+  color: #435147;
+  font-size: 14px;
+}
+.pp-workbench td,
+.pp-workbench th {
+  padding: 1rem 0.75rem;
+  border-bottom: 1px solid #c7cec5;
+  vertical-align: top;
+}
+.pp-workbench td:first-child {
+  min-width: 220px;
+}
+.pp-status {
+  font-size: 14px;
+  font-weight: 600;
+  background: #e6e4f1;
+  padding: 0.3rem 0.6rem;
+  border-radius: 3px;
+  display: inline-block;
+}
+.pp-empty {
+  padding: 3rem 0;
+  border-bottom: 1px solid #c7cec5;
+}
+.pp-workbench h2 {
+  font-size: 1.7rem;
+  line-height: 1.25;
+  margin: 1.8rem 0 1rem;
+}
+.pp-workbench h3 {
+  font-size: 1.1rem;
+  margin: 1.2rem 0 0.4rem;
+}
+.pp-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid #c7cec5;
+}
+.pp-row p {
+  margin: 0.3rem 0;
+}
+.pp-dossier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 330px);
+  gap: 2.5rem;
+}
+.pp-inspector {
+  background: #edf0ea;
+  border-left: 1px solid #b5c0b4;
+  padding: 1.4rem;
+  min-width: 0;
+}
+.pp-inspector label {
+  display: block;
+  margin: 1rem 0;
+}
+.pp-inspector button,
+.pp-row button,
+.pp-workbench details {
+  padding: 0.7rem;
+  border: 1px solid #8c9d90;
+  border-radius: 4px;
+  background: #fffdf5;
+  margin: 0.3rem 0;
+}
+.pp-inspector a {
+  display: block;
+  margin: 1rem 0;
+}
+.pp-timeline {
+  padding-left: 1.1rem;
+  max-height: 560px;
+  overflow-y: auto;
+  padding-right: 0.6rem;
+  scrollbar-gutter: stable;
+}
+.pp-timeline li {
+  padding: 0 0 1.3rem;
+}
+.pp-timeline p {
+  font-size: 15px;
+  margin: 0.3rem 0;
+}
+.pp-brief {
+  padding: 1.5rem 0;
+}
+.pp-brief blockquote {
+  margin: 0;
+  border-left: 3px solid #034f46;
+  padding: 1rem;
+  background: #e5ebe0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pp-form {
+  display: grid;
+  gap: 1rem;
+  font-size: 16px;
+}
+.pp-form textarea {
+  min-height: 110px;
+}
+.pp-evidence {
+  border-top: 1px solid #bbc4bc;
+  padding: 1rem 0;
+  overflow-wrap: anywhere;
+}
+.pp-error {
+  border: 1px solid #a63d2b;
+  background: #fce9e1;
+  padding: 1rem;
+  color: #762818;
+}
+.pp-workbench pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pp-workbench button {
+  cursor: pointer;
+}
+.pp-workbench button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.pp-workbench section,
+.pp-workbench article {
+  min-width: 0;
+}
+.pp-workbench a {
+  text-underline-offset: 4px;
+}
+.pp-workbench :focus-visible {
+  outline: 3px solid #2558ab;
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  .pp-dossier {
+    grid-template-columns: 1fr;
+  }
+  .pp-inspector {
+    border-left: 0;
+    border-top: 1px solid #b5c0b4;
+  }
+  .pp-heading {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+@media (max-width: 600px) {
+  .pp-row {
+    flex-direction: column;
+  }
+  .pp-metrics {
+    gap: 1rem 2rem;
+  }
+  .pp-tabs {
+    gap: 0.8rem;
+    font-size: 15px;
+  }
+  .pp-heading h1 {
+    font-size: 2.3rem;
+  }
+  .pp-workbench th,
+  .pp-workbench td {
+    padding: 0.8rem 0.5rem;
+  }
+  .pp-actions .button {
+    min-height: 44px;
+  }
+  .pp-inspector {
+    padding: 1rem;
+  }
+}

@@ -1,4 +1,5 @@
 import type { Answer, Session, Message, Revision } from "@/lib/discovery/model";
+import type { PartnershipState } from "@/lib/partnerships/model";
 import type { Turn } from "@/lib/discovery/conversation";
 import type {
   PolicyRow,
@@ -20,7 +21,7 @@ import type {
   WorkflowReview,
   SopSource,
 } from "@/lib/workflows/model";
-// Hand-maintained P02-P09 schema contract. Regenerate against the configured database
+// Hand-maintained P02-P10 schema contract. Regenerate against the configured database
 // using the command in docs/SUPABASE.md; do not describe this as generated output.
 export type Role = "owner" | "admin" | "operator" | "approver" | "viewer";
 type Stamp = { created_at: string; updated_at: string; version: number };
@@ -57,7 +58,8 @@ export type AuditEvent = {
     | "workflow_definitions"
     | "sop_sources"
     | "workflow_runs"
-    | "governance";
+    | "governance"
+    | "partnerships";
   entity_id: string;
   action: "insert" | "update" | "delete";
   request_id: string;
@@ -114,6 +116,18 @@ export type Database = {
     };
     Views: { [_ in never]: never };
     Functions: {
+      partnership_state: {
+        Args: { p_tenant: string };
+        Returns: PartnershipState;
+      };
+      partnership_commit: {
+        Args: {
+          p_actor: string;
+          p_tenant: string;
+          p_command: Record<string, unknown>;
+        };
+        Returns: { id?: string };
+      };
       governance_commit: {
         Args: {
           p_actor: string;

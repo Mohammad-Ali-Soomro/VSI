@@ -1,5 +1,13 @@
 # Decisions
 
+## P10 — reference commercial partnerships
+
+- Reuse existing workflow/runner/governance. Canonical relational entities and deterministic domain commands surround the kernel; no second application or approval path.
+- Exact user-attested domain identity plus conservative name-review queue. One opportunity per account in V1. Stages, two-day task SLA and qualification criteria are proposed, not founder-approved.
+- Only controlled Harbor fixture research is enabled. Other targets retain intake and enter an explained exception; no unapproved provider or invented emails.
+- Brief changes invalidate outstanding authority. Only the shared simulation gateway advances contacted state and follow-up work. No live effects, paid calls or new environment keys.
+- Service-only commits recheck actor membership; RLS scopes reads. Administrators/server credentials remain trusted. See PARTNERSHIPS.md for limits and PARTNERSHIP_DEMO.md for the walkthrough.
+
 ## P08 — approved scope and implementation choices
 
 - User authorized deterministic simulated execution, persisted traces, human gates and approval behavior. External business effects remain disabled. No broader P09 policy control center is implemented.
