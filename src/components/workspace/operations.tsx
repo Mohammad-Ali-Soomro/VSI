@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { ArrowRight, Play, RefreshCw, ShieldCheck } from "lucide-react";
 import type { ExecutionState } from "@/lib/data/execution";
 import { valuesSchema } from "@/lib/execution/model";
@@ -9,6 +9,9 @@ import { EmptyState, PageHeader } from "./primitives";
 import { Modal } from "./shell";
 
 const label = (value: string) => value.replaceAll("_", " ");
+const subscribeReady = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
 const time = (value: string) =>
   new Date(value).toLocaleString("en-GB", { timeZone: "UTC" }) + " UTC";
 function DataView({ title, value }: { title: string; value: unknown }) {
@@ -29,6 +32,7 @@ export function Operations({
   initial: ExecutionState;
 }) {
   const router = useRouter();
+  const ready = useSyncExternalStore(subscribeReady, clientReady, serverReady);
   const [state, setState] = useState(initial),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -357,6 +361,21 @@ export function Operations({
               {terminal ? "Saved outcome" : "Current step"}
             </p>
             <h2>{current?.label}</h2>
+            <p>{current?.description}</p>
+            <p className="ex-meta">
+              Responsible: {current?.owner}. Step timeout:{" "}
+              {current?.timeout_seconds} seconds.
+            </p>
+            {current && (
+              <DataView
+                title="Task contract and required evidence"
+                value={{
+                  output_schema: current.output_schema,
+                  required_evidence: current.required_evidence,
+                  escalation: current.escalation,
+                }}
+              />
+            )}
             <p>{label(r.status)}</p>
             {r.status === "completed" && (
               <p role="status">
@@ -395,6 +414,7 @@ export function Operations({
                 <label>
                   Human task output
                   <textarea
+                    disabled={!ready || busy || !writer}
                     value={output}
                     onChange={(e) => setOutput(e.target.value)}
                     spellCheck={false}
@@ -427,6 +447,7 @@ export function Operations({
               <label>
                 Reason / review note
                 <textarea
+                  disabled={!ready || busy || !writer}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   maxLength={1000}

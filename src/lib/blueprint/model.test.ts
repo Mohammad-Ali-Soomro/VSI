@@ -34,7 +34,7 @@ describe("blueprint contract", () => {
     vi.stubEnv("OPENAI_API_KEY", "");
     const a = await generateProposal(fixture()),
       b = await generateProposal(fixture("real_estate"));
-    expect(a.model).toBe("mock-blueprint.v1");
+    expect(a.model).toBe("mock-blueprint.v2-configurations");
     expect(a.content).not.toEqual(b.content);
     expect(a.content.categories).toHaveLength(12);
     expect(a.content.external_execution).toBe("disabled");

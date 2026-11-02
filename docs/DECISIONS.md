@@ -1,5 +1,15 @@
 # Decisions
 
+## P11 — Reusable agency and wholesaling configurations (2026-11-01)
+
+- User authorized Prompt 11 implementation, one commit and push to main, then stop. Templates are illustrative configurations, not founder approval of industry rules. All external business effects remain disabled.
+- Reuse existing tenant/discovery/blueprint/workflow/execution/authority contracts and database tables. Versioned TypeScript templates compile to ordinary workflow.v1 drafts, citing a current same-tenant approved blueprint proposal. Every node still requires Workflow Studio review. No new migration, connector, paid credential or background worker.
+- Persist complete reviewed graphs with existing hashes and versions. Configuration version appears in the initial graph name; subsequent edits are custom designs. Proposed entities/data categories use existing bounded simulation context/evidence rather than premature CRM/property tables.
+- Agency fulfillment acceptance and wholesaling rights/legal-review checks use typed human outputs and existing decision branches. False blocks, missing/mistyped values fail closed. True only permits continued fictional simulation; it cannot establish title, consent, licensing or live authority.
+- The generic view reports latest-100 workspace simulation state counts, not production success metrics. Real SLA, named assignees, legal/privacy review and production criteria remain founder/operator decisions.
+- Reuse gate uses an explicit file inventory against the P10 commit. Only unchanged modules count; adapted/new modules remain in the denominator. This measures architecture reuse, not developer effort or automation. See REUSE_EVALUATION.md.
+- QA discovered existing Next.js/Zod registry advisories. Apply compatible patched releases and matching Next ESLint config; no major upgrade or API redesign. Preserve the existing ESLint-major compatibility limitation. Mock blueprint provenance advances to v2-configurations so changed scripted content is distinguishable from P06 fixtures.
+
 ## P10 — reference commercial partnerships
 
 - Reuse existing workflow/runner/governance. Canonical relational entities and deterministic domain commands surround the kernel; no second application or approval path.

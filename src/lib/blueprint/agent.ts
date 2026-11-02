@@ -50,7 +50,10 @@ Each workflow and agent MUST cite actual known non-stale discovery question IDs 
 export async function generateProposal(snapshot: Snapshot) {
   const c = blueprintConfig();
   if (c.MOCK_AI === "true")
-    return { content: mockBlueprint(snapshot), model: "mock-blueprint.v1" };
+    return {
+      content: mockBlueprint(snapshot),
+      model: "mock-blueprint.v2-configurations",
+    };
   if (!c.OPENAI_API_KEY || !c.OPENAI_BLUEPRINT_MODEL)
     throw new Error("SETUP_REQUIRED");
   if (containsCredential(JSON.stringify(snapshot)))

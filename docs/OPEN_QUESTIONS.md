@@ -1,5 +1,12 @@
 # Open questions
 
+## P11 founder and local-review decisions
+
+- Agency: confirm packages, qualification, actual fulfillment contract, deliverable acceptance, intellectual property, renewal terms, task owners and deadlines.
+- Wholesaling: obtain qualified local review of jurisdiction, licensing/representation, rights verification, contact lawfulness, privacy, disclosures, offers and contract boundaries. Public records do not verify legal title. No real owner data belongs in fixtures.
+- Both: validate the proposed template against real discovery, choose actual evidence/authority criteria, and review the explicit module-count reuse metric. The 60% gate is not an estimate of development hours saved.
+- No live activation is implemented. Durable delivery, production retention and reporting remain separate work. Next requested checkpoint is P12 after founder review of P11.
+
 ## P10 founder decisions still needed
 
 - Confirm actual partnership stages, qualification evidence, target sectors/geographies and commercial success definition.

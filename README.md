@@ -2,6 +2,8 @@
 
 VSI is a planned, governed business operating kernel: understand a business, propose an operating blueprint, and eventually coordinate bounded workflows with evidence and human control.
 
+**P11 adds agency and real-estate wholesaling reference configurations.** Open Configurations in a matching business, bind a versioned template to a current reviewed blueprint, review its workflow and rehearse human tasks, shared approvals and blocked outcomes. Both use the same engine and tenant boundaries. See [the walkthrough](docs/CONFIGURATIONS.md) and [measured reuse assessment](docs/REUSE_EVALUATION.md). No live offers, contracts, outreach or client proposals are enabled. Run `pnpm test:configurations` and `pnpm evaluate:reuse`.
+
 **P10 adds the commercial partnership reference configuration.** Canonical target intake, dedup review, controlled research evidence, versioned briefs and human follow-ups reuse the existing workflow runner and approval gateway. Open Partnerships inside a business. Start with the [synthetic walkthrough](docs/PARTNERSHIP_DEMO.md) and [data/authority boundaries](docs/PARTNERSHIPS.md). No live research provider, actual outbound messaging or new paid credential is enabled. Run `pnpm test:partnerships:db` and `pnpm test:partnerships` for dedicated verification.
 
 **P09 adds action-specific policies, immutable approval versions and a human review workbench.** Configure exact authority, inspect evidence and payload changes, and record simulation-only outcomes. Begin with the [governance walkthrough and trust boundaries](docs/GOVERNANCE.md).
@@ -85,6 +87,6 @@ Dependencies and `pnpm-lock.yaml` are pinned. Fonts are locally bundled under th
 
 Private TXT/PDF/DOCX intake, reviewed workflow definitions and deterministic simulations are available. Human tasks and exact-payload simulation approvals are inspectable inside Operations. Durable background delivery, live business integrations and analytics remain deferred. Use only fake test information until retention and privacy decisions are approved. Production hosting is not configured. Robots are instructed not to index this prototype; this is not access control.
 
-**Next: review P08, then Prompt 09 (policy/approval engine and control center).** Auth email confirmations support the requested login flow; business sends, purchases, contracts, payouts and publishing remain disabled. Original SOP-file deletion is the explicitly authorized retention operation. Run `pnpm sop:cleanup:watch` alongside the local app for automatic cleanup; no production scheduler is configured. Simulation runs advance separately through authenticated Continue requests.
+**Next: review P11, then Prompt 12 (reporting, security and end-to-end quality gate).** Auth email confirmations support the requested login flow; business sends, purchases, contracts, payouts and publishing remain disabled. Original SOP-file deletion is the explicitly authorized retention operation. Run `pnpm sop:cleanup:watch` alongside the local app for automatic cleanup; no production scheduler is configured. Simulation runs advance separately through authenticated Continue requests.
 
 Read `AGENTS.md` before work. Preserve `private-context/` as local-only even in a private repository. Never commit client source documents, transcripts, secrets, real customer data or media captures.

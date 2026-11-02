@@ -81,6 +81,12 @@ describe("untrusted input", () => {
     const path = `/businesses/${crypto.randomUUID()}`;
     expect(safeReturnPath(path)).toBe(path);
   });
+  it("returns to the configuration view without widening redirect authority", () => {
+    const path = `/app/businesses/${crypto.randomUUID()}/configurations`;
+    expect(safeReturnPath(path)).toBe(path);
+    expect(safeReturnPath(path + "?next=https://evil.example")).toBe("/app");
+    expect(safeReturnPath("https://evil.example" + path)).toBe("/app");
+  });
   it("does not expose raw service errors or existence details", () => {
     expect(publicError(new Error("sensitive database payload"))).toEqual({
       code: "INTERNAL",

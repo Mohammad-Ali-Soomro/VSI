@@ -6,6 +6,7 @@ import {
   type Item,
   type Proposal,
 } from "./model";
+import { configurationFor } from "../configurations/catalog";
 export function mockBlueprint(s: Snapshot): Proposal {
   const answers = s.answers.filter(
     (a) => !a.is_unknown && !a.needs_revalidation,
@@ -275,11 +276,61 @@ export function mockBlueprint(s: Snapshot): Proposal {
       ],
     },
   };
+  const config = configurationFor(
+    answers.find((a) => a.question_id === "identity.business_type")?.value ??
+      "",
+  );
+  if (config) {
+    content.entities.items = config.entities.map((label, i) =>
+      item(
+        `entity_${i}`,
+        label,
+        "Proposed configuration entity; existing simulation context and task evidence hold rehearsal values. No live CRM or personal records.",
+        foundation,
+      ),
+    );
+    content.workflows.items.push(
+      item(
+        "operating_configuration",
+        config.name,
+        config.steps.map((s) => s.label).join(" → "),
+        foundation,
+        {
+          trigger: "Human starts the reviewed configuration rehearsal",
+          proof:
+            "Persisted task evidence, review decisions and simulated outcome",
+        },
+      ),
+    );
+    content.agents.items = config.agents.map((a, i) =>
+      item(
+        `module_${i}`,
+        a.name,
+        "Existing bounded capability, deterministic fixture during execution; no tools or external authority added.",
+        foundation,
+        {
+          capability: a.capability,
+          proof: "Source-linked synthetic result and human review",
+        },
+      ),
+    );
+    content.risks.items.push(
+      ...config.blockers.map((detail, i) =>
+        item(
+          `configuration_gap_${i}`,
+          "Configuration readiness gap",
+          detail,
+          [],
+          { basis: "assumption" },
+        ),
+      ),
+    );
+  }
   return validateProposal(
     {
       schema_version: "blueprint.v1",
       external_execution: "disabled",
-      unresolved_inputs: s.missing_required,
+      unresolved_inputs: [...s.missing_required, ...(config?.blockers ?? [])],
       categories: categoryIds.map((id) => ({ id, ...content[id] })),
     },
     s,

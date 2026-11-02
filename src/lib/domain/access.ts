@@ -95,7 +95,7 @@ export function safeReturnPath(input: unknown): string {
   )
     return input;
   const workspace =
-    /^\/app\/businesses\/([0-9a-f-]+)(?:\/(discover|blueprint|workflows|operations|approvals|partnerships|activity|settings))?$/i.exec(
+    /^\/app\/businesses\/([0-9a-f-]+)(?:\/(discover|blueprint|workflows|operations|approvals|partnerships|configurations|activity|settings))?$/i.exec(
       input,
     );
   if (workspace && tenantIdSchema.safeParse(workspace[1]).success) return input;

@@ -1,0 +1,177 @@
+﻿{
+  "baseline": "e1e0fe48c57eb8569940d3d7a258ccd9d5719fe9",
+  "definition": "Unchanged files / explicit application module inventory; adapted files do not count as reused. Same inventory serves both configurations. Excludes dependencies, SQL, tests and docs.",
+  "total": 33,
+  "unchanged": 22,
+  "adapted": 5,
+  "new": 6,
+  "percent": 66.67,
+  "gate60": "PASS",
+  "modules": [
+    {
+      "area": "tenancy",
+      "path": "src/lib/auth/authorization.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "tenancy",
+      "path": "src/lib/domain/access.ts",
+      "status": "adapted"
+    },
+    {
+      "area": "tenancy",
+      "path": "src/lib/supabase/server.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "tenancy",
+      "path": "src/lib/data/businesses.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "tenancy",
+      "path": "src/lib/data/workspace.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "discovery",
+      "path": "src/lib/discovery/taxonomy-v1.json",
+      "status": "unchanged"
+    },
+    {
+      "area": "discovery",
+      "path": "src/lib/discovery/model.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "discovery",
+      "path": "src/lib/data/discovery.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "discovery",
+      "path": "src/components/workspace/conversation.tsx",
+      "status": "unchanged"
+    },
+    {
+      "area": "blueprint",
+      "path": "src/lib/blueprint/model.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "blueprint",
+      "path": "src/lib/blueprint/agent.ts",
+      "status": "adapted"
+    },
+    {
+      "area": "blueprint",
+      "path": "src/lib/blueprint/fixture.ts",
+      "status": "adapted"
+    },
+    {
+      "area": "blueprint",
+      "path": "src/lib/data/blueprints.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "blueprint",
+      "path": "src/components/workspace/blueprint.tsx",
+      "status": "unchanged"
+    },
+    {
+      "area": "workflow",
+      "path": "src/lib/workflows/model.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "workflow",
+      "path": "src/lib/workflows/fixtures.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "workflow",
+      "path": "src/lib/data/workflows.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "workflow",
+      "path": "src/components/workspace/workflow-studio.tsx",
+      "status": "unchanged"
+    },
+    {
+      "area": "execution",
+      "path": "src/lib/execution/model.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "execution",
+      "path": "src/lib/data/execution.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "execution",
+      "path": "src/components/workspace/operations.tsx",
+      "status": "adapted"
+    },
+    {
+      "area": "authority",
+      "path": "src/lib/governance/model.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "authority",
+      "path": "src/lib/governance/server.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "authority",
+      "path": "src/components/workspace/approvals.tsx",
+      "status": "unchanged"
+    },
+    {
+      "area": "shared_ui_http",
+      "path": "src/components/workspace/shell.tsx",
+      "status": "adapted"
+    },
+    {
+      "area": "shared_ui_http",
+      "path": "src/components/workspace/primitives.tsx",
+      "status": "unchanged"
+    },
+    {
+      "area": "shared_ui_http",
+      "path": "src/lib/http/responses.ts",
+      "status": "unchanged"
+    },
+    {
+      "area": "configuration",
+      "path": "src/lib/configurations/catalog.ts",
+      "status": "new"
+    },
+    {
+      "area": "configuration",
+      "path": "src/lib/configurations/server.ts",
+      "status": "new"
+    },
+    {
+      "area": "configuration",
+      "path": "src/components/workspace/configurations.tsx",
+      "status": "new"
+    },
+    {
+      "area": "configuration",
+      "path": "src/app/(app)/app/configurations.css",
+      "status": "new"
+    },
+    {
+      "area": "configuration",
+      "path": "src/app/(app)/app/businesses/[id]/configurations/page.tsx",
+      "status": "new"
+    },
+    {
+      "area": "configuration",
+      "path": "src/app/api/businesses/[tenantId]/configurations/route.ts",
+      "status": "new"
+    }
+  ]
+}

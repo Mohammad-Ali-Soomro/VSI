@@ -39,7 +39,9 @@
     "test:governance:db": "node --env-file-if-exists=.env.local scripts/test-governance-db.mjs",
     "test:governance": "playwright test --config playwright.governance.config.ts",
     "test:partnerships:db": "node --env-file-if-exists=.env.local scripts/test-partnerships-db.mjs",
-    "test:partnerships": "playwright test --config playwright.partnerships.config.ts"
+    "test:partnerships": "playwright test --config playwright.partnerships.config.ts",
+    "test:configurations": "playwright test --config playwright.configurations.config.ts",
+    "evaluate:reuse": "node scripts/evaluate-reuse.mjs"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "5.3.0",
@@ -53,14 +55,14 @@
     "fflate": "0.8.3",
     "lucide-react": "1.54.0",
     "mammoth": "1.13.0",
-    "next": "16.4.0",
+    "next": "16.4.3",
     "openai": "7.32.0",
     "pdfjs-dist": "6.4.299",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "0.0.1",
     "tailwind-merge": "3.7.0",
-    "zod": "4.6.5"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
@@ -71,7 +73,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.1.2",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.0",
+    "eslint-config-next": "16.4.3",
     "pg": "8.23.1",
     "prettier": "3.9.9",
     "tailwindcss": "4.3.3",
