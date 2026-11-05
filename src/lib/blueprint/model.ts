@@ -75,6 +75,80 @@ export const snapshotSchema = z.object({
   ),
 });
 export type Snapshot = z.infer<typeof snapshotSchema>;
+// Constrain provider citations as well as validating them after generation.
+// The stored blueprint contract is unchanged; only current known IDs may be emitted.
+export function proposalOutputSchema(snapshot: Snapshot) {
+  const known = [
+    ...new Set(
+      snapshot.answers
+        .filter((a) => !a.is_unknown && !a.needs_revalidation)
+        .map((a) => a.question_id),
+    ),
+  ];
+  if (!known.length)
+    throw new Error("INVALID_OUTPUT", { cause: "missing_evidence" });
+  const evidence = z.array(z.enum(known as [string, ...string[]])).max(8);
+  const item = itemSchema.extend({ evidence });
+  const proof = z.string().min(1).max(400);
+  const items = <T extends z.ZodType>(schema: T) =>
+    z.array(schema).min(1).max(2);
+  return proposalSchema.extend({
+    categories: z
+      .array(
+        z.discriminatedUnion("id", [
+          categorySchema.extend({
+            id: z.literal("agents"),
+            items: items(
+              item.extend({
+                evidence: evidence.min(1),
+                capability: z.enum([
+                  "summarize",
+                  "classify",
+                  "draft",
+                  "check_evidence",
+                ]),
+                proof,
+              }),
+            ),
+          }),
+          categorySchema.extend({
+            id: z.literal("workflows"),
+            items: items(
+              item.extend({
+                evidence: evidence.min(1),
+                trigger: z.string().min(1).max(300),
+                proof,
+              }),
+            ),
+          }),
+          categorySchema.extend({
+            id: z.literal("measurement"),
+            items: items(item.extend({ formula: z.string().min(1).max(300) })),
+          }),
+          categorySchema.extend({
+            id: z.literal("connectors"),
+            items: items(
+              item.extend({ availability: z.enum(["missing", "manual_only"]) }),
+            ),
+          }),
+          categorySchema.extend({
+            id: z.enum([
+              "identity",
+              "commercial",
+              "entities",
+              "roles",
+              "evidence",
+              "approvals",
+              "recovery",
+              "risks",
+            ]),
+            items: items(item),
+          }),
+        ]),
+      )
+      .length(12),
+  });
+}
 export type Proposal = z.infer<typeof proposalSchema>;
 export type Category = z.infer<typeof categorySchema>;
 export type Item = z.infer<typeof itemSchema>;
@@ -179,7 +253,7 @@ export const mutationSchema = z.discriminatedUnion("operation", [
 export function validateProposal(input: unknown, snapshot: Snapshot): Proposal {
   const p = proposalSchema.parse(input);
   if (new Set(p.categories.map((c) => c.id)).size !== categoryIds.length)
-    throw new Error("INVALID_OUTPUT");
+    throw new Error("INVALID_OUTPUT", { cause: "duplicate_category" });
   const known = new Set(
     snapshot.answers
       .filter((a) => !a.is_unknown && !a.needs_revalidation)
@@ -187,20 +261,20 @@ export function validateProposal(input: unknown, snapshot: Snapshot): Proposal {
   );
   for (const c of p.categories) {
     if (new Set(c.items.map((i) => i.id)).size !== c.items.length)
-      throw new Error("INVALID_OUTPUT");
+      throw new Error("INVALID_OUTPUT", { cause: "duplicate_item" });
     for (const i of c.items) {
       if (i.evidence.some((q) => !known.has(q)))
-        throw new Error("INVALID_OUTPUT");
+        throw new Error("INVALID_OUTPUT", { cause: "unknown_evidence" });
       if (["agents", "workflows"].includes(c.id) && !i.evidence.length)
-        throw new Error("INVALID_OUTPUT");
+        throw new Error("INVALID_OUTPUT", { cause: "missing_evidence" });
       if (c.id === "agents" && (!i.capability || !i.proof))
-        throw new Error("INVALID_OUTPUT");
+        throw new Error("INVALID_OUTPUT", { cause: "agent_contract" });
       if (c.id === "workflows" && (!i.trigger || !i.proof))
-        throw new Error("INVALID_OUTPUT");
+        throw new Error("INVALID_OUTPUT", { cause: "workflow_contract" });
       if (c.id === "measurement" && !i.formula)
-        throw new Error("INVALID_OUTPUT");
+        throw new Error("INVALID_OUTPUT", { cause: "measurement_contract" });
       if (c.id === "connectors" && !i.availability)
-        throw new Error("INVALID_OUTPUT");
+        throw new Error("INVALID_OUTPUT", { cause: "connector_contract" });
     }
   }
   // Critical gaps are deterministic, never removed by a model.
@@ -212,7 +286,7 @@ export function validateProposal(input: unknown, snapshot: Snapshot): Proposal {
     ]),
   ].slice(0, 100);
   if (new TextEncoder().encode(JSON.stringify(p)).length > 60000)
-    throw new Error("INVALID_OUTPUT");
+    throw new Error("INVALID_OUTPUT", { cause: "output_size" });
   return p;
 }
 export function changedCategories(a: Proposal, b: Proposal) {

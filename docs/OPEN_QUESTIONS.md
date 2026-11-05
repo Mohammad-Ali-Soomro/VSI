@@ -1,5 +1,10 @@
 # Open questions
 
+## Live AI demo readiness
+
+- Confirm Groq project quotas/spend limits and client approval for the intended data before sharing a hosted beta. Synthetic tests do not establish production quality or permission for confidential uploads.
+- Choose the beta host/domain and configure server-only environment settings there. This integration does not publish or deploy the site.
+
 ## P11 founder and local-review decisions
 
 - Agency: confirm packages, qualification, actual fulfillment contract, deliverable acceptance, intellectual property, renewal terms, task owners and deadlines.

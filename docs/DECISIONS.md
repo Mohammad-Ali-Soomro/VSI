@@ -1,5 +1,13 @@
 # Decisions
 
+## Groq demo integration (2026-11-03)
+
+- User selected Groq for the upcoming client demo and supplied its key through ignored local configuration. Add this provider before P12; no public deployment or live business actions authorized by this change.
+- Explicit `AI_PROVIDER` selects isolated server credentials/models. Groq uses the existing SDK's Chat Completions transport at a fixed official endpoint; OpenAI retains Responses. No new dependency, arbitrary endpoint or automatic provider/mock fallback.
+- Use `openai/gpt-oss-120b` served by Groq for the initial synthetic checks. Model availability, quota and suitability remain account-specific. Keep existing per-request and database usage bounds; do not increase them to evade provider throttling.
+- Live validation exposed invented/missing blueprint citations. Constrain provider output to known current discovery IDs and existing category contracts; keep post-generation rejection rules. Record prompt version v2 and safe static diagnostic reasons, without provider payload logs.
+- No confidential client input is approved for transmission merely by adding a key. Use synthetic beta examples until the client approves provider data processing. Hosting and project spend settings are operator configuration.
+
 ## P11 — Reusable agency and wholesaling configurations (2026-11-01)
 
 - User authorized Prompt 11 implementation, one commit and push to main, then stop. Templates are illustrative configurations, not founder approval of industry rules. All external business effects remain disabled.

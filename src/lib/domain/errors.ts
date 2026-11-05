@@ -40,7 +40,7 @@ const definitions: Record<ErrorCode, { status: number; message: string }> = {
   BLUEPRINT_SETUP: {
     status: 503,
     message:
-      "Enable MOCK_AI for the scripted demo, or configure OPENAI_BLUEPRINT_MODEL and the server API key.",
+      "Enable MOCK_AI for the scripted demo, or configure the selected AI provider, blueprint model and server API key.",
   },
   BLUEPRINT_BUDGET: {
     status: 429,

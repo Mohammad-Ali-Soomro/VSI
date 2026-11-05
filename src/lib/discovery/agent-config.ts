@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { modelConfiguration } from "@/lib/ai/provider";
 const integer = (fallback: number, min: number, max: number) =>
   z.preprocess(
     (v) => (v === "" || v === undefined ? fallback : v),
@@ -37,7 +38,7 @@ export function conversationMode() {
   if (!c.DISCOVERY_SIGNING_SECRET) return "unconfigured";
   return c.MOCK_AI === "true"
     ? "mock"
-    : c.OPENAI_API_KEY && c.OPENAI_DISCOVERY_MODEL
+    : modelConfiguration("DISCOVERY")
       ? "live"
       : "unconfigured";
 }

@@ -11,6 +11,7 @@ import {
 import { agentConfig, conversationMode } from "@/lib/discovery/agent-config";
 import { runDiscovery } from "@/lib/discovery/agent";
 import { signTurn, verifiedTurn } from "@/lib/discovery/provenance";
+import { requireModel } from "@/lib/ai/provider";
 export async function conversationState(
   identity: Identity,
   tenant: string,
@@ -48,7 +49,9 @@ export async function submitTurn(
   if (state.mode === "unconfigured") throw new AppError("AI_SETUP");
   const c = agentConfig();
   const model =
-    state.mode === "mock" ? "mock-script.v1" : c.OPENAI_DISCOVERY_MODEL!;
+    state.mode === "mock"
+      ? "mock-script.v1"
+      : requireModel("DISCOVERY").provenance;
   const claim = await identity.client.rpc("claim_discovery_turn", {
     p_tenant: proof.tenant.id,
     p_session: state.session.id,

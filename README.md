@@ -1,5 +1,7 @@
 # Ventured Super Intelligence
 
+**Live AI demo:** Groq is supported for discovery, blueprint proposals and SOP drafts. See [server setup and verification](docs/AI_DEMO.md). Workflow execution and external business effects remain simulated/disabled.
+
 VSI is a planned, governed business operating kernel: understand a business, propose an operating blueprint, and eventually coordinate bounded workflows with evidence and human control.
 
 **P11 adds agency and real-estate wholesaling reference configurations.** Open Configurations in a matching business, bind a versioned template to a current reviewed blueprint, review its workflow and rehearse human tasks, shared approvals and blocked outcomes. Both use the same engine and tenant boundaries. See [the walkthrough](docs/CONFIGURATIONS.md) and [measured reuse assessment](docs/REUSE_EVALUATION.md). No live offers, contracts, outreach or client proposals are enabled. Run `pnpm test:configurations` and `pnpm evaluate:reuse`.

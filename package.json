@@ -16,6 +16,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:ai:groq": "vitest run --config vitest.groq.config.mts",
+    "test:ai:browser": "playwright test --config playwright.live-ai.config.ts",
     "test:e2e": "playwright test",
     "test:db": "node --env-file-if-exists=.env.local scripts/test-database.mjs",
     "test:integration": "node --env-file-if-exists=.env.local scripts/test-auth-http.mjs",

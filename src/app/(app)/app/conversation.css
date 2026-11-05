@@ -192,12 +192,9 @@
   background: transparent;
 }
 .conversation-composer {
-  position: sticky;
-  bottom: 0;
   background: #f9f9ef;
   padding: 14px 0 20px;
   border-top: 1px solid var(--line);
-  z-index: 3;
 }
 .conversation-composer > p {
   font-size: 15px;
@@ -378,9 +375,6 @@
   }
   .conversation-heading h1 {
     font-size: 44px;
-  }
-  .conversation-composer {
-    bottom: 0;
   }
   .conversation-fact {
     flex-wrap: wrap;

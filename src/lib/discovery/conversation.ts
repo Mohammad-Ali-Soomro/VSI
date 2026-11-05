@@ -5,7 +5,7 @@ import {
   scheduleQuestion,
   type Answer,
 } from "./model";
-export const INSTRUCTIONS_VERSION = "discovery-agent.v1";
+export const INSTRUCTIONS_VERSION = "discovery-agent.v2";
 const text = z.string().max(1800);
 export const agentOutputSchema = z
   .object({
@@ -145,7 +145,7 @@ export function sanitizeProposal(
   return out;
 }
 export function containsCredential(message: string) {
-  return /\bsk-[A-Za-z0-9_-]{12,}|\bsb_secret_[A-Za-z0-9_-]+|-----BEGIN .*PRIVATE KEY|(?:password|api[_ -]?key|secret)\s*[:=]\s*\S+/i.test(
+  return /\bsk-[A-Za-z0-9_-]{12,}|\bgsk_[A-Za-z0-9_-]{12,}|\bsb_secret_[A-Za-z0-9_-]+|-----BEGIN .*PRIVATE KEY|(?:password|api[_ -]?key|secret)\s*[:=]\s*\S+/i.test(
     message,
   );
 }

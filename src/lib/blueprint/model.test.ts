@@ -2,6 +2,7 @@ import { describe, expect, it, vi, afterEach } from "vitest";
 import { mockBlueprint } from "./fixture";
 import {
   validateProposal,
+  proposalOutputSchema,
   changedCategories,
   isStale,
   exportSummary,
@@ -29,6 +30,18 @@ export function fixture(kind: "agency" | "real_estate" = "agency"): Snapshot {
 }
 afterEach(() => vi.unstubAllEnvs());
 describe("blueprint contract", () => {
+  it("constrains generated citations to current known answers before domain validation", () => {
+    const s = fixture();
+    const p = mockBlueprint(s);
+    p.categories.forEach((c) => {
+      c.items = c.items.slice(0, 2);
+    });
+    expect(proposalOutputSchema(s).safeParse(p).success).toBe(true);
+    p.categories[0].items[0].evidence = ["invented.permission"];
+    expect(proposalOutputSchema(s).safeParse(p).success).toBe(false);
+    s.answers.forEach((a) => (a.needs_revalidation = true));
+    expect(() => proposalOutputSchema(s)).toThrow("INVALID_OUTPUT");
+  });
   it("creates distinct deterministic agency and real estate proposals without model calls", async () => {
     vi.stubEnv("MOCK_AI", "true");
     vi.stubEnv("OPENAI_API_KEY", "");
